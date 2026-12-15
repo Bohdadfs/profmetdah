@@ -1,0 +1,99 @@
+.roof-tile-catalog {
+    padding: 60px 0;
+    min-height: 70vh;
+}
+
+.roof-tile-catalog h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.roof-tile-catalog > .container > p {
+    color: #666;
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+.roof-tile-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.roof-tile-filters {
+    background: #f7f7f7;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.roof-tile-filters h2 {
+    font-size: 21px;
+    margin: 0 0 20px;
+}
+
+.roof-tile-products {
+    min-width: 0;
+}
+
+#roof-tile-products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+@media (max-width: 900px) {
+    .roof-tile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #roof-tile-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #roof-tile-products {
+        grid-template-columns: 1fr;
+    }
+
+    .roof-tile-catalog h1 {
+        font-size: 28px;
+    }
+}
+#roof-profile-filters,
+#roof-color-filters {
+    margin-bottom: 28px;
+}
+
+#roof-profile-filters h3,
+#roof-color-filters h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+    color: #222;
+}
+
+.roof-filter-option,
+.roof-color-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.roof-filter-option input,
+.roof-color-option input {
+    accent-color: #a66b2b;
+    cursor: pointer;
+}
+
+.roof-color-option span {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    flex-shrink: 0;
+}

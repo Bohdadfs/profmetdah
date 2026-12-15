@@ -506,8 +506,7 @@ section {
 ===================================================== */
 
 .products {
-    padding: 115px 0;
-
+    padding: 75px 0 85px;
     background: var(--color-light);
 }
 
@@ -2267,4 +2266,615 @@ padding-top: 20px;
 .navigation .nav-dropdown-menu a:hover {
     background: rgba(227, 27, 35, 0.15);
     color: #ff343b;
+}
+
+
+
+/* =================================
+   INSTALLATION SECTION
+================================= */
+
+.installation {
+    padding: 85px 0;
+    background: #f8f8f8;
+}
+
+.installation .section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.installation .section-label {
+    color: #c8202f;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.installation .section-heading h2 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #202124;
+    margin-top: 12px;
+}
+
+.installation-intro {
+    max-width: 1050px;
+    margin: 0 auto 40px;
+}
+
+.installation-intro h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #252525;
+    margin: 25px 0 14px;
+    line-height: 1.5;
+}
+
+.installation-intro p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.installation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.installation-item {
+    background: #fff;
+    padding: 28px 30px;
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.installation-item h3 {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+    color: #252525;
+    margin: 0 0 20px;
+}
+
+.installation-item h3 i {
+    color: #c8202f;
+    font-size: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.installation-item ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.installation-item li {
+    position: relative;
+    padding-left: 19px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #626262;
+}
+
+.installation-item li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    background: #c8202f;
+    border-radius: 50%;
+}
+
+.installation-item li:last-child {
+    margin-bottom: 0;
+}
+
+.installation-bottom {
+    max-width: 1050px;
+    margin: 45px auto 0;
+    text-align: center;
+}
+
+.installation-bottom h3 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.6;
+    color: #252525;
+    margin-bottom: 15px;
+}
+
+.installation-bottom p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #666;
+}
+
+.installation-button {
+    margin-top: 28px;
+    text-align: center;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .installation-grid {
+        gap: 20px;
+    }
+
+    .installation-item {
+        padding: 23px 20px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    .installation {
+        padding: 55px 0;
+    }
+
+    .installation .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .installation-intro {
+        margin-bottom: 30px;
+    }
+
+    .installation-intro h3 {
+        font-size: 17px;
+    }
+
+    .installation-intro p {
+        font-size: 14px;
+    }
+
+    .installation-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .installation-item {
+        padding: 23px 20px;
+    }
+
+    .installation-item h3 {
+        font-size: 16px;
+    }
+
+    .installation-item li {
+        font-size: 14px;
+    }
+
+    .installation-bottom h3 {
+        font-size: 17px;
+    }
+
+    .installation-bottom p {
+        font-size: 14px;
+    }
+}
+
+
+/* PHOTOS IN INSTALLATION SECTION */
+
+.installation-item img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 22px;
+}
+
+
+
+/* РІВНЕ ВИРІВНЮВАННЯ КАРТОК ПОСЛУГ */
+
+.installation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 25px;
+}
+
+.installation-item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+}
+
+.installation-item h3 {
+    min-height: 48px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.installation-item img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+
+.installation-item ul {
+    flex-grow: 1;
+    margin-bottom: 20px;
+}
+
+.installation-card-button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* ПЛАНШЕТ */
+@media (max-width: 900px) {
+    .installation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ТЕЛЕФОН */
+@media (max-width: 600px) {
+    .installation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .installation-item h3 {
+        min-height: auto;
+    }
+
+    .installation-item img {
+        height: 220px;
+    }
+}
+
+
+/* ОФОРМЛЕННЯ КНОПОК У КАРТКАХ */
+
+.installation-card-button {
+    display: inline-block;
+    width: fit-content;
+    margin-top: auto;
+    padding: 12px 20px;
+    background: #c8202f;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+
+.installation-card-button:hover {
+    background: #a71927;
+    color: #fff !important;
+    transform: translateY(-2px);
+}
+
+.section-accent {
+    display: block;
+    width: 65px;
+    height: 5px;
+    background: #c92332;
+    border-radius: 5px;
+    margin: 22px auto;
+}
+/* =================================
+   КНОПКА «ПЕРЕГЛЯНУТИ КАТАЛОГ»
+   БЛОК ПІД ГОЛОВНИМ СЛАЙДЕРОМ
+================================= */
+/* ГОЛОВНА КНОПКА КАТАЛОГУ */
+
+.catalog-main-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 28px;
+    padding: 16px 32px;
+
+    background: #d71920;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.catalog-main-button:hover {
+    background: #f02b32;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(215, 25, 32, 0.25);
+}
+
+/* =========================================
+   OUR WORKS — ГАЛЕРЕЯ РОБІТ
+   СЕКЦІЯ ПІСЛЯ ПОСЛУГ З МОНТАЖУ
+========================================= */
+
+.works-section {
+    padding: 85px 0;
+    background: #ffffff;
+}
+
+.works-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.works-heading .section-label {
+    color: #d71920;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.works-heading h2 {
+    margin-top: 10px;
+    color: #17191e;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+}
+
+.works-heading p {
+    margin-top: 12px;
+    color: #777e89;
+    font-size: 15px;
+}
+
+.works-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.works-item {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #f0f0f0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.works-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.works-item:hover img {
+    transform: scale(1.05);
+}
+
+/* ПЛАНШЕТ */
+
+@media (max-width: 900px) {
+    .works-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ТЕЛЕФОН */
+
+@media (max-width: 600px) {
+    .works-section {
+        padding: 55px 0;
+    }
+
+    .works-gallery {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+/* =========================================
+   OUR WORKS — ГОРИЗОНТАЛЬНИЙ СЛАЙДЕР ФОТО
+========================================= */
+
+.works-gallery {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 5px 2px 18px;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    cursor: grab;
+    scrollbar-width: thin;
+}
+
+.works-gallery:active {
+    cursor: grabbing;
+}
+
+.works-item {
+    flex: 0 0 45%;
+    scroll-snap-align: start;
+}
+
+/* ПЛАНШЕТ */
+
+@media (max-width: 900px) {
+    .works-item {
+        flex: 0 0 calc((100% - 22px) / 2);
+    }
+}
+
+/* ТЕЛЕФОН */
+
+@media (max-width: 600px) {
+    .works-item {
+        flex: 0 0 85%;
+    }
+}
+
+/* OUR WORKS — ПРИХОВУЄМО СМУГУ ПРОКРУЧУВАННЯ */
+
+.works-gallery {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.works-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================
+   OUR WORKS — ЗБІЛЬШЕННЯ ФОТОГРАФІЙ
+========================================= */
+
+.works-item img {
+    cursor: zoom-in;
+}
+
+.works-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.works-lightbox.is-open {
+    display: flex;
+}
+
+.works-lightbox img {
+    max-width: 90vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.works-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    color: #fff;
+    font-size: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* =========================================
+   OUR WORKS — ТРИ ФОТО В ОДИН РЯД
+========================================= */
+
+.works-gallery {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.works-item {
+    flex: 0 0 calc((100% - 44px) / 3);
+}
+
+/* ПЛАНШЕТ — ДВА ФОТО */
+
+@media (max-width: 900px) {
+    .works-item {
+        flex: 0 0 calc((100% - 22px) / 2);
+    }
+}
+
+/* ТЕЛЕФОН — ОДНЕ ФОТО */
+
+@media (max-width: 600px) {
+    .works-item {
+        flex: 0 0 100%;
+    }
+}
+
+/* =========================================
+   OUR WORKS — ТЕМНЕ ОФОРМЛЕННЯ ГАЛЕРЕЇ
+========================================= */
+
+.works-section {
+    background: #17191e;
+}
+
+.works-heading h2 {
+    color: #ffffff;
+}
+
+.works-heading p {
+    color: #c6c9ce;
+}
+
+.works-heading .section-label {
+    color: #ff555a;
+}
+
+/* =========================================
+   PRODUCTS — ФОНОВЕ ЗОБРАЖЕННЯ ДАХІВ
+   БЛОК ПІД ГОЛОВНИМ СЛАЙДЕРОМ
+========================================= */
+
+.products {
+    position: relative;
+    overflow: hidden;
+
+    background-color: #ffffff;
+    background-image:
+    linear-gradient(
+    rgba(255, 255, 255, 0.70),
+    rgba(255, 255, 255, 0.70)
+),
+    url("images/roof-background.png");
+    background-repeat: no-repeat;
+    background-position: center calc(100% +300px);
+    background-size: 100% auto;
+}
+
+.products .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* МОБІЛЬНА ВЕРСІЯ */
+
+@media (max-width: 760px) {
+    .products {
+        background-size: auto 65%;
+        background-position: center bottom;
+    }
+}
+
+/* PRODUCTS — ЧОРНИЙ КОЛІР ТЕКСТУ ОПИСУ */
+
+.products .section-heading p {
+    color: #17191e;
 }

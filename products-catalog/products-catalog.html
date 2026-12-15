@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Каталог продукції — ПрофМетДах</title>
+
+    <meta name="description" content="Каталог продукції ПрофМетДах: металочерепиця, покрівельний профнастил, фасадні рішення та комплектуючі.">
+
+    <meta name="theme-color" content="#17191e">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="products-catalog.css">
+</head>
+
+<body>
+
+    <!-- ШАПКА САЙТУ -->
+
+   
+<header class="header" id="header">
+
+    <div class="container header-container">
+
+        <!-- LOGO -->
+        <a href="../index.html#home" class="logo">
+            <div class="logo-animation">
+
+                <img class="logo-base"
+                     src="../images/logo-animation/logo-base.png"
+                     alt="ПрофМетДах">
+
+                <img class="roof-piece roof-dark"
+                     src="../images/logo-animation/roof-dark.png"
+                     alt="">
+
+                <img class="roof-piece roof-gray"
+                     src="../images/logo-animation/roof-gray.png"
+                     alt="">
+
+                <img class="roof-piece roof-red"
+                     src="../images/logo-animation/roof-red.png"
+                     alt="">
+
+            </div>
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation" id="navigation">
+
+            <a href="../index.html#products">Каталог</a>
+
+            <a href="../index.html#advantages">Переваги</a>
+
+            <a href="../index.html#how-it-works">Як це працює</a>
+
+            <a href="../index.html#production">Виробництво</a>
+
+             <a href="../index.html#installation">Послуги</a>
+
+            <a href="../index.html#faq">FAQ</a>
+
+            <a href="../index.html#contacts">Контакти</a>
+
+            <div class="nav-dropdown">
+
+                <a href="../geometry.html" class="nav-dropdown-title">
+                    Документації
+                </a>
+
+                <div class="nav-dropdown-menu">
+                    <a href="../about.html">Про компанію</a>
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Відкрити меню"
+            aria-expanded="false"
+            type="button">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+    <main class="catalog-page">
+
+        <!-- ВСТУП -->
+
+        <section class="catalog-intro">
+            <div class="container"> 
+
+                <h1>Каталог продукції</h1>
+
+                <p>
+                    Покрівельні та фасадні матеріали для надійного
+                    захисту й сучасного вигляду вашої будівлі.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- КАТАЛОГ -->
+
+        <section class="catalog-section">
+            <div class="container">
+
+                <div class="catalog-heading">
+                    <div>
+                        <h2>Наша продукція</h2>
+                        <p>Оберіть категорію та знайдіть потрібний товар.</p>
+                    </div>
+                </div>
+
+
+                <!-- КАТЕГОРІЇ -->
+
+                <nav class="catalog-categories" aria-label="Категорії продукції">
+
+                    <button class="category-button active"
+                            type="button"
+                            data-category="metal-tile">
+                        Металочерепиця
+                    </button>
+
+                    <button class="category-button"
+                            type="button"
+                            data-category="profnastil">
+                        Покрівельний профнастил
+                    </button>
+
+                    <button class="category-button"
+                            type="button"
+                            data-category="facade">
+                        Фасадні рішення
+                    </button>
+
+                    <button class="category-button"
+                            type="button"
+                            data-category="accessories">
+                        Комплектуючі
+                    </button>
+
+                </nav>
+
+
+                <!-- ПОШУК І СОРТУВАННЯ -->
+
+                <div class="catalog-toolbar">
+
+                    <div class="catalog-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="catalog-search"
+                            placeholder="Пошук за назвою або артикулом..."
+                            aria-label="Пошук товарів">
+                    </div>
+
+                    <div class="catalog-sort">
+                        <label for="catalog-sort">Сортувати:</label>
+
+                        <select id="catalog-sort">
+                            <option value="default">За замовчуванням</option>
+                            <option value="price-asc">Від дешевших</option>
+                            <option value="price-desc">Від дорожчих</option>
+                            <option value="name-asc">За назвою</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- ФІЛЬТРИ ТА ТОВАРИ -->
+
+                <div class="catalog-layout">
+
+
+                    <!-- ЛІВА ПАНЕЛЬ ФІЛЬТРІВ -->
+
+                    <aside class="catalog-filters">
+
+                        <div class="filters-heading">
+                            <h3>Фільтри</h3>
+
+                            <button type="button" id="reset-filters">
+                                Очистити
+                            </button>
+                        </div>
+
+
+                        <!-- КОЛІР RAL -->
+
+                        <div class="filter-group">
+
+                            <h4>Колір RAL</h4>
+
+                            <div id="filter-colors" class="filter-options">
+                                <!-- Варіанти кольорів будуть додані через JavaScript -->
+                            </div>
+
+                        </div>
+
+
+                        <!-- ТОВЩИНА МЕТАЛУ -->
+
+                        <div class="filter-group">
+
+                            <h4>Товщина металу</h4>
+
+                            <div id="filter-thickness" class="filter-options">
+                                <!-- Варіанти товщини будуть додані через JavaScript -->
+                            </div>
+
+                        </div>
+
+
+                        <!-- ТИП ПОКРИТТЯ -->
+
+                        <div class="filter-group">
+
+                            <h4>Тип покриття</h4>
+
+                            <div id="filter-coating" class="filter-options">
+                                <!-- Варіанти покриття будуть додані через JavaScript -->
+                            </div>
+
+                        </div>
+
+
+                        <!-- ВИРОБНИК СТАЛІ -->
+
+                        <div class="filter-group">
+
+                            <h4>Виробник сталі</h4>
+
+                            <div id="filter-manufacturer" class="filter-options">
+                                <!-- Варіанти виробників будуть додані через JavaScript -->
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+
+                    <!-- ПРАВА ЧАСТИНА З ТОВАРАМИ -->
+
+                    <div class="catalog-results">
+
+                        <div class="catalog-results-heading">
+
+                            <p id="catalog-results-count">
+                                Завантаження товарів...
+                            </p>
+
+                        </div>
+
+
+                        <!-- СЮДИ JAVASCRIPT ДОДАВАТИМЕ КАРТКИ ТОВАРІВ -->
+
+                        <div class="catalog-products-grid" id="catalog-products">
+
+                            <p class="catalog-loading">
+                                Завантаження каталогу...
+                            </p>
+
+                        </div>
+
+
+                        <!-- ПАГІНАЦІЯ -->
+
+                        <div class="catalog-pagination" id="catalog-pagination">
+                            <!-- Кнопки сторінок будуть додані через JavaScript -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПІДВАЛ -->
+
+    <footer>
+        <div class="container">
+            <p>© ПрофМетДах. Усі права захищені.</p>
+        </div>
+    </footer>
+
+
+    <!-- ФАЙЛИ КАТАЛОГУ -->
+
+    <script src="products-data.js"></script>
+    <script src="products-catalog.js"></script>
+
+</body>
+</html>

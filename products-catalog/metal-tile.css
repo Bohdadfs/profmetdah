@@ -1,0 +1,97 @@
+
+/* =================================
+   СТОРІНКА МЕТАЛОЧЕРЕПИЦІ
+================================= */
+
+.product-detail {
+    background: #f5f6f7;
+    color: #17191e;
+    font-family: 'Manrope', sans-serif;
+    min-height: 70vh;
+}
+
+/* ВСТУПНИЙ БЛОК */
+
+.product-detail-intro {
+    padding: 70px 0;
+    background: #17191e;
+    color: #ffffff;
+}
+
+.back-to-catalog {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #c83232;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.back-to-catalog:hover {
+    color: #ffffff;
+}
+
+.product-detail-intro h1 {
+    margin: 0 0 18px;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+}
+
+.product-detail-intro p {
+    margin: 0;
+    color: #c5c7cc;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* ОСНОВНИЙ ВМІСТ */
+
+.product-detail-content {
+    padding: 70px 0 90px;
+}
+
+.product-detail-image {
+    width: 100%;
+    max-width: 850px;
+    margin-bottom: 45px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.product-detail-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.product-detail-description {
+    max-width: 850px;
+}
+
+.product-detail-description h2 {
+    margin: 0 0 20px;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.product-detail-description p {
+    color: #686b72;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* МОБІЛЬНА ВЕРСІЯ */
+
+@media (max-width: 600px) {
+    .product-detail-intro {
+        padding: 50px 0;
+    }
+
+    .product-detail-content {
+        padding: 45px 0 60px;
+    }
+
+    .product-detail-description h2 {
+        font-size: 24px;
+    }
+}
