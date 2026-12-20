@@ -1,0 +1,58 @@
+/* =====================================================
+   БАНЕР «ДОПОМОЖЕМО ПІДІБРАТИ»
+   Креслярські аксонометричні малюнки у верхніх кутах:
+   профнастил (зліва) і металочерепиця (справа)
+===================================================== */
+
+.contacts {
+    --big: clamp(460px, 36vw, 880px);
+    --side: -6vw;
+
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid #e9ebee;
+    background-color: #fbfbfb;
+    background-image:
+        url("images/contacts/axo-profnastil.svg"),
+        url("images/contacts/axo-tile.svg"),
+        radial-gradient(ellipse 46% 62% at 50% 52%, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    background-repeat: no-repeat;
+    background-position:
+        left var(--side) top calc(var(--big) * -0.18),
+        right var(--side) top calc(var(--big) * -0.16),
+        center;
+    background-size:
+        var(--big) auto,
+        var(--big) auto,
+        100% 100%;
+}
+
+/* старі декоративні шари більше не потрібні */
+.contacts::before,
+.contacts::after {
+    content: none;
+}
+
+@media (max-width: 1600px) {
+    .contacts {
+        --big: 33vw;
+        --side: -7vw;
+    }
+}
+
+@media (max-width: 1366px) {
+    .contacts {
+        --big: 32vw;
+        --side: -7.5vw;
+    }
+}
+
+/* на вузьких екранах — тільки чистий фон, щоб нічого не заважало тексту */
+@media (max-width: 1000px) {
+    .contacts {
+        background-image:
+            radial-gradient(ellipse 70% 60% at 50% 55%, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+        background-position: center;
+        background-size: 100% 100%;
+    }
+}

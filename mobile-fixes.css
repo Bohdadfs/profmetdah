@@ -1,0 +1,113 @@
+/* =====================================================
+   ВИПРАВЛЕННЯ ДЛЯ ТЕЛЕФОНІВ (на комп'ютері нічого не змінює)
+===================================================== */
+
+@media (max-width: 760px) {
+
+    /* 1. Заголовки слайдів: «МЕТАЛОЧЕРЕПИЦЯ» не влазила в ширину екрана */
+    .hero-slide-content h1 {
+        font-size: clamp(28px, 9vw, 58px);
+    }
+
+    /* 2. Стрілки слайдера накривали заголовок — переносимо їх униз ліворуч */
+    .hero-arrow {
+        top: auto;
+        bottom: 18px;
+        transform: none;
+    }
+
+    .hero-arrow:hover {
+        transform: scale(1.08);
+    }
+
+    .hero-prev {
+        left: 25px;
+    }
+
+    .hero-next {
+        left: 75px;
+        right: auto;
+    }
+
+    /* лічильник слайдів ховався під круглою кнопкою дзвінка — ставимо поруч зі стрілками */
+    .hero-counter {
+        right: auto;
+        left: 132px;
+        bottom: 31px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    /* 3. Футер: колонка з мапою була зсунута на 25 px за лівий край */
+    .footer-map-column {
+        left: 0;
+    }
+
+    /* 4. Футер: однакове вирівнювання — заголовки і тексти ліворуч */
+    .footer-container,
+    .footer-column,
+    .footer-column p,
+    .footer-column a {
+        text-align: left;
+    }
+
+    .footer-map {
+        max-width: 100%;
+    }
+
+    .footer-socials {
+        justify-content: flex-start;
+    }
+}
+
+/* Кнопка меню: три смужки перетворюються на хрестик, коли меню відкрите */
+.menu-toggle span {
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Світлі сторінки (Про компанію, Документи): світла шапка і темне меню-бургер, щоб їх було видно */
+@media (max-width: 760px) {
+    body:has(.about-content) .header,
+    body:has(.geometry-layout) .header {
+        background: #ffffff;
+        border-bottom-color: #e5e5e5;
+    }
+
+    body:has(.about-content) .menu-toggle span,
+    body:has(.geometry-layout) .menu-toggle span {
+        background: #17191e;
+    }
+
+    .about-content,
+    .geometry-layout {
+        margin-top: 83px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* без великих пробілів між словами на вузькому екрані */
+    .about-content p {
+        text-align: left;
+        text-align-last: auto;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    /* сторінка документів на всю ширину */
+    .geometry-layout {
+        width: 100%;
+    }
+}

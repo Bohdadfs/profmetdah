@@ -1,0 +1,229 @@
+/* =====================================================
+   ГОЛОВНА — «НАШІ РОБОТИ»: шапка зі стрілками,
+   картки з номерами, смужка прогресу
+   (гортання, автопрокрутка і збільшення фото — як було)
+===================================================== */
+
+.works-section {
+    position: relative;
+    overflow: hidden;
+    padding: 96px 0 90px;
+}
+
+/* Шапка */
+
+.works-heading.works-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-bottom: 36px;
+    text-align: left;
+}
+
+.works-head .section-label {
+    color: #ff555a;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 1px;
+}
+
+.works-head h2 {
+    margin-top: 12px;
+    color: #ffffff;
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.works-head h2 span {
+    color: #e8333a;
+}
+
+.works-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.works-counter {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-right: 14px;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.works-current {
+    min-width: 2ch;
+    font-size: 34px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.works-total {
+    color: #7d838c;
+    font-size: 15px;
+}
+
+.works-arrow {
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.works-arrow:hover {
+    border-color: #d71920;
+    background: #d71920;
+}
+
+.works-arrow:active {
+    transform: scale(0.94);
+}
+
+.works-arrow:focus-visible {
+    outline: 2px solid #ff555a;
+    outline-offset: 3px;
+}
+
+/* Картки */
+
+.works-section .works-item {
+    position: relative;
+    aspect-ratio: 4 / 3.3;
+    border-radius: 16px;
+    background: #22252b;
+    box-shadow: none;
+}
+
+.works-section .works-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 11, 14, 0) 55%, rgba(10, 11, 14, 0.72) 100%);
+    pointer-events: none;
+}
+
+.works-section .works-item img {
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.works-section .works-item:hover img {
+    transform: scale(1.06);
+}
+
+.works-num {
+    position: absolute;
+    left: 20px;
+    bottom: 18px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+.works-num::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: #ff555a;
+}
+
+.works-zoom {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 16px;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+    pointer-events: none;
+}
+
+.works-section .works-item:hover .works-zoom {
+    background: #d71920;
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Смужка прогресу */
+
+.works-progress {
+    position: relative;
+    height: 3px;
+    margin-top: 26px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.works-progress span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 14.3%;
+    border-radius: 3px;
+    background: #d71920;
+    transition: width 0.4s ease;
+}
+
+/* Телефон */
+
+@media (max-width: 600px) {
+    .works-section {
+        padding: 64px 0 60px;
+    }
+
+    .works-heading.works-head {
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .works-nav {
+        width: 100%;
+    }
+
+    .works-counter {
+        margin-right: auto;
+    }
+
+    .works-current {
+        font-size: 28px;
+    }
+
+    .works-arrow {
+        width: 46px;
+        height: 46px;
+    }
+
+    .works-zoom {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

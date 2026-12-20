@@ -1,0 +1,517 @@
+/* =====================================================
+   ГОЛОВНА — БЛОК «ПРО КОМПАНІЮ»
+===================================================== */
+
+.about {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 0 120px;
+    background: #ffffff;
+}
+
+.about .container.about-x {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 80px;
+}
+
+/* Текст */
+
+.about-x-content .section-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 22px;
+    color: #d71920;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+/* значок — профіль профнастилу над заголовком */
+.about-x-content .section-label::before {
+    content: "";
+    width: 124px;
+    height: 21px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 18'%3E%3Cpolyline points='1,15 9,15 15,3 25,3 31,15 41,15 47,3 57,3 63,15 73,15 79,3 89,3 95,15 103,15' fill='none' stroke='%23d71920' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") left center / 124px 21px no-repeat;
+}
+
+.about .about-x-title {
+    margin: 0 0 24px;
+    color: #17191e;
+    font-size: clamp(30px, 3.2vw, 44px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.about .about-x-title span {
+    color: #d71920;
+}
+
+.about .about-x-content p {
+    max-width: 600px;
+    margin: 0;
+    color: #5f6773;
+    font-size: 15.5px;
+    line-height: 1.8;
+}
+
+.about .about-x-content p.about-x-lead {
+    margin-bottom: 14px;
+    color: #17191e;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.65;
+}
+
+/* Факти */
+
+.about-x-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-x-facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 18px 18px;
+    border-radius: 12px;
+    background: #f6f7f8;
+}
+
+.about-x-facts li::before {
+    content: "";
+    width: 28px;
+    height: 3px;
+    margin-bottom: 6px;
+    border-radius: 2px;
+    background: #d71920;
+}
+
+.about-x-facts strong {
+    color: #17191e;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+
+.about-x-facts span {
+    color: #5f6773;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Фото з рамкою і плашкою */
+
+.about-x-media {
+    position: relative;
+    margin: 0 24px 24px 0;
+}
+
+.about-x-media::before {
+    content: "";
+    position: absolute;
+    inset: 24px -24px -24px 24px;
+    z-index: 0;
+    border: 2px solid #d71920;
+    border-radius: 16px;
+}
+
+.about-x-media img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3.3;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 30px 60px -30px rgba(23, 25, 30, 0.45);
+}
+
+.about-x-badge {
+    position: absolute;
+    left: -28px;
+    bottom: 32px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 320px;
+    padding: 14px 20px 14px 14px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 18px 40px -18px rgba(23, 25, 30, 0.45);
+}
+
+.about-x-badge i {
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #d71920;
+    color: #ffffff;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-x-badge span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #5f6773;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.about-x-badge b {
+    color: #17191e;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* Адаптив */
+
+@media (max-width: 1100px) {
+    .about .container.about-x {
+        gap: 56px;
+    }
+
+    .about-x-facts strong {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 900px) {
+    .about {
+        padding: 80px 0 90px;
+    }
+
+    .about .container.about-x {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .about-x-badge {
+        left: 14px;
+        bottom: 14px;
+    }
+}
+
+@media (max-width: 560px) {
+    .about-x-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .about-x-media {
+        margin: 0 14px 14px 0;
+    }
+
+    .about-x-media::before {
+        inset: 14px -14px -14px 14px;
+    }
+}
+
+/* =====================================================
+   ГОЛОВНА — БЛОК «ВИРОБНИЦТВО»: логотип замість підпису
+===================================================== */
+
+.production-logo {
+    display: block;
+    width: clamp(200px, 21vw, 300px);
+    height: auto;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+/* =====================================================
+   ГОЛОВНА — БЛОК «НАШІ ПОСЛУГИ»: заголовок і вступ
+===================================================== */
+
+.installation .svc-head {
+    margin-bottom: 30px;
+}
+
+.installation .svc-head h2 {
+    margin-top: 0;
+    color: #17191e;
+    font-size: clamp(32px, 3.6vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.installation .svc-head h2 span {
+    color: #d71920;
+}
+
+.installation .svc-intro {
+    max-width: 860px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+/* три кроки: 01 виробляємо → 02 комплектуємо → 03 монтуємо */
+.svc-steps {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 56px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.svc-steps li {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 22px 13px 14px;
+    border: 1px solid #e3e6ea;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 10px 24px -18px rgba(23, 25, 30, 0.4);
+    color: #17191e;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.svc-steps b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #d71920;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+.svc-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -46px;
+    width: 36px;
+    height: 2px;
+    background: linear-gradient(90deg, #d71920, rgba(215, 25, 32, 0.25));
+}
+
+.installation .svc-intro p {
+    max-width: 760px;
+    margin: 28px auto 0;
+    color: #5f6773;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* роздільник «наші основні напрями роботи» */
+.installation .svc-intro h3.svc-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 46px 0 0;
+    color: #17191e;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.svc-divider::before,
+.svc-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #dcdfe3;
+}
+
+@media (max-width: 700px) {
+    .svc-steps {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .svc-steps li:not(:last-child)::after {
+        display: none;
+    }
+
+    .installation .svc-intro h3.svc-divider {
+        gap: 12px;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+}
+
+/* =====================================================
+   ГОЛОВНА — «НАШІ ПОСЛУГИ»: підсумкова картка-заклик
+===================================================== */
+
+.installation .installation-bottom.svc-cta {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 40px;
+    max-width: 1050px;
+    margin: 56px auto 0;
+    padding: 42px 44px 42px 50px;
+    border-radius: 20px;
+    background: #17191e;
+    text-align: left;
+    box-shadow: 0 30px 60px -36px rgba(23, 25, 30, 0.6);
+}
+
+/* червона смуга-акцент зліва */
+.svc-cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6px;
+    background: #d71920;
+}
+
+/* ледь помітний візерунок із профілів праворуч */
+.svc-cta::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='40' viewBox='0 0 104 40'%3E%3Cpath d='M0 30 H10 L18 10 H34 L42 30 H62 L70 10 H86 L94 30 H104' fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 104px 40px repeat;
+    opacity: 0.07;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+    mask-image: linear-gradient(90deg, transparent, #000 70%);
+    pointer-events: none;
+}
+
+.svc-cta-text,
+.svc-cta-actions {
+    position: relative;
+    z-index: 1;
+}
+
+.installation .svc-cta h3 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.installation .svc-cta h3 span {
+    color: #e8333a;
+}
+
+.installation .svc-cta p {
+    max-width: 620px;
+    margin: 0;
+    color: #b9bec6;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.svc-cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    min-width: 250px;
+}
+
+.svc-cta-actions .btn {
+    justify-content: center;
+    text-align: center;
+}
+
+.svc-cta-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.svc-cta-phone i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(215, 25, 32, 0.18);
+    color: #ff555a;
+    font-size: 14px;
+}
+
+.svc-cta-phone:hover {
+    color: #ff555a;
+}
+
+@media (max-width: 860px) {
+    .installation .installation-bottom.svc-cta {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        padding: 34px 26px 32px 32px;
+    }
+
+    .svc-cta-actions {
+        min-width: 0;
+    }
+
+    .svc-cta::after {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   ГОЛОВНА — БЛОК «ПОКРІВЕЛЬНІ РІШЕННЯ» під слайдером
+===================================================== */
+
+.products .section-heading h2 span {
+    color: #d71920;
+}
+
+.products-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.products-actions .catalog-main-button {
+    gap: 10px;
+    margin-top: 0;
+}
+
+.products-actions .catalog-main-button i {
+    font-size: 13px;
+    transition: transform 0.3s ease;
+}
+
+.products-actions .catalog-main-button:hover i {
+    transform: translateX(4px);
+}

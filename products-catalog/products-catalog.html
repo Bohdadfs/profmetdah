@@ -16,10 +16,14 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Шрифти технічного стилю каталогу -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="products-catalog.css">
+    <link rel="stylesheet" href="../mobile-fixes.css">
 </head>
 
 <body>
@@ -61,7 +65,7 @@
 
             <a href="../index.html#advantages">Переваги</a>
 
-            <a href="../index.html#how-it-works">Як це працює</a>
+            <a href="../index.html#about">Про компанію</a>
 
             <a href="../index.html#production">Виробництво</a>
 
@@ -112,154 +116,150 @@
         <section class="catalog-intro">
             <div class="container"> 
 
-                <h1>Каталог продукції</h1>
+                <nav class="intro-crumbs" aria-label="Ви тут">
+                    <a href="../index.html">Головна</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Каталог</span>
+                </nav>
+
+                <h1>Каталог <span>продукції</span></h1>
+
+                <div class="intro-line" aria-hidden="true"></div>
 
                 <p>
                     Покрівельні та фасадні матеріали для надійного
                     захисту й сучасного вигляду вашої будівлі.
                 </p>
 
+
             </div>
         </section>
 
 
-        <!-- КАТАЛОГ -->
+        <!-- КАТАЛОГ (технічний стиль) -->
 
         <section class="catalog-section">
             <div class="container">
 
                 <div class="catalog-heading">
                     <div>
+                        <span class="catalog-index">01 / Каталог</span>
                         <h2>Наша продукція</h2>
                         <p>Оберіть категорію та знайдіть потрібний товар.</p>
                     </div>
+
+                    <dl class="catalog-stats">
+                        <div>
+                            <dt>Категорій</dt>
+                            <dd id="stat-categories">4</dd>
+                        </div>
+                        <div>
+                            <dt>Позицій</dt>
+                            <dd id="stat-products">—</dd>
+                        </div>
+                        <div>
+                            <dt>Кольорів RAL</dt>
+                            <dd id="stat-colors">—</dd>
+                        </div>
+                    </dl>
                 </div>
 
-
-                <!-- КАТЕГОРІЇ -->
-
-                <nav class="catalog-categories" aria-label="Категорії продукції">
-
-                    <button class="category-button active"
-                            type="button"
-                            data-category="metal-tile">
-                        Металочерепиця
-                    </button>
-
-                    <button class="category-button"
-                            type="button"
-                            data-category="profnastil">
-                        Покрівельний профнастил
-                    </button>
-
-                    <button class="category-button"
-                            type="button"
-                            data-category="facade">
-                        Фасадні рішення
-                    </button>
-
-                    <button class="category-button"
-                            type="button"
-                            data-category="accessories">
-                        Комплектуючі
-                    </button>
-
-                </nav>
-
-
-                <!-- ПОШУК І СОРТУВАННЯ -->
-
-                <div class="catalog-toolbar">
-
-                    <div class="catalog-search">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-
-                        <input
-                            type="search"
-                            id="catalog-search"
-                            placeholder="Пошук за назвою або артикулом..."
-                            aria-label="Пошук товарів">
-                    </div>
-
-                    <div class="catalog-sort">
-                        <label for="catalog-sort">Сортувати:</label>
-
-                        <select id="catalog-sort">
-                            <option value="default">За замовчуванням</option>
-                            <option value="price-asc">Від дешевших</option>
-                            <option value="price-desc">Від дорожчих</option>
-                            <option value="name-asc">За назвою</option>
-                        </select>
-                    </div>
-
-                </div>
-
-
-                <!-- ФІЛЬТРИ ТА ТОВАРИ -->
 
                 <div class="catalog-layout">
 
+                    <!-- ЛІВА ПАНЕЛЬ: КАТЕГОРІЇ ТА ФІЛЬТРИ -->
 
-                    <!-- ЛІВА ПАНЕЛЬ ФІЛЬТРІВ -->
+                    <aside class="catalog-sidebar">
 
-                    <aside class="catalog-filters">
+                        <nav class="catalog-categories" aria-label="Категорії продукції">
 
-                        <div class="filters-heading">
-                            <h3>Фільтри</h3>
+                            <div class="catalog-panel-title">Категорії</div>
 
-                            <button type="button" id="reset-filters">
-                                Очистити
+                            <button class="category-button active" type="button" data-category="metal-tile">
+                                <span class="category-num">01</span>
+                                <span class="category-name">Металочерепиця</span>
+                                <span class="category-count" data-count-for="metal-tile"></span>
                             </button>
-                        </div>
+
+                            <button class="category-button" type="button" data-category="profnastil">
+                                <span class="category-num">02</span>
+                                <span class="category-name">Покрівельний профнастил</span>
+                                <span class="category-count" data-count-for="profnastil"></span>
+                            </button>
+
+                            <button class="category-button" type="button" data-category="facade">
+                                <span class="category-num">03</span>
+                                <span class="category-name">Фасадні рішення</span>
+                                <span class="category-count" data-count-for="facade"></span>
+                            </button>
+
+                            <button class="category-button" type="button" data-category="accessories">
+                                <span class="category-num">04</span>
+                                <span class="category-name">Комплектуючі</span>
+                                <span class="category-count" data-count-for="accessories"></span>
+                            </button>
+
+                        </nav>
 
 
-                        <!-- КОЛІР RAL -->
+                        <div class="catalog-filters">
 
-                        <div class="filter-group">
+                            <div class="filters-heading">
+                                <h3>Фільтри</h3>
 
-                            <h4>Колір RAL</h4>
-
-                            <div id="filter-colors" class="filter-options">
-                                <!-- Варіанти кольорів будуть додані через JavaScript -->
+                                <button type="button" id="reset-filters">
+                                    Очистити
+                                </button>
                             </div>
 
-                        </div>
 
+                            <!-- ТИП ТОВАРУ (показується, коли в категорії є кілька типів) -->
 
-                        <!-- ТОВЩИНА МЕТАЛУ -->
-
-                        <div class="filter-group">
-
-                            <h4>Товщина металу</h4>
-
-                            <div id="filter-thickness" class="filter-options">
-                                <!-- Варіанти товщини будуть додані через JavaScript -->
+                            <div class="filter-group">
+                                <h4>Тип товару</h4>
+                                <div id="filter-group" class="filter-options">
+                                    <!-- Типи товарів будуть додані через JavaScript -->
+                                </div>
                             </div>
 
-                        </div>
 
+                            <!-- КОЛІР RAL -->
 
-                        <!-- ТИП ПОКРИТТЯ -->
-
-                        <div class="filter-group">
-
-                            <h4>Тип покриття</h4>
-
-                            <div id="filter-coating" class="filter-options">
-                                <!-- Варіанти покриття будуть додані через JavaScript -->
+                            <div class="filter-group">
+                                <h4>Колір RAL</h4>
+                                <div id="filter-colors" class="filter-options">
+                                    <!-- Варіанти кольорів будуть додані через JavaScript -->
+                                </div>
                             </div>
 
-                        </div>
+
+                            <!-- ТОВЩИНА МЕТАЛУ -->
+
+                            <div class="filter-group">
+                                <h4>Товщина металу</h4>
+                                <div id="filter-thickness" class="filter-options">
+                                    <!-- Варіанти товщини будуть додані через JavaScript -->
+                                </div>
+                            </div>
 
 
-                        <!-- ВИРОБНИК СТАЛІ -->
+                            <!-- ТИП ПОКРИТТЯ -->
 
-                        <div class="filter-group">
+                            <div class="filter-group">
+                                <h4>Тип покриття</h4>
+                                <div id="filter-coating" class="filter-options">
+                                    <!-- Варіанти покриття будуть додані через JavaScript -->
+                                </div>
+                            </div>
 
-                            <h4>Виробник сталі</h4>
 
-                            <div id="filter-manufacturer" class="filter-options">
-                                <!-- Варіанти виробників будуть додані через JavaScript -->
+                            <!-- ВИРОБНИК СТАЛІ -->
+
+                            <div class="filter-group">
+                                <h4>Виробник сталі</h4>
+                                <div id="filter-manufacturer" class="filter-options">
+                                    <!-- Варіанти виробників будуть додані через JavaScript -->
+                                </div>
                             </div>
 
                         </div>
@@ -267,27 +267,48 @@
                     </aside>
 
 
-                    <!-- ПРАВА ЧАСТИНА З ТОВАРАМИ -->
+                    <!-- ПРАВА ЧАСТИНА: ПОШУК, СОРТУВАННЯ, ТОВАРИ -->
 
                     <div class="catalog-results">
 
-                        <div class="catalog-results-heading">
+                        <div class="catalog-toolbar">
 
+                            <div class="catalog-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input
+                                    type="search"
+                                    id="catalog-search"
+                                    placeholder="Пошук за назвою або артикулом..."
+                                    aria-label="Пошук товарів">
+                            </div>
+
+                            <div class="catalog-sort">
+                                <label for="catalog-sort">Сортування:</label>
+
+                                <select id="catalog-sort">
+                                    <option value="default">За замовчуванням</option>
+                                    <option value="price-asc">Від дешевших</option>
+                                    <option value="price-desc">Від дорожчих</option>
+                                    <option value="name-asc">За назвою</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="catalog-results-heading">
                             <p id="catalog-results-count">
                                 Завантаження товарів...
                             </p>
-
                         </div>
 
 
                         <!-- СЮДИ JAVASCRIPT ДОДАВАТИМЕ КАРТКИ ТОВАРІВ -->
 
                         <div class="catalog-products-grid" id="catalog-products">
-
                             <p class="catalog-loading">
                                 Завантаження каталогу...
                             </p>
-
                         </div>
 
 
@@ -321,5 +342,7 @@
     <script src="products-data.js"></script>
     <script src="products-catalog.js"></script>
 
+
+<script src="../menu.js"></script>
 </body>
 </html>

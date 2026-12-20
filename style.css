@@ -2878,3 +2878,157 @@ padding-top: 20px;
 .products .section-heading p {
     color: #17191e;
 }
+
+/* =========================================
+   CONTACTS — ТЕХНІЧНИЙ ФОН
+   ========================================= */
+
+.contacts {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #fff;
+}
+
+/* Ледь помітна креслярська сітка */
+.contacts::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(32, 35, 40, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(32, 35, 40, 0.035) 1px, transparent 1px);
+
+    background-size: 38px 38px;
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 15%,
+        black 85%,
+        transparent
+    );
+
+    opacity: 0.55;
+}
+
+/* Декоративні лінії, що нагадують профіль покрівлі */
+.contacts::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+
+    width: 650px;
+    height: 280px;
+
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+
+    background:
+        repeating-linear-gradient(
+            165deg,
+            transparent 0,
+            transparent 27px,
+            rgba(190, 40, 52, 0.10) 28px,
+            transparent 30px,
+            transparent 54px
+        );
+
+    opacity: 0.65;
+}
+
+.contacts {
+    position: relative;
+    overflow: hidden;
+    background:
+        #fff url("images/contacts-roof-bg.png")
+        center center / cover no-repeat;
+}
+
+.contacts .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Легка біла вуаль для читабельності тексту */
+.contacts::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+
+@media (max-width: 760px) {
+    .contacts {
+        background-position: center;
+        background-size: auto 100%;
+    }
+}
+
+/* Фон контактної секції — зменшений і приглушений */
+.contacts {
+    position: relative;
+    overflow: hidden;
+    background-color: #fff;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.30),
+            rgba(255, 255, 255, 0.30)
+        ),
+        url("images/contacts-roof-bg.png");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 88% auto;
+}
+
+/* Фон контактної секції — зменшений і приглушений */
+.contacts {
+    position: relative;
+    overflow: hidden;
+    background-color: #fff;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.30),
+            rgba(255, 255, 255, 0.30)
+        ),
+        url("images/contacts-roof-bg.png");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 88% auto;
+}
+
+/* Мобільна версія */
+@media (max-width: 760px) {
+    .contacts {
+        background-size: 150% auto;
+        background-position: center;
+    }
+}
+
+/* Фон контактної секції для ПК */
+.contacts {
+    position: relative;
+    overflow: hidden;
+    background-color: #fff;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.30),
+            rgba(255, 255, 255, 0.30)
+        ),
+        url("images/contacts-roof-bg.png");
+
+    background-repeat: no-repeat;
+    background-position: center 80%;
+    background-size: 135%auto;
+}

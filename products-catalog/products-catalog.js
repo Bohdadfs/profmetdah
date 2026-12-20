@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const resetButton = document.getElementById("reset-filters");
 
     const filterContainers = {
+        group: document.getElementById("filter-group"),
         color: document.getElementById("filter-colors"),
         thickness: document.getElementById("filter-thickness"),
         coating: document.getElementById("filter-coating"),
@@ -24,16 +25,181 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentCategory = "metal-tile";
     let currentPage = 1;
-    const productsPerPage = 6;
+    const productsPerPage = 12;
     // Вибраний колір профнастилу
 let selectedMetalColor = "#681b27";
 
-    let selectedFilters = {
-        color: [],
-        thickness: [],
-        coating: [],
-        manufacturer: []
+    // Категорії, де зображення перефарбовується у вибраний колір RAL
+    const ralCategories = ["profnastil", "metal-tile", "facade"];
+
+    // JPG-фото (без прозорого фону) не перефарбовуємо
+    function isRecolorable(product) {
+        return (
+            ralCategories.includes(product.category) &&
+            !/\.jpe?g$/i.test(product.image)
+        );
+    }
+
+    function createEmptyFilters() {
+        return {
+            group: [],
+            color: [],
+            thickness: [],
+            coating: [],
+            manufacturer: []
+        };
+    }
+
+    let selectedFilters = createEmptyFilters();
+
+
+    // ЗНАЧЕННЯ ХАРАКТЕРИСТИКИ ТОВАРУ
+    // Товар може мати одне значення (color: "RAL 8017")
+    // або кілька (colors: ["RAL 3005", "RAL 8017"])
+
+    const pluralKeys = {
+        color: "colors",
+        thickness: "thicknesses",
+        coating: "coatings",
+        manufacturer: "manufacturers"
     };
+
+    function getProductValues(product, key) {
+        const many = product[pluralKeys[key]];
+
+        if (Array.isArray(many)) {
+            return many;
+        }
+
+        return product[key] ? [product[key]] : [];
+    }
+
+    function matchesFilter(product, key) {
+        return (
+            selectedFilters[key].length === 0 ||
+            getProductValues(product, key).some(value =>
+                selectedFilters[key].includes(value)
+            )
+        );
+    }
+
+    function pluralColors(count) {
+        const lastTwo = count % 100;
+        const last = count % 10;
+
+        if (lastTwo >= 11 && lastTwo <= 14) return `${count} кольорів`;
+        if (last === 1) return `${count} колір`;
+        if (last >= 2 && last <= 4) return `${count} кольори`;
+        return `${count} кольорів`;
+    }
+
+    // Ціна: "726 грн", "від 186 грн/м²" або "Ціна за запитом"
+    function formatPrice(product) {
+        const value = Number(product.price);
+
+        if (!value) {
+            return "Ціна за запитом";
+        }
+
+        const prefix = product.priceFrom ? "від " : "";
+        const unit = product.priceUnit ? `/${product.priceUnit}` : "";
+
+        return `${prefix}${value.toLocaleString("uk-UA")} грн${unit}`;
+    }
+
+    // Кольори для маленьких зразків у фільтрі (приблизні відтінки)
+    const swatchColors = {
+        "RAL 1015": "#e6d2b5", "RAL 3005": "#681b27", "RAL 3009": "#6d342d", "RAL 3011": "#781f19",
+        "RAL 5005": "#07519a", "RAL 6005": "#07543a", "RAL 6020": "#2e3a23", "RAL 7004": "#969992",
+        "RAL 7016": "#383e42", "RAL 7024": "#45494c", "RAL 8004": "#8e402a", "RAL 8017": "#513326",
+        "RAL 8019": "#3d3635", "RAL 9003": "#f4f4f4", "RAL 9005": "#0e0e10", "RAL 9006": "#a5a5a5",
+        "RAL 9016": "#f6f6f6", "Алюмоцинк": "#b9bcc0", "Оцинк": "#c4c7cb", "Венге": "#4a3326",
+        "Золотий дуб 3D": "#b5813e", "Бежевий": "#d9c7a5", "Білий": "#f4f2ec", "Горіх": "#7a4e2d",
+        "Графітовий": "#45494c", "Дерево Вінчестер": "#a0703f", "Золотий дуб": "#b5813e",
+        "Коричневий": "#5a3a26", "Світла сосна": "#d8b783", "Світло-сірий": "#c9cbcc",
+        "Темний дуб": "#4f3423", "Червоне дерево": "#6a2a1f", "Червоне дерево тік": "#7d3b22", "Яблуня": "#c48a5a"
+    };
+
+    function getSwatchColor(value) {
+        const ral = (value.match(/RAL\s*\d{4}/) || [])[0];
+        return swatchColors[ral ? ral.replace(/\s+/, " ") : value] || null;
+    }
+
+    // Таблиця характеристик у картці (до 3 рядків)
+    function getSpecs(product) {
+        const rows = [];
+        const thicknesses = getProductValues(product, "thickness");
+        const coatings = getProductValues(product, "coating");
+
+        if (product.waveHeight) rows.push(["Висота хвилі", product.waveHeight]);
+        if (product.usefulWidth) rows.push(["Ширина корисна", product.usefulWidth]);
+        if (product.profile) rows.push(["Профіль", product.profile]);
+        if (product.group && !product.waveHeight) rows.push(["Тип", product.group]);
+
+        if (thicknesses.length === 1) {
+            rows.push(["Товщина", `${thicknesses[0]} мм`]);
+        } else if (thicknesses.length > 1) {
+            rows.push(["Товщина", `${thicknesses[0]}–${thicknesses[thicknesses.length - 1]} мм`]);
+        }
+
+        if (coatings.length === 1) {
+            rows.push(["Покриття", coatings[0]]);
+        } else if (coatings.length > 1) {
+            rows.push(["Покриття", `${coatings.length} види`]);
+        }
+
+        if (Array.isArray(product.colors)) {
+            rows.push(["Кольорів", String(product.colors.length)]);
+        } else if (product.color && !isRecolorable(product)) {
+            rows.push(["Колір", product.color]);
+        }
+
+        return rows.slice(0, 3);
+    }
+
+    const pad2 = number => String(number).padStart(2, "0");
+
+    // Товари без ціни при сортуванні йдуть у кінець
+    function priceForSort(product, direction) {
+        const value = Number(product.price);
+
+        if (!value) {
+            return direction === "asc" ? Infinity : -Infinity;
+        }
+
+        return value;
+    }
+
+    // Короткий опис під назвою товару
+    function getCharacteristicsText(product) {
+        const parts = [];
+
+        if (product.group) {
+            parts.push(product.group);
+        }
+
+        if (Array.isArray(product.colors)) {
+            parts.push(pluralColors(product.colors.length));
+        } else if (product.color) {
+            parts.push(product.color);
+        }
+
+        const thicknesses = getProductValues(product, "thickness");
+
+        if (thicknesses.length === 1) {
+            parts.push(`${thicknesses[0]} мм`);
+        } else if (thicknesses.length > 1) {
+            parts.push(`${thicknesses[0]}–${thicknesses[thicknesses.length - 1]} мм`);
+        }
+
+        const coatings = getProductValues(product, "coating");
+
+        if (coatings.length && !product.group) {
+            parts.push(coatings.join(" / "));
+        }
+
+        return parts.join(" · ");
+    }
 
 
     // ОТРИМАННЯ ТОВАРІВ ПОТОЧНОЇ КАТЕГОРІЇ
@@ -52,6 +218,11 @@ let selectedMetalColor = "#681b27";
         const categoryProducts = getCategoryProducts();
 
         const filterSettings = [
+            {
+                key: "group",
+                property: "group",
+                container: filterContainers.group
+            },
             {
                 key: "color",
                 property: "color",
@@ -76,17 +247,26 @@ let selectedMetalColor = "#681b27";
 
         filterSettings.forEach(filter => {
 
+            if (!filter.container) {
+                return;
+            }
+
             const values = [
                 ...new Set(
                     categoryProducts
-                        .map(product => product[filter.property])
+                        .flatMap(product => getProductValues(product, filter.property))
                         .filter(Boolean)
                 )
-            ].sort();
+            ];
+
+            // Типи товарів лишаємо в порядку, як у products-data.js
+            if (filter.key !== "group") {
+                values.sort((a, b) => a.localeCompare(b, "uk", { numeric: true }));
+            }
 
             if (
     filter.key === "color" &&
-    ["profnastil", "metal-tile"].includes(currentCategory)
+    ralCategories.includes(currentCategory)
 ) {
     values.splice(0, values.length,
         "RAL 3005",
@@ -106,7 +286,7 @@ let selectedMetalColor = "#681b27";
                 const checkbox = document.createElement("input");
                 checkbox.type =
     filter.key === "color" &&
-    ["profnastil", "metal-tile"].includes(currentCategory)
+    ralCategories.includes(currentCategory)
         ? "radio"
         : "checkbox";
 
@@ -147,14 +327,35 @@ if (checkbox.type === "radio") {
                 text.textContent = value;
 
                 label.appendChild(checkbox);
+
+                if (filter.key === "color") {
+                    const swatch = document.createElement("span");
+                    swatch.className = "filter-swatch";
+                    swatch.style.background = getSwatchColor(value) || "#cfcfcf";
+                    label.appendChild(swatch);
+
+                    // Для металочерепиці/профнастилу/фасадів одразу позначаємо колір, у який зараз пофарбовані фото
+                    if (
+                        checkbox.type === "radio" &&
+                        selectedFilters.color.length === 0 &&
+                        getSwatchColor(value) === selectedMetalColor
+                    ) {
+                        checkbox.checked = true;
+                    }
+                }
+
                 label.appendChild(text);
 
                 filter.container.appendChild(label);
             });
 
-            if (values.length === 0) {
-                filter.container.innerHTML =
-                    '<span class="catalog-filter-empty">Немає варіантів</span>';
+            // Ховаємо групу фільтрів, якщо в категорії немає варіантів
+            const filterGroup = filter.container.closest(".filter-group");
+
+            if (filterGroup) {
+                // Фільтр «Тип товару» має сенс лише коли типів кілька
+                const minValues = filter.key === "group" ? 2 : 1;
+                filterGroup.hidden = values.length < minValues;
             }
         });
     }
@@ -170,27 +371,24 @@ if (checkbox.type === "radio") {
 
             const matchesSearch =
                 product.name.toLowerCase().includes(searchText) ||
-                product.article.toLowerCase().includes(searchText);
+                product.article.toLowerCase().includes(searchText) ||
+                (product.group || "").toLowerCase().includes(searchText);
+
+            const matchesGroup = matchesFilter(product, "group");
 
             const matchesColor =
-    ["profnastil", "metal-tile"].includes(currentCategory) ||
-    selectedFilters.color.length === 0 ||
-    selectedFilters.color.includes(product.color);
+    ralCategories.includes(currentCategory) ||
+    matchesFilter(product, "color");
 
-            const matchesThickness =
-                selectedFilters.thickness.length === 0 ||
-                selectedFilters.thickness.includes(product.thickness);
+            const matchesThickness = matchesFilter(product, "thickness");
 
-            const matchesCoating =
-                selectedFilters.coating.length === 0 ||
-                selectedFilters.coating.includes(product.coating);
+            const matchesCoating = matchesFilter(product, "coating");
 
-            const matchesManufacturer =
-                selectedFilters.manufacturer.length === 0 ||
-                selectedFilters.manufacturer.includes(product.manufacturer);
+            const matchesManufacturer = matchesFilter(product, "manufacturer");
 
             return (
                 matchesSearch &&
+                matchesGroup &&
                 matchesColor &&
                 matchesThickness &&
                 matchesCoating &&
@@ -204,11 +402,15 @@ if (checkbox.type === "radio") {
         switch (sortSelect.value) {
 
             case "price-asc":
-                filtered.sort((a, b) => a.price - b.price);
+                filtered.sort((a, b) =>
+                    priceForSort(a, "asc") - priceForSort(b, "asc")
+                );
                 break;
 
             case "price-desc":
-                filtered.sort((a, b) => b.price - a.price);
+                filtered.sort((a, b) =>
+                    priceForSort(b, "desc") - priceForSort(a, "desc")
+                );
                 break;
 
             case "name-asc":
@@ -228,10 +430,25 @@ if (checkbox.type === "radio") {
 
         const filteredProducts = getFilteredProducts();
 
-        const visibleProducts = filteredProducts;
+        const totalPages = Math.max(
+            1,
+            Math.ceil(filteredProducts.length / productsPerPage)
+        );
 
-        resultsCount.textContent =
-            `Знайдено товарів: ${filteredProducts.length}`;
+        if (currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+        const startIndex = (currentPage - 1) * productsPerPage;
+
+        const visibleProducts = filteredProducts.slice(
+            startIndex,
+            startIndex + productsPerPage
+        );
+
+        resultsCount.textContent = filteredProducts.length
+            ? `Показано ${startIndex + 1}–${startIndex + visibleProducts.length} з ${filteredProducts.length}`
+            : "Показано 0 з 0";
 
         productsContainer.innerHTML = "";
 
@@ -249,18 +466,30 @@ if (checkbox.type === "radio") {
         }
 
 
-        visibleProducts.forEach(product => {
+        visibleProducts.forEach((product, index) => {
 
             const card = document.createElement("article");
             card.className = "catalog-product-card";
 
+            // Верхній рядок картки: порядковий номер і артикул
+            const head = document.createElement("div");
+            head.className = "catalog-card-head";
+
+            const number = document.createElement("span");
+            number.className = "catalog-card-index";
+            number.textContent = pad2(startIndex + index + 1);
+
+            const article = document.createElement("span");
+            article.className = "catalog-product-article";
+            article.textContent = product.article;
+
+            head.appendChild(number);
+            head.appendChild(article);
+
             const imageWrapper = document.createElement("div");
             imageWrapper.className = "catalog-product-image";
 
-            if (
-    product.category === "profnastil" ||
-    product.category === "metal-tile"
-) {
+            if (isRecolorable(product)) {
     imageWrapper.classList.add("metal-color-enabled");
     imageWrapper.style.setProperty("--metal-color", selectedMetalColor);
 }
@@ -269,10 +498,24 @@ if (checkbox.type === "radio") {
             image.alt = product.name;
             image.loading = "lazy";
 
-        if (
-    product.category === "profnastil" ||
-    product.category === "metal-tile"
-) {
+            // 3D-зображення на прозорому фоні показуємо повністю, без обрізання
+            if (product.source) {
+                imageWrapper.classList.add("is-render");
+            }
+
+            // Якщо фото не завантажилось — показуємо запасне
+            image.addEventListener("error", () => {
+                const fallback = product.category === "facade"
+                    ? "../images/products/product-facade.jpg"
+                    : "../images/products/accessories.jpg";
+
+                if (!image.src.endsWith(fallback.replace("..", ""))) {
+                    imageWrapper.classList.remove("is-render", "metal-color-enabled");
+                    image.src = fallback;
+                }
+            }, { once: true });
+
+        if (isRecolorable(product)) {
     imageWrapper.style.setProperty(
         "--metal-mask",
         `url("${image.src}")`
@@ -284,29 +527,50 @@ if (checkbox.type === "radio") {
             const info = document.createElement("div");
             info.className = "catalog-product-info";
 
-            const article = document.createElement("div");
-            article.className = "catalog-product-article";
-            article.textContent = `Артикул: ${product.article}`;
-
             const title = document.createElement("h3");
             title.textContent = product.name;
 
+            // Таблиця характеристик
+            const specs = document.createElement("dl");
+            specs.className = "catalog-specs";
+
+            getSpecs(product).forEach(([name, value]) => {
+                const row = document.createElement("div");
+                const dt = document.createElement("dt");
+                const dd = document.createElement("dd");
+                dt.textContent = name;
+                dd.textContent = value;
+                row.appendChild(dt);
+                row.appendChild(dd);
+                specs.appendChild(row);
+            });
+
+            // Нижній рядок: ціна і кнопка запиту
+            const foot = document.createElement("div");
+            foot.className = "catalog-card-foot";
+
             const price = document.createElement("p");
             price.className = "catalog-product-price";
-            price.textContent =
-                `${Number(product.price).toLocaleString("uk-UA")} грн`;
+            price.textContent = formatPrice(product);
 
-            const characteristics = document.createElement("div");
-            characteristics.className = "catalog-product-characteristics";
+            if (!Number(product.price)) {
+                price.classList.add("is-on-request");
+            }
 
-            characteristics.textContent =
-                `${product.color} · ${product.thickness} мм · ${product.coating}`;
+            const request = document.createElement("a");
+            request.className = "catalog-request";
+            request.href = "../index.html#contacts";
+            request.textContent = "+ Запит";
+            request.setAttribute("aria-label", `Запит ціни: ${product.name}`);
 
-            info.appendChild(article);
+            foot.appendChild(price);
+            foot.appendChild(request);
+
             info.appendChild(title);
-            info.appendChild(characteristics);
-            info.appendChild(price);
+            info.appendChild(specs);
+            info.appendChild(foot);
 
+            card.appendChild(head);
             card.appendChild(imageWrapper);
             card.appendChild(info);
 
@@ -332,7 +596,7 @@ if (checkbox.type === "radio") {
             const button = document.createElement("button");
 
             button.type = "button";
-            button.textContent = page;
+            button.textContent = pad2(page);
 
             if (page === currentPage) {
                 button.classList.add("active");
@@ -341,9 +605,28 @@ if (checkbox.type === "radio") {
             button.addEventListener("click", () => {
                 currentPage = page;
                 renderProducts();
+
+                document
+                    .querySelector(".catalog-results")
+                    .scrollIntoView({ behavior: "smooth", block: "start" });
             });
 
             paginationContainer.appendChild(button);
+        }
+    
+        if (currentPage < totalPages) {
+            const next = document.createElement("button");
+            next.type = "button";
+            next.className = "catalog-pagination-next";
+            next.textContent = "Далі →";
+            next.addEventListener("click", () => {
+                currentPage += 1;
+                renderProducts();
+                document
+                    .querySelector(".catalog-results")
+                    .scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+            paginationContainer.appendChild(next);
         }
     }
 
@@ -363,12 +646,7 @@ if (checkbox.type === "radio") {
             currentCategory = button.dataset.category;
             currentPage = 1;
 
-            selectedFilters = {
-                color: [],
-                thickness: [],
-                coating: [],
-                manufacturer: []
-            };
+            selectedFilters = createEmptyFilters();
 
             createFilters();
             renderProducts();
@@ -396,12 +674,7 @@ if (checkbox.type === "radio") {
 
     resetButton.addEventListener("click", () => {
 
-        selectedFilters = {
-            color: [],
-            thickness: [],
-            coating: [],
-            manufacturer: []
-        };
+        selectedFilters = createEmptyFilters();
 
         searchInput.value = "";
         sortSelect.value = "default";
@@ -410,6 +683,33 @@ if (checkbox.type === "radio") {
         createFilters();
         renderProducts();
     });
+
+
+    // ЛІЧИЛЬНИКИ: товари в категоріях і загальна статистика
+
+    document.querySelectorAll("[data-count-for]").forEach(counter => {
+        const count = products.filter(product =>
+            product.category === counter.dataset.countFor
+        ).length;
+        counter.textContent = pad2(count);
+    });
+
+    const ralCodes = new Set();
+    products.forEach(product => {
+        getProductValues(product, "color").forEach(value => {
+            const code = (value.match(/RAL\s*\d{4}/) || [])[0];
+            if (code) ralCodes.add(code.replace(/\s+/, " "));
+        });
+    });
+
+    const setStat = (id, value) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    };
+
+    setStat("stat-categories", document.querySelectorAll(".category-button").length);
+    setStat("stat-products", products.length);
+    setStat("stat-colors", ralCodes.size);
 
 
     // ЗАПУСК КАТАЛОГУ

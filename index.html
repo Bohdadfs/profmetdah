@@ -27,6 +27,10 @@
      <link rel="stylesheet" href="catalog/catalog.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="faq.css">
+    <link rel="stylesheet" href="contacts.css">
+    <link rel="stylesheet" href="about-home.css">
+    <link rel="stylesheet" href="works.css">
+    <link rel="stylesheet" href="mobile-fixes.css">
     <link rel="stylesheet" href="callback.css">
     <link rel="stylesheet" href="loader/loader.css">
 </head>
@@ -98,7 +102,7 @@
       
     <a href="#advantages">Переваги</a>
 
-    <a href="#how-it-works">Як це працює</a>
+    <a href="#about">Про компанію</a>
 
     <a href="#production">Виробництво</a>
 
@@ -238,13 +242,9 @@
 
         <div class="section-heading">
 
-           <span class="section-accent"></span>
-    
-            </span>
-
             <h2>
                 Покрівельні рішення<br>
-                для будь-яких проєктів
+                для будь-яких <span>проєктів</span>
             </h2>
 
             <p>
@@ -252,10 +252,13 @@
                 для приватного та комерційного будівництва.
             </p>
 
-            <a href="products-catalog/products-catalog.html"
-               class="catalog-main-button">
-                Переглянути каталог 
-            </a>
+            <div class="products-actions">
+                <a href="products-catalog/products-catalog.html"
+                   class="catalog-main-button">
+                    Переглянути каталог
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
 
         </div>
 
@@ -325,37 +328,46 @@
         <!-- ABOUT SECTION -->
         <section class="about" id="about">
 
-            <div class="container">
+            <div class="container about-x">
 
-    <div class="about-content">
+                <div class="about-x-content">
 
-        <h2 class="about-label">ПРО КОМПАНІЮ</h2>
+                    <span class="section-label" aria-hidden="true"></span>
 
-        <p>
-            Компанія ПРОФМЕТДАХ — це поєднання багаторічного досвіду, передових технологій та бездоганної якості у сфері виробництва покрівельних матеріалів. Ми входимо  в трійку виробників покрівельних і стінових матеріалів у  Івано-Франківську. 
-Хоча бренд ПРОФМЕТДАХ стартував у січні 2026 року, за ним стоїть потужний фундамент заводу з багаторічним досвідом. Ми зберегли весь досвідчений колектив, потужний виробничий парк та бездоганні стандарти роботи. Компанія «ПРОФМЕТДАХ» зберегла головне: високотехнологічну виробничу базу, професійне обладнання та згуртований колектив висококваліфікованих фахівців.
-ПРОФМЕТДАХ — Нове ім’я. Досвідчена команда. Доведена якість.
-        </p>
+                    <h2 class="about-x-title">Нове ім’я. Досвідчена команда. <span>Доведена якість.</span></h2>
 
-        <p>
-            ПрофМетДах — виробник покрівельних
-            матеріалів та металопродукції.
-        </p>
+                    <p class="about-x-lead">
+                        Компанія ПРОФМЕТДАХ — це поєднання багаторічного досвіду, передових технологій та бездоганної якості у сфері виробництва покрівельних матеріалів.
+                    </p>
 
-        <p>
-            Бренд стартував у січні 2026 року, але за ним завод
-            із багаторічним досвідом: той самий колектив,
-            обладнання й стандарти роботи.
-        </p>
+                    <p>
+                        Хоча бренд ПРОФМЕТДАХ стартував у січні 2026 року, за ним стоїть потужний фундамент заводу з багаторічним досвідом. Ми зберегли весь досвідчений колектив, потужний виробничий парк та бездоганні стандарти роботи.
+                    </p>
 
-    </div>
+                    <ul class="about-x-facts">
+                        <li>
+                            <strong>ТОП-3</strong>
+                            <span>виробників покрівельних і стінових матеріалів в Івано-Франківську</span>
+                        </li>
+                        <li>
+                            <strong>2026</strong>
+                            <span>старт бренду на базі заводу з багаторічним досвідом</span>
+                        </li>
+                        <li>
+                            <strong>Команда</strong>
+                            <span>згуртований колектив висококваліфікованих фахівців</span>
+                        </li>
+                    </ul>
 
-    <div class="about-image">
-        <img src="images/about.jpg" alt="Виробництво ПрофМетДах">
-    </div>
-
-</div>
                 </div>
+
+                <figure class="about-x-media">
+                    <img src="images/about.jpg" alt="Виробництво ПрофМетДах" loading="lazy">
+                    <figcaption class="about-x-badge">
+                        <i class="fa-solid fa-industry" aria-hidden="true"></i>
+                        <span><b>Власне виробництво</b>високотехнологічна база та професійне обладнання</span>
+                    </figcaption>
+                </figure>
 
             </div>
 
@@ -372,9 +384,7 @@
 
     <div class="container production-content">
 
-        <span class="section-label">
-            ПРОФМЕТДАХ
-        </span>
+        <img class="production-logo" src="images/logo-light.png" alt="ПрофМетДах" width="1200" height="214">
 
         <h2>
             СУЧАСНЕ ВИРОБНИЦТВО
@@ -405,14 +415,17 @@
     <div class="container">
 
         <!-- ЗАГОЛОВОК -->
-        <div class="section-heading">
-            <span class="section-label">НАШІ ПОСЛУГИ</span>
-            <h2>ЩО МИ РОБИМО</h2>
+        <div class="section-heading svc-head">
+            <h2>ЩО МИ <span>РОБИМО</span></h2>
         </div>
 
         <!-- ВСТУП -->
-        <div class="installation-intro">
-            <h3>ПРОФМЕТДАХ — ВИРОБЛЯЄМО, КОМПЛЕКТУЄМО, МОНТУЄМО.</h3>
+        <div class="installation-intro svc-intro">
+            <ul class="svc-steps" aria-label="ПРОФМЕТДАХ — виробляємо, комплектуємо, монтуємо">
+                <li><b>01</b>ВИРОБЛЯЄМО</li>
+                <li><b>02</b>КОМПЛЕКТУЄМО</li>
+                <li><b>03</b>МОНТУЄМО</li>
+            </ul>
 
             <p>
                 Виконуємо комплекс робіт із виготовлення та монтажу
@@ -421,7 +434,7 @@
                 беремося за реалізацію вашого проєкту.
             </p>
 
-            <h3>НАШІ ОСНОВНІ НАПРЯМИ РОБОТИ:</h3>
+            <h3 class="svc-divider">НАШІ ОСНОВНІ НАПРЯМИ РОБОТИ</h3>
         </div>
 
         <!-- НАПРЯМИ РОБОТИ -->
@@ -583,22 +596,25 @@
         </div>
 
         <!-- ЗАВЕРШЕННЯ -->
-        <div class="installation-bottom">
+        <div class="installation-bottom svc-cta">
 
-            <h3>
-                ПРОФМЕТДАХ — НАДІЙНІ МЕТАЛЕВІ РІШЕННЯ
-                ТА ПРОФЕСІЙНЕ ВИКОНАННЯ РОБІТ.
-            </h3>
+            <div class="svc-cta-text">
+                <h3><span>ПРОФМЕТДАХ</span> — НАДІЙНІ МЕТАЛЕВІ РІШЕННЯ ТА ПРОФЕСІЙНЕ ВИКОНАННЯ РОБІТ.</h3>
 
-            <p>
-                Потрібна консультація або розрахунок вартості?
-                Зв'яжіться з нами — допоможемо підібрати
-                оптимальне рішення для вашого об'єкта.
-            </p>
+                <p>
+                    Потрібна консультація або розрахунок вартості?
+                    Зв'яжіться з нами — допоможемо підібрати
+                    оптимальне рішення для вашого об'єкта.
+                </p>
+            </div>
 
-            <div class="installation-button">
+            <div class="svc-cta-actions">
                 <a href="#contacts" class="btn btn-primary">
-                    Замовити консультацію 
+                    Замовити консультацію
+                </a>
+                <a href="tel:+380681048767" class="svc-cta-phone">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    +38 (068) 104-87-67
                 </a>
             </div>
 
@@ -616,11 +632,24 @@
 
     <div class="container">
 
-        <div class="works-heading">
-            <span class="section-label">НАШІ РОБОТИ</span>
+        <div class="works-heading works-head">
+            <div class="works-head-text">
+                <span class="section-label">НАШІ РОБОТИ</span>
+                <h2>Приклади реалізованих <span>проєктів</span></h2>
+            </div>
 
-            <h2>Приклади реалізованих проєктів</h2>
-
+            <div class="works-nav">
+                <div class="works-counter">
+                    <span class="works-current">01</span>
+                    <span class="works-total">/ 07</span>
+                </div>
+                <button class="works-arrow works-prev" type="button" aria-label="Попереднє фото">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button class="works-arrow works-next" type="button" aria-label="Наступне фото">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
         </div>
 
         <div class="works-gallery">
@@ -629,45 +658,61 @@
                 <img src="images/our-works/work-1.jpg"
                      alt="Робота ПрофМетДах"
                      loading="lazy">
+    <span class="works-num">01</span>
+    <span class="works-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
             </div>
 
             <div class="works-item">
                 <img src="images/our-works/work-2.jpg"
                      alt="Робота ПрофМетДах"
                      loading="lazy">
+    <span class="works-num">02</span>
+    <span class="works-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
             </div>
 
             <div class="works-item">
                 <img src="images/our-works/work-3.jpg"
                      alt="Робота ПрофМетДах"
                      loading="lazy">
+    <span class="works-num">03</span>
+    <span class="works-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
             </div>
 
             <div class="works-item">
     <img src="images/our-works/work-4.jpg"
          alt="Робота ПрофМетДах"
          loading="lazy">
+    <span class="works-num">04</span>
+    <span class="works-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
 </div>
 
 <div class="works-item">
     <img src="images/our-works/work-5.jpg"
          alt="Робота ПрофМетДах"
          loading="lazy">
+    <span class="works-num">05</span>
+    <span class="works-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
 </div>
 
 <div class="works-item">
     <img src="images/our-works/work-6.jpg"
          alt="Робота ПрофМетДах"
          loading="lazy">
+    <span class="works-num">06</span>
+    <span class="works-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
 </div>
 
 <div class="works-item">
     <img src="images/our-works/work-7.jpg"
          alt="Робота ПрофМетДах"
          loading="lazy">
+    <span class="works-num">07</span>
+    <span class="works-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
 </div>
 
         </div>
+
+        <div class="works-progress" aria-hidden="true"><span></span></div>
 
     </div>
 
@@ -678,61 +723,123 @@
     <div class="faq-container">
 
         <div class="faq-title">
-            <h2>ЧАСТІ ПИТАННЯ</h2>
+            <span class="section-label">ПИТАННЯ ТА ВІДПОВІДІ</span>
+            <h2>МАЄТЕ ЗАПИТАННЯ? <span>МАЄМО ВІДПОВІДІ</span></h2>
         </div>
 
         <div class="faq-list">
 
+            <div class="faq-column">
+
             <div class="faq-item">
                 <button class="faq-question" aria-expanded="false">
-                    <span>Чим відрізняються ПС-7, ПС-12 і ПК-20?</span>
+                    <span>Яку продукцію виготовляє ПРОФМЕТДАХ?</span>
                     <span class="faq-arrow"></span>
                 </button>
                 <div class="faq-answer">
-                    <p>Висотою хвилі: 7, 12 і 19 мм. Низькі профілі використовують для огорож і обшивки, ПК-20 — також для покрівлі й несучих конструкцій.</p>
+                    <p>Ми спеціалізуємося на виготовленні металочерепиці, профнастилу, покрівельних комплектуючих, добірних та фасонних елементів. Також пропонуємо металеві рішення для огорож, воріт і фасадів.</p>
                 </div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question" aria-expanded="false">
-                    <span>Як порахувати кількість листів?</span>
+                    <span>Чи можна замовити металеві вироби за індивідуальними розмірами?</span>
                     <span class="faq-arrow"></span>
                 </button>
                 <div class="faq-answer">
-                    <p>Розділіть довжину ділянки на робочу ширину листа (1,12–1,17 м). Або залиште заявку: менеджер порахує за вашими розмірами.</p>
+                    <p>Так, виготовляємо окремі металеві елементи за індивідуальними параметрами. Це особливо актуально для парапетів, накривок на стовпи, планок примикання та інших добірних виробів. Для розрахунку достатньо надати необхідні розміри та побажання.</p>
                 </div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question" aria-expanded="false">
-                    <span>З якої сталі ви виробляєте?</span>
+                    <span>Чи здійснюєте ви монтаж продукції?</span>
                     <span class="faq-arrow"></span>
                 </button>
                 <div class="faq-answer">
-                    <p>Зі сталі ArcelorMittal, U.S. Steel Kosice, Полістіл, Модуль, Ловен та інших провідних європейських виробників.</p>
+                    <p>Так, ПРОФМЕТДАХ виконує монтажні роботи. Серед наших напрямів — встановлення покрівлі, парканів, воріт і хвірток, обшивка фасадів, монтаж парапетів та інші роботи з металевими конструкціями.</p>
                 </div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question" aria-expanded="false">
-                    <span>Які кольори доступні?</span>
+                    <span>Як розрахувати необхідну кількість металочерепиці або профнастилу?</span>
                     <span class="faq-arrow"></span>
                 </button>
                 <div class="faq-answer">
-                    <p>Палітра RAL, наприклад 3005 (вино), 7024 (графіт). Актуальну наявність уточнюйте при замовленні.</p>
+                    <p>Для розрахунку потрібно врахувати розміри та конфігурацію поверхні, тип профілю, корисну ширину матеріалу й особливості монтажу. Ви можете надати нам розміри або креслення об'єкта, а наші фахівці допоможуть визначити необхідну кількість матеріалу та комплектуючих.</p>
                 </div>
             </div>
 
             <div class="faq-item">
                 <button class="faq-question" aria-expanded="false">
-                    <span>Чи є доставка?</span>
+                    <span>Від чого залежить вартість металопродукції?</span>
                     <span class="faq-arrow"></span>
                 </button>
                 <div class="faq-answer">
-                    <p>Умови доставки і самовивозу уточнюйте у менеджера за телефоном або в Telegram.</p>
+                    <p>Ціна залежить від виду продукції, товщини металу, типу полімерного покриття, кольору, геометричних параметрів та обсягу замовлення. Для отримання точного розрахунку зверніться до наших менеджерів із параметрами необхідної продукції.</p>
                 </div>
             </div>
 
+            </div>
+
+            <div class="faq-column">
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Які кольори та покриття металу доступні?</span>
+                    <span class="faq-arrow"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Доступність кольорів і типів покриття залежить від виду продукції та наявності відповідного металу. Ми допоможемо підібрати оптимальний варіант з урахуванням призначення виробу, зовнішнього вигляду та ваших побажань.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Чи можна замовити всі необхідні комплектуючі разом із покрівлею?</span>
+                    <span class="faq-arrow"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Так, ви можете замовити покрівельні комплектуючі разом із основним матеріалом. Це коньки, карнизні та торцеві планки, планки примикання, елементи водовідведення та інші необхідні деталі. Комплектація залежить від конструкції конкретного даху.</p>
+
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Чи здійснюєте ви доставку продукції?</span>
+                    <span class="faq-arrow"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Умови доставки, можливість транспортування та вартість логістики узгоджуються індивідуально залежно від обсягу замовлення й місця доставки. Деталі можна уточнити під час оформлення замовлення.</p>
+            
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Як довго виготовляється замовлення?</span>
+                    <span class="faq-arrow"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Термін виготовлення залежить від виду продукції, обсягу замовлення та поточного завантаження виробництва. Точні терміни погоджуються з менеджером після уточнення всіх параметрів</p>
+            
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Як оформити замовлення в ПРОФМЕТДАХ?</span>
+                    <span class="faq-arrow"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Зв'яжіться з нами за телефоном або залиште заявку на сайті. Повідомте, яка продукція чи послуга вас цікавить, надайте необхідні розміри або креслення. Наші фахівці допоможуть підібрати рішення, розрахувати вартість та узгодити деталі замовлення.</p>
+            
+                </div>
+            </div>
+
+            </div>
         </div>
     </div>
 </section>
@@ -745,10 +852,6 @@
             <div class="container">
 
                 <div class="section-heading">
-
-                    <span class="section-label">
-                        МАЄТЕ ЗАПИТАННЯ?
-                    </span>
 
                     <h2>
                         Допоможемо підібрати<br>
@@ -763,7 +866,7 @@
                 </div>
 
                 <a href="tel:+380681048767" class="btn btn-primary">
-                    Зателефонувати нам →
+                    Зателефонувати нам 
                 </a>
 
             </div>
@@ -1073,5 +1176,85 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 4000);
 });
 </script>
+<!-- OUR WORKS — СТРІЛКИ, ЛІЧИЛЬНИК І СМУЖКА ПРОГРЕСУ -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const gallery = document.querySelector(".works-gallery");
+    const prev = document.querySelector(".works-prev");
+    const next = document.querySelector(".works-next");
+    const current = document.querySelector(".works-current");
+    const bar = document.querySelector(".works-progress span");
+
+    if (!gallery || !prev || !next) return;
+
+    const originals = Array.from(
+        gallery.querySelectorAll(".works-item:not([aria-hidden])")
+    );
+    const total = originals.length;
+    const pad = n => String(n).padStart(2, "0");
+
+    const step = () => {
+        const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+        return originals[0].getBoundingClientRect().width + gap;
+    };
+
+    const cloneStart = () => {
+        const clone = gallery.querySelector('.works-item[aria-hidden="true"]');
+        if (!clone) return Infinity;
+        return clone.getBoundingClientRect().left -
+            gallery.getBoundingClientRect().left +
+            gallery.scrollLeft;
+    };
+
+    const jump = position => {
+        gallery.style.scrollBehavior = "auto";
+        gallery.scrollLeft = position;
+        requestAnimationFrame(() => gallery.style.removeProperty("scroll-behavior"));
+    };
+
+    // пауза автогортання (той самий механізм, що й при дотику)
+    const pause = () => {
+        gallery.dispatchEvent(new Event("pointerdown"));
+        gallery.dispatchEvent(new Event("pointerup"));
+    };
+
+    next.addEventListener("click", () => {
+        pause();
+        gallery.scrollBy({ left: step(), behavior: "smooth" });
+    });
+
+    prev.addEventListener("click", () => {
+        pause();
+        if (gallery.scrollLeft < 5) {
+            jump(cloneStart());
+            gallery.scrollBy({ left: -step(), behavior: "smooth" });
+        } else {
+            gallery.scrollBy({ left: -step(), behavior: "smooth" });
+        }
+    });
+
+    const update = () => {
+        let x = gallery.scrollLeft;
+        const cs = cloneStart();
+        if (x >= cs) x -= cs;
+        const index = Math.round(x / step()) % total;
+        if (current) current.textContent = pad(index + 1);
+        if (bar) bar.style.width = ((index + 1) / total * 100) + "%";
+    };
+
+    let settle;
+    gallery.addEventListener("scroll", () => {
+        update();
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+            const cs = cloneStart();
+            if (gallery.scrollLeft >= cs - 2) jump(gallery.scrollLeft - cs);
+        }, 180);
+    }, { passive: true });
+
+    update();
+});
+</script>
+<script src="menu.js"></script>
 </body>
 </html>
