@@ -1,0 +1,148 @@
+/* =========================================
+   АНІМАЦІЇ САЙТУ (демо)
+========================================= */
+
+/* 1. Поява блоків при прокрутці */
+.anim-reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--anim-delay, 0s);
+}
+
+.anim-reveal.anim-left { transform: translateX(-44px); }
+.anim-reveal.anim-right { transform: translateX(44px); }
+.anim-reveal.anim-zoom { transform: scale(.94); }
+
+.anim-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+}
+
+/* 3. Червона лінія під заголовком домальовується */
+.anim-line {
+    display: block;
+    width: 90px;
+    height: 3px;
+    margin: 16px auto 0;
+    background: #d71920;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1s cubic-bezier(.6, 0, .2, 1) .35s;
+}
+
+.is-visible .anim-line,
+.anim-line.is-visible {
+    transform: scaleX(1);
+}
+
+/* 4. Дахи на фоні: туман розходиться */
+.products.anim-fog::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, .95), #fff 70%);
+    opacity: 1;
+    transition: opacity 1.8s ease .2s;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.products.anim-fog.is-visible::after {
+    opacity: 0;
+}
+
+/* 7. Картки послуг при наведенні: підйом і червоний край */
+.installation-item {
+    position: relative;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.installation-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: #d71920;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s ease;
+    z-index: 2;
+}
+
+.installation-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(23, 25, 30, .12);
+}
+
+.installation-item:hover::before {
+    transform: scaleX(1);
+}
+
+/* 8. Блиск по червоних кнопках */
+.btn-primary,
+.catalog-main-button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.btn-primary::after,
+.catalog-main-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .45), transparent);
+    transform: skewX(-20deg);
+    transition: left .7s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.btn-primary:hover::after,
+.catalog-main-button:hover::after {
+    left: 130%;
+}
+
+/* Плашка «Демо» */
+.anim-demo-badge {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 9999;
+    padding: 10px 14px;
+    background: #17191e;
+    color: #fff;
+    font: 600 12px/1.3 Manrope, sans-serif;
+    letter-spacing: .5px;
+    border-left: 3px solid #d71920;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+.anim-demo-badge button {
+    margin-left: 10px;
+    padding: 4px 8px;
+    border: 1px solid #555;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Хто вимкнув анімації в системі — показуємо все одразу */
+@media (prefers-reduced-motion: reduce) {
+    .anim-reveal,
+    .anim-line,
+    .products.anim-fog::after {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .products.anim-fog::after { opacity: 0 !important; }
+}

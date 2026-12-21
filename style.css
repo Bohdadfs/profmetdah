@@ -3032,3 +3032,37 @@ padding-top: 20px;
     background-position: center 80%;
     background-size: 135%auto;
 }
+
+/* НИЖНЯ ПАНЕЛЬ ВНУТРІШНІХ СТОРІНОК (Про компанію, Документи) — як на головній:
+   логотип ліворуч, «Усі права захищені» праворуч */
+.page-footer {
+    padding: 0;
+    margin-top: 0;
+    border-top: 1px solid #333;
+}
+
+.page-footer .footer-bottom {
+    padding: 20px 80px;
+    border-top: none;
+}
+
+.page-footer .footer-bottom p {
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .page-footer .footer-bottom {
+        flex-direction: row;
+        gap: 16px;
+        padding: 18px 20px;
+    }
+
+    .page-footer .footer-logo img {
+        width: 84px;
+    }
+
+    .page-footer .footer-bottom p {
+        font-size: 12px;
+        text-align: right;
+    }
+}

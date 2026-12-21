@@ -1,0 +1,140 @@
+/* =========================================
+   «ЗАВОДСЬКІ» ЕФЕКТИ (демо)
+========================================= */
+
+/* 2. Смуга металу, що профілюється при прокрутці */
+.fx-sheet {
+    position: relative;
+    height: 84px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.fx-sheet svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.fx-sheet-label {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 4px 10px;
+    background: #17191e;
+    color: #fff;
+    font: 700 11px/1.4 Manrope, sans-serif;
+    letter-spacing: 1.5px;
+    border-left: 3px solid #d71920;
+}
+
+/* 6. Металевий відблиск */
+.fx-glint {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+}
+
+.fx-glint::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -60%;
+    width: 35%;
+    height: 140%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85), transparent);
+    transform: skewX(-18deg);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.fx-glint.fx-run::after {
+    animation: fxGlint 1.4s ease forwards;
+}
+
+@keyframes fxGlint {
+    0% { left: -60%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { left: 130%; opacity: 0; }
+}
+
+/* текстовий відблиск на заголовках (по темних літерах) */
+.fx-glint-text {
+    position: relative;
+    overflow: hidden;
+}
+
+.fx-glint-text::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 22%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(190, 196, 204, .9), transparent);
+    transform: skewX(-18deg);
+    mix-blend-mode: lighten;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.fx-glint-text.fx-run::after {
+    animation: fxGlint 1.5s ease forwards;
+}
+
+/* 10. Конвеєр кроків 01 → 02 → 03 */
+.svc-steps.fx-conveyor li {
+    transition: transform .45s ease, box-shadow .45s ease, border-color .45s ease, opacity .45s ease;
+    opacity: .45;
+}
+
+.svc-steps.fx-conveyor li b {
+    transition: background .4s ease, box-shadow .4s ease;
+    background: #b9bec5;
+}
+
+.svc-steps.fx-conveyor li::after {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .6s linear;
+}
+
+.svc-steps.fx-conveyor li.fx-on {
+    opacity: 1;
+    border-color: rgba(215, 25, 32, .45);
+    box-shadow: 0 14px 30px -16px rgba(215, 25, 32, .55);
+    transform: translateY(-3px);
+}
+
+.svc-steps.fx-conveyor li.fx-on b {
+    background: #d71920;
+    box-shadow: 0 0 0 6px rgba(215, 25, 32, .14);
+}
+
+.svc-steps.fx-conveyor li.fx-flow::after {
+    transform: scaleX(1);
+}
+
+/* «вантаж», що їде по стрічці */
+.fx-runner {
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 2px;
+    background: #d71920;
+    box-shadow: 0 0 10px rgba(215, 25, 32, .7);
+    pointer-events: none;
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .svc-steps.fx-conveyor li { opacity: 1; }
+    .svc-steps.fx-conveyor li::after { transform: none; }
+    .fx-glint::after, .fx-glint-text::after { display: none; }
+}

@@ -1,0 +1,23 @@
+/* =========================================
+   МОРФІНГ ПРОФІЛЮ
+========================================= */
+
+.fx-morph {
+    display: block;
+    margin: 18px auto 6px;
+    width: 300px;
+    max-width: 80%;
+    height: 54px;
+    overflow: visible;
+}
+
+.fx-morph-cap {
+    display: block;
+    text-align: center;
+    font: 800 12px/1 Manrope, sans-serif;
+    letter-spacing: 2px;
+    color: #d71920;
+    min-height: 14px;
+    margin-bottom: 18px;
+    transition: opacity .3s ease;
+}
