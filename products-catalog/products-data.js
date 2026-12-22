@@ -45,31 +45,6 @@ const products = [
     overallWidth: "1205 мм",
     usefulWidth: "1120 мм"
 },
-    {
-        id: 5,
-        category: "facade",
-        name: "Фасадний профнастил",
-        article: "FA-001",
-        price: 260,
-        image: "../images/products/product-facade.jpg",
-        color: "RAL 7016",
-        thickness: "0.45",
-        coating: "Матове",
-        manufacturer: "Україна"
-    },
-    {
-        id: 6,
-        category: "accessories",
-        name: "Покрівельні комплектуючі",
-        article: "AK-001",
-        price: 150,
-        image: "../images/products/accessories.jpg",
-        color: "RAL 8017",
-        thickness: "0.45",
-        coating: "Глянцеве",
-        manufacturer: "Україна"
-    }
-    ,
 {
     id: 8,
     category: "metal-tile",
@@ -1220,7 +1195,7 @@ const products = [
     name: "Євробар'єр™ 115",
     article: "AK-083",
     price: 70,
-    image: "catalog-3d/ak-083.webp",
+    image: "catalog-3d/photos/film-ak083.webp",
     source: "https://albaprofil.com.ua/vrobar-r-115/"
 },
 {
@@ -1230,7 +1205,7 @@ const products = [
     name: "Євробар'єр™ F150",
     article: "AK-084",
     price: 442,
-    image: "catalog-3d/ak-084.webp",
+    image: "catalog-3d/photos/film-ak084.webp",
     source: "https://albaprofil.com.ua/vrobar-r-f150/"
 },
 {
@@ -1240,7 +1215,7 @@ const products = [
     name: "Євробар'єр™ Q160",
     article: "AK-085",
     price: 95,
-    image: "catalog-3d/ak-085.webp",
+    image: "catalog-3d/photos/film-ak085.webp",
     source: "https://albaprofil.com.ua/vrobar-r-q160/"
 },
 {
@@ -1250,7 +1225,7 @@ const products = [
     name: "Євробар'єр™ Плюс",
     article: "AK-086",
     price: 75,
-    image: "catalog-3d/ak-086.webp",
+    image: "catalog-3d/photos/film-ak086.webp",
     source: "https://albaprofil.com.ua/vrobar-r-plyus/"
 },
 {
@@ -1260,7 +1235,7 @@ const products = [
     name: "Антиконденсат™",
     article: "AK-087",
     price: 79,
-    image: "catalog-3d/ak-087.webp",
+    image: "catalog-3d/photos/film-ak087.webp",
     source: "https://albaprofil.com.ua/antikondensat/"
 },
 {
@@ -1270,7 +1245,7 @@ const products = [
     name: "Вітробар'єр™",
     article: "AK-088",
     price: 43,
-    image: "catalog-3d/ak-088.webp",
+    image: "catalog-3d/photos/film-ak088.webp",
     source: "https://albaprofil.com.ua/vetrobarer/"
 },
 {
@@ -1280,7 +1255,7 @@ const products = [
     name: "Гідробар'єр™ Д90",
     article: "AK-089",
     price: 37,
-    image: "catalog-3d/ak-089.webp",
+    image: "catalog-3d/photos/film-ak089.webp",
     source: "https://albaprofil.com.ua/g-drobar-r-d90/"
 },
 {
@@ -1290,7 +1265,7 @@ const products = [
     name: "Гідробар'єр™ Д110",
     article: "AK-090",
     price: 42,
-    image: "catalog-3d/ak-090.webp",
+    image: "catalog-3d/photos/film-ak090.webp",
     source: "https://albaprofil.com.ua/g-drobar-r-d110/"
 },
 {
@@ -1300,7 +1275,7 @@ const products = [
     name: "Гідробар'єр™ Д96 CI",
     article: "AK-091",
     price: 40,
-    image: "catalog-3d/ak-091.webp",
+    image: "catalog-3d/photos/film-ak091.webp",
     source: "https://albaprofil.com.ua/g-drobar-r-d96/"
 },
 {
@@ -1310,7 +1285,7 @@ const products = [
     name: "Паробар'єр™ H90",
     article: "AK-092",
     price: 37,
-    image: "catalog-3d/ak-092.webp",
+    image: "catalog-3d/photos/film-ak092.webp",
     source: "https://albaprofil.com.ua/parobar-r-h90/"
 },
 {
@@ -1320,7 +1295,7 @@ const products = [
     name: "Паробар'єр™ H110",
     article: "AK-093",
     price: 42,
-    image: "catalog-3d/ak-093.webp",
+    image: "catalog-3d/photos/film-ak093.webp",
     source: "https://albaprofil.com.ua/parobar-r-h110/"
 },
 {
@@ -1330,7 +1305,7 @@ const products = [
     name: "Паробар'єр™ Н96 СІ",
     article: "AK-094",
     price: 40,
-    image: "catalog-3d/ak-094.webp",
+    image: "catalog-3d/photos/film-ak094.webp",
     source: "https://albaprofil.com.ua/parobar-r-n96si/"
 },
 {
@@ -1340,7 +1315,7 @@ const products = [
     name: "Паробар'єр™ VAP",
     article: "AK-095",
     price: 54,
-    image: "catalog-3d/ak-095.webp",
+    image: "catalog-3d/photos/film-ak095.webp",
     source: "https://albaprofil.com.ua/parobar-r-vap/"
 },
 {
@@ -1350,7 +1325,7 @@ const products = [
     name: "Паробар'єр™ R110",
     article: "AK-096",
     price: 54,
-    image: "catalog-3d/ak-096.webp",
+    image: "catalog-3d/photos/film-ak096.webp",
     source: "https://albaprofil.com.ua/parobarer-r110/"
 },
 {
@@ -1360,7 +1335,7 @@ const products = [
     name: "Гідробар'єр Strotex PP 110",
     article: "AK-097",
     price: 30,
-    image: "catalog-3d/ak-097.webp",
+    image: "catalog-3d/photos/film-ak097.webp",
     source: "https://albaprofil.com.ua/g-drobar-r-strotex-pp-110/"
 },
 {
@@ -1370,7 +1345,7 @@ const products = [
     name: "Мембрана Strotex Dynamic",
     article: "AK-098",
     price: 26,
-    image: "catalog-3d/ak-098.webp",
+    image: "catalog-3d/photos/film-ak098.webp",
     source: "https://albaprofil.com.ua/membrana-strotex-dynamic/"
 },
 {
@@ -1380,7 +1355,7 @@ const products = [
     name: "Мембрана Strotex Basic 1300",
     article: "AK-099",
     price: 38,
-    image: "catalog-3d/ak-099.webp",
+    image: "catalog-3d/photos/film-ak099.webp",
     source: "https://albaprofil.com.ua/membrana-strotex-basic-1300/"
 },
 {
@@ -1390,7 +1365,7 @@ const products = [
     name: "Мембрана Dachowa",
     article: "AK-100",
     price: 26,
-    image: "catalog-3d/ak-100.webp",
+    image: "catalog-3d/photos/film-ak100.webp",
     source: "https://albaprofil.com.ua/membrana-dachowa/"
 },
 {
@@ -1400,7 +1375,7 @@ const products = [
     name: "Паробар'єр Strotex 110 PI",
     article: "AK-101",
     price: 30,
-    image: "catalog-3d/ak-101.webp",
+    image: "catalog-3d/photos/film-ak101.webp",
     source: "https://albaprofil.com.ua/parobar-r-strotex-110-pi/"
 },
 {
@@ -1410,7 +1385,7 @@ const products = [
     name: "Саморіз по дереву 4,8х35 мм, пофарбований по RAL",
     article: "AK-102",
     price: 2,
-    image: "catalog-3d/ak-102.webp",
+    image: "catalog-3d/photos/screw-wood.webp",
     source: "https://albaprofil.com.ua/samor-z-po-derevu-4-8h35mm-pofarbovaniy-po-ral-sds-ral/"
 },
 {
@@ -1420,7 +1395,7 @@ const products = [
     name: "Саморіз по металу 4,8х19 мм, пофарбований по RAL",
     article: "AK-103",
     price: 2,
-    image: "catalog-3d/ak-103.webp",
+    image: "catalog-3d/photos/screw-metal.webp",
     source: "https://albaprofil.com.ua/samor-z-po-metalu-4-8h19mm-pofarbovaniy-po-ral-sds-ral/"
 }
 
