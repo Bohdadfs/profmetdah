@@ -1,0 +1,98 @@
+/* =====================================================
+   АНІМАЦІЇ БЛОКІВ ГОЛОВНОЇ
+   Д2 — рулетка в «Допоможемо підібрати»
+   Д3 — дощ по даху в темній картці з консультацією
+===================================================== */
+
+/* ---------- Д2. рулетка ---------- */
+.fx-tape {
+    position: relative;
+    width: min(470px, 86%);
+    height: 60px;
+    margin: 0 auto 36px;
+}
+
+.fx-tape-line {
+    position: absolute;
+    left: 46px;
+    right: 0;
+    bottom: 6px;
+    height: 32px;
+    overflow: hidden;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.7s cubic-bezier(.5, 0, .1, 1) .25s;
+}
+
+.fx-tape-line svg {
+    display: block;
+    height: 32px;
+}
+
+.fx-tape-hook {
+    position: absolute;
+    left: 46px;
+    bottom: 0;
+    width: 6px;
+    height: 43px;
+    border-radius: 2px;
+    background: #7d858e;
+    transition: left 1.7s cubic-bezier(.5, 0, .1, 1) .25s;
+}
+
+.fx-tape-case {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px 14px 8px 14px;
+    background: #d71920;
+}
+
+.fx-tape-case::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    background: #17191e;
+    box-shadow: inset 0 0 0 5px #fff;
+}
+
+.fx-tape.fx-on .fx-tape-line {
+    clip-path: inset(0 0 0 0);
+}
+
+.fx-tape.fx-on .fx-tape-hook {
+    left: calc(100% - 4px);
+}
+
+/* ---------- Д3. дощ і дах над текстом картки ---------- */
+.installation .installation-bottom.svc-cta.fx-rain {
+    padding-top: 154px;
+}
+
+.svc-cta.fx-rain::before {
+    display: none;
+}
+
+.fx-rain-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+@media (max-width: 860px) {
+    .installation .installation-bottom.svc-cta.fx-rain {
+        padding: 122px 36px 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-tape-line,
+    .fx-tape-hook {
+        transition: none !important;
+    }
+}

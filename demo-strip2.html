@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДЕМО: ще 5 варіантів межі блоків — ПрофМетДах</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Manrope, sans-serif; color: #17191e; background: #f8f8f8; overflow-x: hidden; }
+    .intro { padding: 56px 24px 48px; text-align: center; background: #fff; }
+    .intro h1 { margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; line-height: 1.15; }
+    .intro h1 span { color: #d71920; }
+    .intro p { margin: 0 auto; max-width: 620px; color: #555; line-height: 1.6; }
+
+    .intro a { color: #d71920; font-weight: 700; }
+
+    .photo { position: relative; height: 62vh; min-height: 380px; display: flex; align-items: center; background: #17191e url("images/about.jpg") center 60% / cover; }
+    .photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 16, 20, .93), rgba(14, 16, 20, .72)); }
+    .photo div { position: relative; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; color: #fff; }
+    .photo b { display: block; margin-bottom: 10px; color: #ff555a; font-size: 15px; font-weight: 800; }
+    .photo h2 { margin: 0; font-size: clamp(28px, 4vw, 54px); font-weight: 800; line-height: 1.1; }
+
+    .next { position: relative; background: #f8f8f8; padding: 0 24px 110px; text-align: center; }
+    .next canvas { position: absolute; left: 0; width: 100%; display: block; pointer-events: none; }
+    .next:last-of-type { padding-bottom: 70vh; }
+    .next h3 { margin: 0 0 12px; font-size: clamp(26px, 3vw, 40px); font-weight: 800; }
+    .next h3 span { color: #d71920; }
+    .next p { margin: 0 auto; max-width: 600px; color: #555; line-height: 1.65; }
+</style>
+</head>
+<body>
+
+<header class="intro">
+    <h1>Межа блоків: <span>ще 5 варіантів</span></h1>
+    <p>Гортай повільно вниз, а потім угору. Нумерація продовжується: варіанти 1–5 лишилися на <a href="demo-strip.html">першій сторінці</a>.</p>
+</header>
+
+<section class="photo"><div><b>Варіант 6</b><h2>Край даху з черепиці</h2></div></section>
+<section class="next" data-fx="tiles"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Межа блоків стає краєм даху: металочерепиця лягає ряд за рядом зліва направо й накриває стик.</p></section>
+
+<section class="photo"><div><b>Варіант 7</b><h2>Блок виростає дахами</h2></div></section>
+<section class="next" data-fx="roofs"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Сірий блок піднімається силуетом будинків, крізь вікна видно відео. Потім на кожному малюється червоний дах.</p></section>
+
+<section class="photo"><div><b>Варіант 8</b><h2>Штакетник</h2></div></section>
+<section class="next" data-fx="picket"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Планки паркану піднімаються хвилею з сірого блоку, а між прольотами стають червоні стовпи.</p></section>
+
+<section class="photo"><div><b>Варіант 9</b><h2>Три шари профілю</h2></div></section>
+<section class="next" data-fx="layers"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Червоний, графітовий і сірий профілі лежать один за одним і рухаються з різною швидкістю. Виходить глибина.</p></section>
+
+<section class="photo"><div><b>Варіант 10</b><h2>Планка на саморізах</h2></div></section>
+<section class="next" data-fx="screws"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Стик закриває червона планка, а потім у неї по черзі вкручуються саморізи.</p></section>
+
+<script>
+(() => {
+    const TAU = Math.PI * 2;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+    // трапеція профнастилу: 0 внизу, 1 на ребрі
+    const trap = (x, P) => {
+        const f = ((x % P) + P) % P / P;
+        return f < .3 ? 0 : f < .4 ? (f - .3) / .1 : f < .65 ? 1 : f < .75 ? 1 - (f - .65) / .1 : 0;
+    };
+
+    const G = "#f8f8f8";
+    const back = t => { t = clamp(t); const q = 1.5; return 1 + (q + 1) * Math.pow(t - 1, 3) + q * Math.pow(t - 1, 2); };
+
+    const fx = {
+        // ---------- 6. край даху: металочерепиця лягає рядами
+        tiles: {
+            over: 86, below: 40,
+            draw(c, W, s, p, y0) {
+                const P = 46 * s, rh = 30 * s, n = Math.ceil(W / P) + 1, amp = 9 * s, rows = 2;
+                const total = n + 10 + rows * 3;
+                for (let r = rows - 1; r >= 0; r--) {               // нижній ряд перший, верхні його накривають
+                    for (let i = 0; i < n; i++) {
+                        const t = clamp((p * total - i - (rows - 1 - r) * 3) / 7);
+                        if (t <= 0) continue;
+                        const e = 1 - Math.pow(1 - t, 3), x = i * P - P * .3, y = y0 - rh * 1.55 + r * rh - (1 - e) * 26 * s;
+                        c.globalAlpha = Math.min(1, t * 2.5);
+                        const edge = (k, d) => y + rh * 1.18 + d - amp * Math.pow(.5 - .5 * Math.cos(k * TAU), 1.2);
+                        const body = d => {
+                            c.beginPath(); c.moveTo(x, y); c.lineTo(x + P + .6, y);
+                            for (let k = 1; k >= -.001; k -= .05) c.lineTo(x + k * P + (k > .99 ? .6 : 0), edge(k, d));
+                            c.closePath();
+                        };
+                        body(6 * s); c.fillStyle = "rgba(20,8,10,.28)"; c.fill();        // тінь на нижній ряд
+                        body(3.2 * s); c.fillStyle = "#5d0b10"; c.fill();                // торець
+                        const g = c.createLinearGradient(x, 0, x + P, 0);
+                        g.addColorStop(0, "#8d1118"); g.addColorStop(.22, "#b8161e"); g.addColorStop(.42, "#e2343b");
+                        g.addColorStop(.52, "#d71920"); g.addColorStop(.78, "#a3131a"); g.addColorStop(1, "#8d1118");
+                        body(0); c.fillStyle = g; c.fill();
+                        const v = c.createLinearGradient(0, y, 0, y + rh * 1.2);
+                        v.addColorStop(0, "rgba(30,0,3,.42)"); v.addColorStop(.45, "rgba(30,0,3,0)"); v.addColorStop(1, "rgba(255,255,255,.1)");
+                        c.fillStyle = v; c.fill();
+                        c.globalAlpha = 1;
+                    }
+                }
+            }
+        },
+
+        // ---------- 7. блок «виростає» силуетом дахів
+        roofs: {
+            over: 138, below: 10,
+            draw(c, W, s, p, y0) {
+                // [відступ, ширина, висота стіни, висота даху, димар]
+                const kit = [[30, 92, 30, 40, 1], [34, 120, 44, 50, 0], [46, 78, 24, 34, 0], [32, 104, 36, 58, 1], [58, 132, 30, 46, 1], [34, 84, 48, 38, 0], [40, 110, 26, 52, 1]];
+                let x = 10 * s, i = 0;
+                c.fillStyle = G; c.fillRect(0, y0, W, 12);
+                while (x < W) {
+                    const [gap, w0, wall0, roof0, ch] = kit[i++ % kit.length];
+                    x += gap * s;
+                    const w = w0 * s, wall = wall0 * s, roof = roof0 * s, cx = x + w / 2;
+                    const t = clamp((p * (W * 1.0 + 420 * s) - x) / (380 * s)), k = back(t);
+                    if (t > 0) {
+                        c.save(); c.translate(0, y0 + 1); c.scale(1, k);
+                        if (ch) { c.fillStyle = "#c9ced4"; c.fillRect(x + w * .7, -wall - roof * .92, 11 * s, roof * .62); c.fillStyle = "#8f97a0"; c.fillRect(x + w * .7 - 2 * s, -wall - roof * .92 - 3 * s, 15 * s, 4 * s); }
+                        // стіни з отворами вікон — крізь них видно фото
+                        c.beginPath();
+                        c.moveTo(x, 1); c.lineTo(x, -wall); c.lineTo(cx, -wall - roof); c.lineTo(x + w, -wall); c.lineTo(x + w, 1); c.closePath();
+                        const ww = 13 * s, wh = 15 * s, wy = -wall * .5 - wh / 2 - 2 * s;
+                        [.3, .7].forEach(f => c.rect(x + w * f - ww / 2, wy, ww, wh));
+                        c.moveTo(cx + 5 * s, -wall - roof * .36); c.arc(cx, -wall - roof * .36, 5 * s, 0, TAU);
+                        c.fillStyle = G; c.fill("evenodd");
+                        c.restore();
+                        // дах — червона лінія сталої товщини
+                        const Y = v => y0 + 1 + v * k, o = 9 * s, sl = roof / (w / 2);
+                        const d = clamp((t - .35) / .65);
+                        c.beginPath(); c.moveTo(x - o, Y(-wall + o * sl)); 
+                        const L = d * 2, a = Math.min(1, L), b = Math.max(0, L - 1);
+                        c.lineTo(x - o + (w / 2 + o) * a, Y(-wall + o * sl - (roof + o * sl) * a));
+                        if (b > 0) c.lineTo(cx + (w / 2 + o) * b, Y(-wall - roof + (roof + o * sl) * b));
+                        if (d > 0) { c.lineWidth = 4.5 * s; c.lineJoin = "miter"; c.lineCap = "butt"; c.strokeStyle = "#d71920"; c.stroke(); }
+                    }
+                    x += w;
+                }
+            }
+        },
+
+        // ---------- 8. штакетник піднімається хвилею
+        picket: {
+            over: 104, below: 10,
+            draw(c, W, s, p, y0) {
+                const w = 17 * s, gap = 7 * s, step = w + gap, per = 9, n = Math.ceil(W / step) + 1;
+                c.fillStyle = G; c.fillRect(0, y0, W, 12);
+                const T = i => clamp((p * (n + 16) - i) / 13);
+                // дві прожилини за планками
+                const rail = clamp(p * 1.12) * W;
+                [26, 52].forEach(h => { c.fillStyle = "#7d858e"; c.fillRect(0, y0 - h * s, rail, 5 * s); });
+                for (let i = 0; i < n; i++) {
+                    const post = i % per === 0, m = i % per, x = i * step + 3 * s;
+                    const arc = post ? 0 : Math.sin((m) / per * Math.PI) * 12 * s;       // верх прольоту дугою
+                    const h = (post ? 88 : 62) * s + arc, H = h * back(T(i));
+                    if (H <= 0) continue;
+                    const y = y0 + .5 - H, r = w / 2;
+                    if (post) {
+                        c.fillStyle = "#d71920"; c.fillRect(x, y, w, H);
+                        c.fillStyle = "rgba(255,255,255,.22)"; c.fillRect(x + 3 * s, y, 3 * s, H);
+                        c.fillStyle = "#a3131a"; c.fillRect(x - 3 * s, y - 5 * s, w + 6 * s, 6 * s);
+                        continue;
+                    }
+                    c.beginPath(); c.moveTo(x, y0 + 4); c.lineTo(x, y + r * .8);
+                    c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x + w, y, x + w, y + r * .8); c.lineTo(x + w, y0 + 4); c.closePath();
+                    const g = c.createLinearGradient(x, 0, x + w, 0);
+                    g.addColorStop(0, "#ffffff"); g.addColorStop(.3, "#dfe3e7"); g.addColorStop(.36, "#fbfbfb"); g.addColorStop(.64, "#f3f5f6"); g.addColorStop(.7, "#cfd4da"); g.addColorStop(1, "#e9ecef");
+                    c.fillStyle = g; c.fill();
+                    const v = c.createLinearGradient(0, y0 - 22 * s, 0, y0 + 2);                // низ зливається з блоком
+                    v.addColorStop(0, "rgba(248,248,248,0)"); v.addColorStop(1, G); c.fillStyle = v; c.fill();
+                }
+            }
+        },
+
+        // ---------- 9. три шари профілю з паралаксом
+        layers: {
+            over: 88, below: 12,
+            draw(c, W, s, p, y0) {
+                const lay = (P, h, up, shift, delay, fill, line) => {
+                    const front = -80 * s + clamp((p - delay) / (1 - delay)) * (W + 330 * s);
+                    const Y = x => { const k = 1 - smooth(front - 240 * s, front, x); return y0 + 2 - (up * s + h * s * trap(x + shift, P * s)) * k; };
+                    c.beginPath(); c.moveTo(-5, y0 + 12);
+                    for (let x = -5; x <= W + 5; x += 1.5) c.lineTo(x, Y(x));
+                    c.lineTo(W + 5, y0 + 12); c.closePath(); c.fillStyle = fill; c.fill();
+                    if (line) { c.beginPath(); for (let x = -5; x <= Math.min(W + 5, front); x += 1.5) x > -5 ? c.lineTo(x, Y(x)) : c.moveTo(x, Y(x)); c.lineWidth = 1.6 * s; c.strokeStyle = line; c.lineJoin = "round"; c.stroke(); }
+                };
+                lay(150, 34, 44, p * 190 * s, 0, "#d71920", "#ff6a6f");
+                lay(116, 28, 25, 40 * s - p * 130 * s, .06, "#3a3f47", "#7d858e");
+                lay(84, 24, 0, p * 70 * s, .12, G, null);
+            }
+        },
+
+        // ---------- 10. планка, яку прикручують саморізами
+        screws: {
+            over: 40, below: 40,
+            draw(c, W, s, p, y0) {
+                const h = 22 * s, end = clamp(p / .82) * (W + 60 * s) - 10 * s;
+                if (end > 0) {
+                    const sh = c.createLinearGradient(0, y0 + h, 0, y0 + h + 12 * s); sh.addColorStop(0, "rgba(20,22,26,.28)"); sh.addColorStop(1, "rgba(20,22,26,0)");
+                    c.fillStyle = sh; c.fillRect(0, y0 + h, end, 12 * s);
+                    const g = c.createLinearGradient(0, y0 - h, 0, y0 + h);
+                    g.addColorStop(0, "#8d1118"); g.addColorStop(.09, "#ef4a50"); g.addColorStop(.14, "#dd2229"); g.addColorStop(.485, "#d71920");
+                    g.addColorStop(.5, "#ff7c80"); g.addColorStop(.515, "#b8161e"); g.addColorStop(.88, "#a3131a"); g.addColorStop(.94, "#c21a21"); g.addColorStop(1, "#6d0d12");
+                    c.fillStyle = g; c.fillRect(-2, y0 - h, end + 2, h * 2);
+                }
+                const step = 96 * s;
+                for (let i = 0, x = 40 * s; x < W + step; i++, x += step) {
+                    const t = clamp((end - x - 50 * s) / (230 * s) + (p > .82 ? (p - .82) / .18 * 1.2 : 0));
+                    if (t <= 0) continue;
+                    const e = 1 - Math.pow(1 - t, 3), y = y0 + (i % 2 ? 1 : -1) * h * .5, R = 8.5 * s * (2.6 - 1.6 * e), rot = (1 - e) * 11;
+                    c.globalAlpha = Math.min(1, t * 3);
+                    c.beginPath(); c.arc(x + (1 - e) * 5 * s, y + 2 * s + (1 - e) * 14 * s, R, 0, TAU); c.fillStyle = "rgba(20,5,7,.35)"; c.fill();
+                    const g = c.createLinearGradient(x - R, y - R, x + R, y + R); g.addColorStop(0, "#f4f6f8"); g.addColorStop(1, "#8a929b");
+                    c.beginPath(); c.arc(x, y, R, 0, TAU); c.fillStyle = g; c.fill(); c.lineWidth = 1; c.strokeStyle = "#5b626b"; c.stroke();
+                    c.beginPath();
+                    for (let k = 0; k < 6; k++) { const f = rot + k * TAU / 6; c.lineTo(x + R * .64 * Math.cos(f), y + R * .64 * Math.sin(f)); }
+                    c.closePath(); c.fillStyle = "#c3c9cf"; c.fill(); c.strokeStyle = "#6b727b"; c.stroke();
+                    c.globalAlpha = 1;
+                }
+            }
+        }
+    };
+
+    const items = [...document.querySelectorAll("[data-fx]")].map(sec => {
+        const cv = document.createElement("canvas");
+        cv.setAttribute("aria-hidden", "true");
+        sec.prepend(cv);
+        return { sec, cv, c: cv.getContext("2d"), f: fx[sec.dataset.fx], p: 0 };
+    });
+
+    const layout = () => items.forEach(it => {
+        const W = it.sec.clientWidth, s = it.s = clamp(W / 1300, .72, 1.4), d = Math.min(devicePixelRatio || 1, 2);
+        it.over = Math.ceil(it.f.over * s); const h = it.over + Math.ceil(it.f.below * s);
+        it.W = W; it.h = h; it.d = d;
+        it.cv.width = W * d; it.cv.height = h * d;
+        it.cv.style.height = h + "px"; it.cv.style.top = -it.over + "px";
+        it.sec.style.paddingTop = Math.ceil(it.f.below * s) + 64 + "px";
+        it.drawn = null;
+    });
+
+    let live = false;
+    const frame = () => {
+        let busy = false;
+        items.forEach(it => {
+            const top = it.sec.getBoundingClientRect().top;
+            // старт, коли смуга трохи піднялась від низу екрана, кінець — біля верхньої чверті
+            const goal = reduce ? 1 : clamp((innerHeight * .92 - top) / (innerHeight * .74));
+            it.p += (goal - it.p) * .14;                       // м'яко наздоганяє прокрутку
+            if (Math.abs(goal - it.p) < .0004) it.p = goal; else busy = true;
+            if (it.drawn === it.p || top > innerHeight + 200 || top < -400) return;
+            it.drawn = it.p;
+            it.c.setTransform(it.d, 0, 0, it.d, 0, 0);
+            it.c.clearRect(0, 0, it.W, it.h);
+            it.f.draw(it.c, it.W, it.s, it.p, it.over);
+        });
+        if (busy) requestAnimationFrame(frame); else live = false;
+    };
+    const wake = () => { if (!live) { live = true; requestAnimationFrame(frame); } };
+    addEventListener("scroll", wake, { passive: true });
+    addEventListener("resize", () => { layout(); wake(); });
+    layout(); wake();
+})();
+</script>
+</body>
+</html>

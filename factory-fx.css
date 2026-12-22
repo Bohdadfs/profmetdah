@@ -5,13 +5,23 @@
 /* 2. Смуга металу, що профілюється при прокрутці */
 .fx-sheet {
     position: relative;
-    height: 84px;
-    overflow: hidden;
+    height: 100px;
     background: #fff;
+}
+
+/* 3. Межа між відео й блоком «Що ми робимо», що стає профнастилом */
+.fx-edge {
+    position: absolute;
+    left: 0;
+    z-index: 3;
+    display: block;
+    width: 100%;
+    pointer-events: none;
 }
 
 .fx-sheet svg {
     display: block;
+    overflow: hidden;
     width: 100%;
     height: 100%;
 }

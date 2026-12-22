@@ -1,0 +1,80 @@
+/* =====================================================
+   ПРОФНАСТИЛ: вигляд профілю (П1–П5) і варіанти запиту (З2–З4)
+===================================================== */
+.catalog-product-image { position: relative; }
+.pf-hide > img { display: none; }
+.pf-swap > img, .pf-swap::after { animation: pfIn .45s ease both; }
+@keyframes pfIn { from { opacity: 0; } }
+
+.pf-canvas, .pf-draw { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pf-canvas { cursor: grab; touch-action: pan-y; }
+.pf-draw { font: 600 12px 'IBM Plex Mono', Consolas, monospace; }
+.pf-draw .m { fill: none; stroke: #1b1d1f; stroke-width: 2.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: pfLine 1.1s cubic-bezier(.5, 0, .2, 1) forwards; }
+.pf-draw .d { fill: none; stroke: #c83232; stroke-width: 1.2; }
+.pf-draw .e { fill: none; stroke: #a9acb0; stroke-width: 1; }
+.pf-draw .g { opacity: 0; animation: pfShow .4s linear .8s forwards; }
+.pf-draw text { fill: #1b1d1f; text-anchor: middle; }
+.pf-draw .s { font-weight: 500; font-size: 11px; fill: #55585d; }
+@keyframes pfLine { to { stroke-dashoffset: 0; } }
+@keyframes pfShow { to { opacity: 1; } }
+
+/* лист зверху, розріз знизу */
+.pf-both.catalog-product-image { padding-bottom: 58px; }
+.pf-both.catalog-product-image::after { inset: 10px 10px 58px; }
+.pf-both .pf-draw { inset: auto 0 0; height: 58px; }
+
+/* ---------- запит: спільне ---------- */
+.rq-chip { position: fixed; right: 22px; bottom: var(--cart-bottom, 24px); z-index: 9400; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px; border: 0; background: #c83232; color: #fff; font: 600 15px 'IBM Plex Mono', Consolas, monospace; cursor: pointer; box-shadow: 0 12px 28px rgba(27, 29, 31, .3); }
+.rq-chip b { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; background: #fff; color: #c83232; font-size: 16px; }
+.rq-chip[hidden] { display: none; }
+.rq-chip.bump { animation: rqBump .4s ease; }
+@keyframes rqBump { 35% { transform: scale(1.1); } }
+.catalog-request.rq-in { border-color: #1c7a45; background: #1c7a45; }
+
+/* ---------- З2. розрахунок листів ---------- */
+.rq-dlg { width: min(560px, calc(100vw - 28px)); margin: auto; padding: 0; border: 1px solid #1b1d1f; background: #fff; color: #1b1d1f; font-family: 'IBM Plex Sans', Manrope, sans-serif; }
+.rq-dlg::backdrop { background: rgba(23, 25, 30, .6); }
+.rq-dlg[open] { animation: rqUp .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes rqUp { from { opacity: 0; transform: translateY(24px); } }
+.rq-dlg header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 14px 14px 20px; border-bottom: 1px solid #1b1d1f; }
+.rq-dlg h3 { outline: 0; margin: 0; font-size: 19px; font-weight: 600; }
+.rq-x { width: 44px; height: 44px; border: 0; background: none; color: #1b1d1f; font-size: 26px; line-height: 1; cursor: pointer; }
+.rq-body { padding: 18px 20px 20px; }
+.rq-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rq-fields label { font-size: 14px; color: #55585d; }
+.rq-fields input { display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border: 1px solid #1b1d1f; border-radius: 0; font: 600 19px 'IBM Plex Mono', Consolas, monospace; color: #1b1d1f; background: #fff; box-sizing: border-box; }
+.rq-slope { position: relative; height: 130px; margin: 16px 0 14px; border: 1px dashed #a9acb0; overflow: hidden; background: #f5f6f7; }
+.rq-slope i { position: absolute; top: 0; bottom: 0; border-right: 3px solid #f5f6f7; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .3) 0 4%, rgba(255, 255, 255, .22) 4% 8%, transparent 8% 25%), var(--c); animation: rqDrop .4s cubic-bezier(.3, 1.2, .5, 1) calc(var(--i) * .05s) both; }
+@keyframes rqDrop { from { transform: translateY(-104%); } }
+.rq-sum { margin: 0 0 4px; font-size: 21px; font-weight: 600; }
+.rq-note { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #55585d; }
+.rq-main { width: 100%; min-height: 52px; border: 0; background: #1b1d1f; color: #fff; font: 600 15px 'IBM Plex Mono', Consolas, monospace; cursor: pointer; }
+.rq-main:hover { background: #c83232; }
+
+/* ---------- З3. бланк замовлення ---------- */
+.rq-form { position: fixed; top: 0; right: 0; bottom: var(--rq-bottom, 0px); z-index: 9450; display: flex; flex-direction: column; width: min(440px, 100vw); background: #fff; color: #1b1d1f; border-left: 6px solid #c83232; box-shadow: -18px 0 44px rgba(27, 29, 31, .25); font-family: 'IBM Plex Mono', Consolas, monospace; transform: translateX(105%); visibility: hidden; transition: transform .5s cubic-bezier(.2, .8, .2, 1), visibility .5s; }
+.rq-form.open { transform: none; visibility: visible; }
+.rq-form header { display: flex; justify-content: space-between; align-items: center; padding: 12px 12px 12px 20px; border-bottom: 2px solid #1b1d1f; }
+.rq-form h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.rq-rows { flex: 1; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.rq-rows li { display: grid; grid-template-columns: 30px 1fr auto; gap: 6px 10px; align-items: center; padding: 14px 16px 14px 20px; border-bottom: 1px solid #1b1d1f; font-size: 14px; line-height: 1.4; }
+.rq-rows li.new { animation: rqRow .6s ease both; }
+@keyframes rqRow { from { background: #f6caca; transform: translateX(40px); opacity: 0; } }
+.rq-rows em { color: #c83232; font-style: normal; font-weight: 600; }
+.rq-rows small { display: block; font-size: 13px; color: #55585d; }
+.rq-q { display: flex; align-items: center; border: 1px solid #1b1d1f; }
+.rq-q button { width: 38px; height: 38px; border: 0; background: none; color: #1b1d1f; font-size: 19px; cursor: pointer; }
+.rq-q button:hover { background: #ececea; }
+.rq-q span { min-width: 26px; text-align: center; font-weight: 600; }
+.rq-form footer { display: grid; gap: 10px; padding: 16px 20px 20px; border-top: 2px solid #1b1d1f; background: #fff; }
+.rq-form footer a, .rq-form footer button { display: grid; place-items: center; min-height: 50px; border: 1px solid #1b1d1f; background: #fff; color: #1b1d1f; font: 600 14px 'IBM Plex Mono', Consolas, monospace; text-decoration: none; cursor: pointer; }
+.rq-form footer a { background: #1b1d1f; color: #fff; }
+
+/* ---------- З4. штамп ---------- */
+.rq-stamp { position: absolute; left: 50%; top: 50%; z-index: 4; padding: 8px 16px 7px; border: 4px double #c83232; color: #c83232; font: 700 22px/1.1 'IBM Plex Mono', Consolas, monospace; letter-spacing: 1px; white-space: nowrap; background: rgba(255, 255, 255, .82); transform: translate(-50%, -50%) rotate(-11deg); pointer-events: none; }
+.rq-stamp.hit { animation: rqHit .32s cubic-bezier(.6, 0, .9, .5) both; }
+@keyframes rqHit { from { opacity: 0; transform: translate(-50%, -50%) rotate(8deg) scale(2.8); } }
+.rq-shake { animation: rqShake .25s linear .3s; }
+@keyframes rqShake { 25% { transform: translate(3px, 3px); } 60% { transform: translate(-2px, -1px); } }
+
+@media (prefers-reduced-motion: reduce) { .pf-draw .m, .pf-draw .g, .pf-swap > img, .rq-slope i, .rq-stamp.hit, .rq-shake, .rq-rows li.new { animation-duration: .01s; animation-delay: 0s; } .rq-form { transition: none; } }

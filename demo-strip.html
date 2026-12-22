@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДЕМО: варіанти смуги металу — ПрофМетДах</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Manrope, sans-serif; color: #17191e; background: #f8f8f8; overflow-x: hidden; }
+    .intro { padding: 56px 24px 48px; text-align: center; background: #fff; }
+    .intro h1 { margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; line-height: 1.15; }
+    .intro h1 span { color: #d71920; }
+    .intro p { margin: 0 auto; max-width: 620px; color: #555; line-height: 1.6; }
+
+    .photo { position: relative; height: 62vh; min-height: 380px; display: flex; align-items: center; background: #17191e url("images/about.jpg") center 60% / cover; }
+    .photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 16, 20, .93), rgba(14, 16, 20, .72)); }
+    .photo div { position: relative; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; color: #fff; }
+    .photo b { display: block; margin-bottom: 10px; color: #ff555a; font-size: 15px; font-weight: 800; }
+    .photo h2 { margin: 0; font-size: clamp(28px, 4vw, 54px); font-weight: 800; line-height: 1.1; }
+
+    .next { position: relative; background: #f8f8f8; padding: 0 24px 110px; text-align: center; }
+    .next canvas { position: absolute; left: 0; width: 100%; display: block; pointer-events: none; }
+    .next:last-of-type { padding-bottom: 70vh; }
+    .next h3 { margin: 0 0 12px; font-size: clamp(26px, 3vw, 40px); font-weight: 800; }
+    .next h3 span { color: #d71920; }
+    .next p { margin: 0 auto; max-width: 600px; color: #555; line-height: 1.65; }
+</style>
+</head>
+<body>
+
+<header class="intro">
+    <h1>Смуга металу: <span>5 варіантів</span></h1>
+    <p>Гортай повільно вниз, а потім угору. Кожен варіант стоїть між фото виробництва й сірим блоком, як на головній.</p>
+</header>
+
+<section class="photo"><div><b>Варіант 1</b><h2>Профільні вали</h2></div></section>
+<section class="next" data-fx="gears"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Два зубчасті вали котяться по рівному листу. Зубці входять у метал і лишають за собою готовий профнастил.</p></section>
+
+<section class="photo"><div><b>Варіант 2</b><h2>Об’ємний лист</h2></div></section>
+<section class="next" data-fx="sheet3d"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Лист лежить у перспективі. Спочатку він рівний і оцинкований, потім отримує хвилю й одразу фарбується в червоний.</p></section>
+
+<section class="photo"><div><b>Варіант 3</b><h2>Край блоку стає профілем</h2></div></section>
+<section class="next" data-fx="edge"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Окремої смуги немає. Сама межа між темним і сірим блоком згинається в профнастил з червоною кромкою.</p></section>
+
+<section class="photo"><div><b>Варіант 4</b><h2>Рулон, що розмотується</h2></div></section>
+<section class="next" data-fx="coil"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Рулон сталі котиться через екран і меншає. За ним лишається лист, який поступово стає профнастилом.</p></section>
+
+<section class="photo"><div><b>Варіант 5</b><h2>Лінія трьох профілів</h2></div></section>
+<section class="next" data-fx="line"><h3>ЩО МИ <span>РОБИМО</span></h3>
+    <p>Тонка лінія малюється зліва направо й переходить з профнастилу в металочерепицю, а потім у фальц. Це продовження лінії з блоку «Покрівельні рішення».</p></section>
+
+<script>
+(() => {
+    const TAU = Math.PI * 2;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+    // трапеція профнастилу: 0 внизу, 1 на ребрі
+    const trap = (x, P) => {
+        const f = ((x % P) + P) % P / P;
+        return f < .3 ? 0 : f < .4 ? (f - .3) / .1 : f < .65 ? 1 : f < .75 ? 1 - (f - .65) / .1 : 0;
+    };
+
+    // лист сталої товщини з відблиском зверху
+    const steel = (c, pts, t) => {
+        const path = dy => { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y + dy) : c.moveTo(x, y + dy)); };
+        c.lineJoin = "round"; c.lineCap = "butt";
+        path(0); c.lineWidth = t; c.strokeStyle = "#5b626b"; c.stroke();
+        path(-t * .12); c.lineWidth = t * .62; c.strokeStyle = "#8f97a0"; c.stroke();
+        path(-t * .28); c.lineWidth = t * .2; c.strokeStyle = "#dfe3e7"; c.stroke();
+    };
+
+    const fx = {
+        // ---------- 1. зубчасті вали: форма зубців = форма хвилі, тому вони точно входять у лист
+        gears: {
+            over: 104, below: 116,
+            draw(c, W, s, p, y0) {
+                const P = 36 * s, n = 8, R = n * P / TAU, a = 8 * s, t = 6 * s;
+                const y = y0 + 6 * s, xg = -R * 1.6 + p * (W + R * 3.2);
+                const w = x => 1 - 2 * trap(x, P);              // −1 ребро, +1 низ
+                const pts = [];
+                for (let x = -4; x <= W + 4; x += 1.5) pts.push([x, y + a * w(x) * (1 - smooth(xg - 4 * s, xg + 20 * s, x))]);
+
+                const gear = (cy, dir) => {                     // dir: 1 — верхній, −1 — нижній
+                    c.beginPath();
+                    for (let i = 0; i <= 480; i++) {
+                        const f = i / 480 * TAU;
+                        const r = R - t / 2 - .6 + dir * a * w(xg + R * f);
+                        const X = xg + r * Math.sin(f), Y = cy + dir * r * Math.cos(f);
+                        i ? c.lineTo(X, Y) : c.moveTo(X, Y);
+                    }
+                    c.closePath();
+                    const g = c.createLinearGradient(0, cy - R, 0, cy + R);
+                    g.addColorStop(0, "#565c65"); g.addColorStop(.45, "#2f333a"); g.addColorStop(1, "#1b1d22");
+                    c.fillStyle = g; c.fill();
+                    c.lineWidth = 1.2; c.strokeStyle = "#7b828b"; c.stroke();
+                    // маточина й червона мітка, щоб було видно оберт
+                    c.beginPath(); c.arc(xg, cy, R * .52, 0, TAU); c.fillStyle = "#23262c"; c.fill();
+                    c.lineWidth = 1.5; c.strokeStyle = "#4a5059"; c.stroke();
+                    const ang = -xg / R;
+                    for (let k = 0; k < 3; k++) {
+                        const f = ang + k * TAU / 3;
+                        c.beginPath(); c.arc(xg + R * .34 * Math.sin(f), cy + dir * R * .34 * Math.cos(f), R * .09, 0, TAU);
+                        c.fillStyle = k ? "#5d646d" : "#d71920"; c.fill();
+                    }
+                    c.beginPath(); c.arc(xg, cy, R * .13, 0, TAU); c.fillStyle = "#c3c8ce"; c.fill();
+                };
+                gear(y - R, 1); gear(y + R, -1);
+                steel(c, pts, t);
+            }
+        },
+
+        // ---------- 2. лист в аксонометрії: рівний → хвиля → фарба
+        sheet3d: {
+            over: 0, below: 118,
+            draw(c, W, s, p, y0) {
+                const P = 78 * s, h = 24 * s, dx = 46 * s, dy = -44 * s, y = y0 + 92 * s;
+                const front = -160 * s + p * (W + 520 * s), paint = front - 230 * s;
+                const X0 = -dx - P, X1 = W + P, xs = [];
+                for (let k = Math.floor(X0 / P); k * P < X1; k++) [0, .3, .4, .65, .75].forEach(f => { for (let q = 0; q < 2; q++) xs.push((k + f) * P + (q ? (f === .4 ? .125 : f === .75 || f === 0 ? .12 : .05) * P : 0)); });
+                xs.sort((a, b) => a - b);
+                const H = x => h * trap(x, P) * (1 - smooth(front - 150 * s, front, x));
+                const zinc = [196, 202, 208], red = [196, 24, 32];
+                // зліва направо: ближче ребро закриває те, що за ним; ліві боки ребер з цього ракурсу не видно
+                for (let i = 0; i < xs.length - 1; i++) {
+                    const a = xs[i], b = xs[i + 1];
+                    if (b - a < .01) continue;
+                    const ha = H(a), hb = H(b), sl = (hb - ha) / (b - a);
+                    if ((b - a) * dy + (hb - ha) * dx >= 0) continue;
+                    const light = clamp(1 + sl * .13, .62, 1.12);
+                    const base = mix(zinc, red, 1 - smooth(paint - 26 * s, paint + 6 * s, (a + b) / 2));
+                    c.beginPath();
+                    c.moveTo(a, y - ha); c.lineTo(b, y - hb); c.lineTo(b + dx, y - hb + dy); c.lineTo(a + dx, y - ha + dy); c.closePath();
+                    const g = c.createLinearGradient(0, y - ha, 0, y - ha + dy);
+                    const m = k => rgb(base.map(v => clamp(v * light * k, 0, 255)));
+                    g.addColorStop(0, m(.94)); g.addColorStop(.55, m(1.08)); g.addColorStop(1, m(.9));
+                    c.fillStyle = g; c.strokeStyle = g; c.lineWidth = 1.8; c.fill(); c.stroke();
+                }
+                // товщина переднього краю
+                c.beginPath(); xs.forEach((x, i) => i ? c.lineTo(x, y - H(x)) : c.moveTo(x, y - H(x)));
+                c.lineWidth = 3.2 * s; c.lineJoin = "round"; c.strokeStyle = "#3b4048"; c.stroke();
+            }
+        },
+
+        // ---------- 3. межа блоків згинається у профіль
+        edge: {
+            over: 34, below: 12,
+            draw(c, W, s, p, y0) {
+                const P = 84 * s, h = 26 * s, front = -90 * s + p * (W + 260 * s);
+                const Y = x => y0 + 1 - h * trap(x, P) * (1 - smooth(front - 170 * s, front, x));
+                c.beginPath(); c.moveTo(-5, y0 + 12);
+                for (let x = -5; x <= W + 5; x += 1.5) c.lineTo(x, Y(x));
+                c.lineTo(W + 5, y0 + 12); c.closePath(); c.fillStyle = "#f8f8f8"; c.fill();
+                c.beginPath();
+                const end = Math.min(W + 5, front);
+                for (let x = -5; x <= end; x += 1.5) x > -5 ? c.lineTo(x, Y(x)) : c.moveTo(x, Y(x));
+                c.lineWidth = 4 * s; c.lineJoin = "round"; c.strokeStyle = "#d71920"; c.stroke();
+            }
+        },
+
+        // ---------- 4. рулон котиться й розмотується
+        coil: {
+            over: 0, below: 134,
+            draw(c, W, s, p, y0) {
+                const r0 = 50 * s, r1 = 15 * s, P = 58 * s, h = 22 * s, t = 6 * s, y = y0 + 122 * s;
+                const r = Math.sqrt(r0 * r0 + (r1 * r1 - r0 * r0) * p);
+                const lag = 90 * s, way = W + r0 * 2.4 + 200 * s;     // запас, щоб і останні хвилі встигли сформуватися
+                const x0 = -r0 * 1.2 + p * way;
+                const pts = [];
+                for (let x = -4; x <= Math.min(x0, W + 4); x += 1.5) pts.push([x, y - h * trap(x, P) * (1 - smooth(x0 - lag - 150 * s, x0 - lag, x))]);
+                if (pts.length > 1) steel(c, pts, t);
+                const cy = y + t / 2 - r;
+                // тінь під рулоном
+                c.beginPath(); c.ellipse(x0, y + t / 2 + 3 * s, r * .9, 3.5 * s, 0, 0, TAU); c.fillStyle = "rgba(23,25,30,.14)"; c.fill();
+                const g = c.createLinearGradient(x0 - r, cy - r, x0 + r, cy + r);
+                g.addColorStop(0, "#e4e7ea"); g.addColorStop(.4, "#a9b0b8"); g.addColorStop(1, "#5c636c");
+                c.beginPath(); c.arc(x0, cy, r, 0, TAU); c.fillStyle = g; c.fill();
+                // витки обертаються разом з рулоном
+                const ang = 2 * p * way / (r0 + r1), inner = 9 * s, turns = (r - inner) / (4.2 * s);
+                c.beginPath();
+                for (let i = 0; i <= turns * 40; i++) {
+                    const f = i / 40 * TAU, q = r - f / TAU * 4.2 * s;
+                    const X = x0 + q * Math.cos(ang + Math.PI / 2 - f), Y = cy + q * Math.sin(ang + Math.PI / 2 - f);
+                    i ? c.lineTo(X, Y) : c.moveTo(X, Y);
+                }
+                c.lineWidth = 1.1 * s; c.strokeStyle = "rgba(45,50,57,.75)"; c.stroke();
+                c.beginPath(); c.arc(x0, cy, inner, 0, TAU); c.fillStyle = "#f8f8f8"; c.fill();
+                c.lineWidth = 2 * s; c.strokeStyle = "#454b53"; c.stroke();
+                // червона пакувальна стрічка
+                c.beginPath(); c.moveTo(x0 + inner * Math.cos(ang), cy + inner * Math.sin(ang)); c.lineTo(x0 + r * Math.cos(ang), cy + r * Math.sin(ang));
+                c.lineWidth = 4 * s; c.strokeStyle = "#d71920"; c.stroke();
+            }
+        },
+
+        // ---------- 5. лінія: профнастил → металочерепиця → фальц
+        line: {
+            over: 0, below: 84,
+            draw(c, W, s, p, y0) {
+                const y = y0 + 66 * s, h = 26 * s;
+                // межі профілів ставимо там, де обидві лінії внизу, — без зламів
+                const T = 62 * s, Q = 56 * s, A = Math.round(W / 3 / Q) * Q, B = A + Math.round(W / 3 / T) * T;
+                const tile = x => Math.pow(.5 - .5 * Math.cos(x / T * TAU), 1.3);
+                const seam = x => { const u = ((x % (96 * s)) + 96 * s) % (96 * s) / s; return u > 44 && u <= 46 ? .9 * (u - 44) / 2 : u > 46 && u <= 50 ? .9 + .1 * Math.sin(Math.PI * (u - 46) / 4) : u > 50 && u <= 53 ? .62 : u > 53 && u < 54.5 ? .62 * (1 - (u - 53) / 1.5) : 0; };
+                const Y = x => y - h * (x < A ? trap(x, Q) : x < B ? tile(x - A) : seam(x - B));
+                const end = p * (W + 10);
+                c.lineJoin = "round"; c.lineCap = "round";
+                c.beginPath(); c.moveTo(-5, y); c.lineTo(W + 5, y); c.lineWidth = 1; c.strokeStyle = "#d9dce0"; c.stroke();
+                if (end < 2) return;
+                c.beginPath();
+                for (let x = -5; x <= end; x += 1) x > -5 ? c.lineTo(x, Y(x)) : c.moveTo(x, Y(x));
+                c.lineWidth = 3 * s; c.strokeStyle = "#17191e"; c.stroke();
+                if (p < 1) {
+                    const from = Math.max(-5, end - 120 * s);
+                    const g = c.createLinearGradient(from, 0, end, 0); g.addColorStop(0, "rgba(215,25,32,0)"); g.addColorStop(1, "#d71920");
+                    c.beginPath(); let first = true;
+                    for (let x = from; x <= end; x += 1) { first ? c.moveTo(x, Y(x)) : c.lineTo(x, Y(x)); first = false; }
+                    c.strokeStyle = g; c.stroke();
+                    c.beginPath(); c.arc(end, Y(end), 5 * s, 0, TAU); c.fillStyle = "#d71920"; c.fill();
+                }
+            }
+        }
+    };
+
+    const items = [...document.querySelectorAll("[data-fx]")].map(sec => {
+        const cv = document.createElement("canvas");
+        cv.setAttribute("aria-hidden", "true");
+        sec.prepend(cv);
+        return { sec, cv, c: cv.getContext("2d"), f: fx[sec.dataset.fx], p: 0 };
+    });
+
+    const layout = () => items.forEach(it => {
+        const W = it.sec.clientWidth, s = it.s = clamp(W / 1300, .72, 1.4), d = Math.min(devicePixelRatio || 1, 2);
+        it.over = Math.ceil(it.f.over * s); const h = it.over + Math.ceil(it.f.below * s);
+        it.W = W; it.h = h; it.d = d;
+        it.cv.width = W * d; it.cv.height = h * d;
+        it.cv.style.height = h + "px"; it.cv.style.top = -it.over + "px";
+        it.sec.style.paddingTop = Math.ceil(it.f.below * s) + 64 + "px";
+        it.drawn = null;
+    });
+
+    let live = false;
+    const frame = () => {
+        let busy = false;
+        items.forEach(it => {
+            const top = it.sec.getBoundingClientRect().top;
+            // старт, коли смуга трохи піднялась від низу екрана, кінець — біля верхньої чверті
+            const goal = reduce ? 1 : clamp((innerHeight * .92 - top) / (innerHeight * .74));
+            it.p += (goal - it.p) * .14;                       // м'яко наздоганяє прокрутку
+            if (Math.abs(goal - it.p) < .0004) it.p = goal; else busy = true;
+            if (it.drawn === it.p || top > innerHeight + 200 || top < -400) return;
+            it.drawn = it.p;
+            it.c.setTransform(it.d, 0, 0, it.d, 0, 0);
+            it.c.clearRect(0, 0, it.W, it.h);
+            it.f.draw(it.c, it.W, it.s, it.p, it.over);
+        });
+        if (busy) requestAnimationFrame(frame); else live = false;
+    };
+    const wake = () => { if (!live) { live = true; requestAnimationFrame(frame); } };
+    addEventListener("scroll", wake, { passive: true });
+    addEventListener("resize", () => { layout(); wake(); });
+    layout(); wake();
+})();
+</script>
+</body>
+</html>

@@ -38,7 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
         sheets.push(wrap);
     };
     makeSheet(document.querySelector(".products"), "ПРОФІЛЮВАННЯ ЛИСТА");
-    makeSheet(document.querySelector(".production"), "ЛІНІЯ ПРОКАТУ");
 
     const period = 58, rib = 26, base = 56, thick = 8;
     const trap = x => {
@@ -65,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 bot.push(`${x},${(base - h + thick).toFixed(2)}`);
             }
             const svg = wrap.querySelector("svg");
-            svg.setAttribute("viewBox", `0 0 ${W} 84`);
+            svg.setAttribute("viewBox", `0 0 ${W} 100`);
             wrap.querySelector(".fx-sheet-body").setAttribute("d", `M${top.join(" L")} L${bot.reverse().join(" L")} Z`);
             wrap.querySelector(".fx-sheet-edge").setAttribute("d", `M${top.join(" L")}`);
             const [c1, c2] = wrap.querySelectorAll(".fx-rollers circle");
@@ -86,6 +85,64 @@ document.addEventListener("DOMContentLoaded", () => {
     addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { drawSheets(); tick = false; }); } }, { passive: true });
     addEventListener("resize", drawSheets);
     drawSheets();
+
+    // ---------- 3. межа між відео «Виробництво» і блоком «Що ми робимо» згинається у профнастил
+    const under = document.querySelector(".production + .installation");
+    if (under) {
+        const cv = document.createElement("canvas");
+        cv.className = "fx-edge";
+        cv.setAttribute("aria-hidden", "true");
+        under.appendChild(cv);
+        const c = cv.getContext("2d");
+        const clamp01 = v => Math.min(1, Math.max(0, v));
+        let W = 0, s = 1, over = 0, H = 0, d = 1, cur = 0, drawn = null, live = false, color = "#f8f8f8";
+        const rib01 = (x, P) => {
+            const f = ((x % P) + P) % P / P;
+            return f < 0.3 ? 0 : f < 0.4 ? (f - 0.3) / 0.1 : f < 0.65 ? 1 : f < 0.75 ? 1 - (f - 0.65) / 0.1 : 0;
+        };
+        const layoutEdge = () => {
+            W = under.clientWidth;
+            s = Math.min(1.4, Math.max(0.72, W / 1300));
+            d = Math.min(devicePixelRatio || 1, 2);
+            over = Math.ceil(34 * s);
+            H = over + 12;
+            cv.width = W * d; cv.height = H * d;
+            cv.style.height = H + "px";
+            cv.style.top = -over + "px";
+            color = getComputedStyle(under).backgroundColor;
+            drawn = null;
+        };
+        const drawEdge = p => {
+            const P = 84 * s, h = 26 * s, front = -90 * s + p * (W + 260 * s);
+            const Y = x => {
+                const t = clamp01((x - (front - 170 * s)) / (170 * s));
+                return over + 1 - h * rib01(x, P) * (1 - t * t * (3 - 2 * t));
+            };
+            c.setTransform(d, 0, 0, d, 0, 0);
+            c.clearRect(0, 0, W, H);
+            c.beginPath(); c.moveTo(-5, H);
+            for (let x = -5; x <= W + 5; x += 1.5) c.lineTo(x, Y(x));
+            c.lineTo(W + 5, H); c.closePath();
+            c.fillStyle = color; c.fill();
+            const end = Math.min(W + 5, front);
+            if (end <= -5) return;
+            c.beginPath(); c.moveTo(-5, Y(-5));
+            for (let x = -3.5; x <= end; x += 1.5) c.lineTo(x, Y(x));
+            c.lineWidth = 4 * s; c.lineJoin = "round"; c.strokeStyle = "#d71920"; c.stroke();
+        };
+        const frameEdge = () => {
+            const top = under.getBoundingClientRect().top;
+            const goal = reduce ? 1 : clamp01((innerHeight * 0.92 - top) / (innerHeight * 0.74));
+            cur += (goal - cur) * 0.14;                 // м'яко наздоганяє прокрутку
+            if (Math.abs(goal - cur) < 0.0004) cur = goal;
+            if (drawn !== cur && top < innerHeight + 200 && top > -400) { drawn = cur; drawEdge(cur); }
+            if (cur !== goal) requestAnimationFrame(frameEdge); else live = false;
+        };
+        const wakeEdge = () => { if (!live) { live = true; requestAnimationFrame(frameEdge); } };
+        addEventListener("scroll", wakeEdge, { passive: true });
+        addEventListener("resize", () => { layoutEdge(); wakeEdge(); });
+        layoutEdge(); wakeEdge();
+    }
 
     // ---------- 6. металевий відблиск
     const logo = document.querySelector(".production-logo");
