@@ -1,0 +1,197 @@
+/* =========================================
+   ДОПОВНЕННЯ ДО ГОЛОВНОГО БАНЕРА (Г1–Г12)
+   Видно лише те, що названо в <html data-hx="…">
+========================================= */
+.hx { display: none; }
+[data-hx~="btn"] .hx-btn, [data-hx~="names"] .hx-names { display: flex; }
+[data-hx~="tape"] .hx-tape, [data-hx~="cats"] .hx-cats, [data-hx~="ral"] .hx-ral, [data-hx~="calc"] .hx-calc,
+[data-hx~="draw"] .hx-draw, [data-hx~="points"] .hx-points, [data-hx~="line"] .hx-line { display: block; }
+[data-hx~="line"] .hero-red-line { display: none; }
+
+/* фото вгорі: на широкому екрані видно весь дах, а не терасу */
+[data-hx~="up"] .hero-slide:first-child > img { object-position: 50% 0; }
+
+/* шари, що лежать точно на фото */
+.hx-pic, .hx-draw, .hx-points { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.05); transition: transform 5.5s ease; pointer-events: none; }
+.hero-slide.active :is(.hx-pic, .hx-draw, .hx-points) { transform: none; }
+.hx-pic image { opacity: 0; }
+.hx-pic .hx-roof { transition: opacity .7s ease; }
+.hx-pic .hx-roof.on { opacity: 1; }
+
+/* Г1 — дві кнопки */
+.hx-btn { flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hx-btn .hero-order-btn { margin-top: 0; }
+.hx-tel { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border: 1px solid rgba(255,255,255,.55); border-radius: 45px; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; transition: background .3s ease, color .3s ease, border-color .3s ease; }
+.hx-tel i { font-size: 15px; }
+.hx-tel:hover { background: #fff; border-color: #fff; color: #17191e; }
+
+/* Г2 — рулетка */
+.hx-tape { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 84px; background: #f6f5f0; color: #17191e; clip-path: inset(0 100% 0 0); box-shadow: inset 0 -14px 18px -12px rgba(0,0,0,.22), inset 0 10px 14px -10px rgba(0,0,0,.16); }
+.hero-slide.active .hx-tape { animation: hx-tape 1.9s cubic-bezier(.25,.8,.3,1) .5s forwards; }
+@keyframes hx-tape { to { clip-path: inset(0 0 0 0); } }
+.hx-tape::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px;
+  background:
+    repeating-linear-gradient(90deg, #17191e 0 2px, transparent 2px 160px) 0 0 / 100% 26px no-repeat,
+    repeating-linear-gradient(90deg, #17191e 0 1.5px, transparent 1.5px 80px) 0 0 / 100% 18px no-repeat,
+    repeating-linear-gradient(90deg, rgba(23,25,30,.75) 0 1px, transparent 1px 16px) 0 0 / 100% 10px no-repeat; }
+.hx-tape ul { position: relative; height: 100%; max-width: 1280px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; align-items: end; list-style: none; }
+.hx-tape li { position: relative; display: flex; align-items: baseline; gap: 9px; padding: 0 0 17px 16px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.hx-tape li::before { content: ""; position: absolute; left: 0; bottom: 0; width: 3px; height: 84px; background: #d71920; }
+.hx-tape b { font-size: 25px; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+
+/* Г3 — розділи каталогу */
+.hx-cats { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; border-top: 1px solid rgba(255,255,255,.22); background: rgba(12,15,21,.62); backdrop-filter: blur(8px); }
+.hx-cats nav { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.hx-cats a { position: relative; display: block; padding: 20px 24px 20px; border-left: 1px solid rgba(255,255,255,.16); color: #fff; text-decoration: none; overflow: hidden; isolation: isolate; }
+.hx-cats a:last-child { border-right: 1px solid rgba(255,255,255,.16); }
+.hx-cats a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #d71920; transform: translateY(101%); transition: transform .38s cubic-bezier(.3,.8,.3,1); }
+.hx-cats a:hover::before, .hx-cats a:focus-visible::before { transform: none; }
+.hx-cats svg { display: block; width: 100%; height: 34px; margin-bottom: 13px; overflow: visible; }
+.hx-cats path { fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hx-cats a:hover svg { animation: hx-roll .8s cubic-bezier(.3,.7,.3,1); }
+@keyframes hx-roll { from { clip-path: inset(-4px 100% -4px -4px); } to { clip-path: inset(-4px); } }
+.hx-cats b { font-size: 17px; font-weight: 700; }
+.hx-cats small { margin-left: 10px; font-size: 14px; color: rgba(255,255,255,.72); }
+.hx-cats a:hover small { color: #fff; }
+
+/* Г4 — колір даху: листи профнастилу в кольорах RAL */
+.hx-ral { position: absolute; z-index: 3; right: max(150px, calc((100% - 1280px) / 2)); bottom: 0; }
+.hx-ral p { margin: 0 0 14px; color: #fff; font-size: 17px; font-weight: 600; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+.hx-ral p b { font-weight: 800; }
+.hx-sheets { display: flex; align-items: flex-end; height: 112px; }
+.hx-sheets button { position: relative; width: 62px; height: 80px; padding: 0; border: 0; cursor: pointer; background-color: var(--c);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.26) 0 2px, rgba(255,255,255,.07) 2px 9px, rgba(0,0,0,.30) 9px 12px, rgba(0,0,0,.10) 12px 15.5px);
+  box-shadow: 0 -8px 18px rgba(0,0,0,.28); transition: height .35s cubic-bezier(.3,1.3,.5,1); }
+.hx-sheets button:hover { height: 92px; }
+.hx-sheets button.on { height: 112px; }
+.hx-sheets button.on::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #fff; }
+.hx-sheets button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; z-index: 1; }
+
+/* Г5 — креслення даху */
+.hx-draw path { fill: none; stroke: #fff; stroke-width: calc(1.1px * var(--u, 1)); stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .75; transition: stroke-dashoffset var(--t, 1.2s) cubic-bezier(.5,.1,.3,1) var(--d, 0s), opacity .5s ease; }
+.hx-draw .k { stroke-width: calc(2.4px * var(--u, 1)); opacity: 1; }
+.hx-draw .l { stroke: #ff3b42; stroke-width: calc(1.8px * var(--u, 1)); opacity: 1; }
+.hx-draw.go path { stroke-dashoffset: 0; }
+.hx-draw:not(.go) path { transition-duration: .8s, .5s; transition-delay: 0s; }
+.hx-draw svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hx-draw i { position: absolute; padding: 6px 11px 7px; background: #fff; color: #17191e; font-size: 14px; font-weight: 700; font-style: normal; line-height: 1; white-space: nowrap; transform: translate(-50%,-50%) scale(.6); opacity: 0; transition: opacity .3s ease, transform .3s ease; }
+.hx-draw.go i { opacity: 1; transform: translate(-50%,-50%); transition-delay: var(--d); }
+.hx-draw i.off, .hx-points button.off { display: none; }
+
+/* Г6 — точки на будинку */
+.hx-points { z-index: 3; }
+.hx-points button { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.hx-points button::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: #d71920; border: 3px solid #fff; transition: transform .25s ease; }
+.hx-points button::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 2px solid #fff; animation: hx-ping 2.6s ease-out infinite; }
+.hx-points button.on::before, .hx-points button:hover::before { transform: scale(1.3); }
+@keyframes hx-ping { from { transform: scale(.8); opacity: .9; } 70%, to { transform: scale(2); opacity: 0; } }
+.hx-card { position: absolute; width: 246px; padding: 16px 18px 17px; background: #fff; color: #17191e; text-decoration: none; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease, visibility .3s; pointer-events: auto; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+.hx-card.on { opacity: 1; visibility: visible; transform: none; }
+.hx-card b { display: block; font-size: 18px; font-weight: 800; }
+.hx-card small { display: block; margin: 5px 0 11px; font-size: 14.5px; line-height: 1.4; color: #4b515b; }
+.hx-card u { font-size: 14px; font-weight: 700; color: #d71920; text-underline-offset: 4px; }
+
+/* Г8 — слово міняється */
+.hx-w { display: inline-grid; font-style: normal; vertical-align: top; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hx-w b { grid-area: 1/1; font-weight: inherit; visibility: hidden; transform: translateY(110%); transition: transform .65s cubic-bezier(.5,0,.15,1), visibility 0s .65s; }
+.hx-w b.on { visibility: visible; transform: none; transition: transform .65s cubic-bezier(.5,0,.15,1); }
+.hx-w b.was { transform: translateY(-110%); }
+
+/* Г9 — червона лінія-профіль */
+.hx-line { width: 300px; height: 30px; margin: 20px 0 22px -2px; overflow: visible; }
+.hx-line path { fill: none; stroke: #e31b23; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Г10 — площа даху */
+.hx-calc { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; background: rgba(12,15,21,.78); backdrop-filter: blur(8px); border-top: 1px solid rgba(255,255,255,.2); color: #fff; }
+.hx-calc form { max-width: 1280px; min-height: 112px; margin: 0 auto; display: grid; grid-template-columns: 150px 1fr 1fr auto auto auto; align-items: center; gap: 34px; }
+.hx-calc svg { width: 150px; height: 84px; overflow: visible; }
+.hx-calc svg path { fill: rgba(255,255,255,.10); stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.hx-calc svg .r { fill: #d71920; stroke: #fff; }
+.hx-calc label { display: block; font-size: 15px; font-weight: 500; }
+.hx-calc label b { float: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hx-calc input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 26px; margin: 8px 0 0; background: linear-gradient(90deg, #e31b23 var(--p,50%), rgba(255,255,255,.35) var(--p,50%)) center / 100% 3px no-repeat; cursor: pointer; }
+.hx-calc input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 26px; border: 0; border-radius: 2px; background: #fff; }
+.hx-calc input[type=range]::-moz-range-thumb { width: 12px; height: 26px; border: 0; border-radius: 2px; background: #fff; }
+.hx-calc input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hx-two { display: flex; border: 1px solid rgba(255,255,255,.45); }
+.hx-two button { padding: 11px 15px; border: 0; background: none; color: #fff; font: 600 14.5px Manrope, sans-serif; cursor: pointer; white-space: nowrap; }
+.hx-two button.on { background: #fff; color: #17191e; }
+.hx-calc output { display: block; min-width: 128px; font-size: 38px; font-weight: 800; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hx-calc output small { display: block; margin-top: 7px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.72); }
+.hx-calc .hero-order-btn { margin: 0; padding: 15px 24px; white-space: nowrap; }
+
+/* Г11 — назви слайдів */
+.hx-names { position: absolute; z-index: 4; left: max(30px, calc((100% - 1280px) / 2)); right: max(150px, calc((100% - 1280px) / 2)); bottom: 0; gap: 22px; }
+.hx-names::before { content: ""; position: absolute; left: -100vw; right: -100vw; bottom: 0; height: 170px; background: linear-gradient(transparent, rgba(7,10,17,.72)); pointer-events: none; }
+.hx-names button { position: relative; flex: 1; padding: 17px 0 25px; border: 0; background: none; color: rgba(255,255,255,.66); font: 600 16px/1.2 Manrope, sans-serif; text-align: left; cursor: pointer; text-shadow: 0 1px 8px rgba(0,0,0,.6); transition: color .3s ease; }
+.hx-names button::before, .hx-names button::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: rgba(255,255,255,.32); }
+.hx-names button::after { background: #e31b23; transform: scaleX(0); transform-origin: 0 50%; }
+.hx-names button:hover, .hx-names button.on { color: #fff; }
+.hx-names button.on::after { animation: hx-bar var(--ms, 5000ms) linear forwards; }
+.hx-hold .hx-names button.on::after { animation: none; transform: none; }
+@keyframes hx-bar { to { transform: none; } }
+
+/* лічильник 01—04 піднімається над смугами */
+[data-hx~="tape"] .hero-counter { bottom: 108px; }
+[data-hx~="cats"] .hero-counter { bottom: 142px; }
+[data-hx~="calc"] .hero-counter { bottom: 138px; }
+[data-hx~="ral"] .hero-counter { right: auto; left: max(30px, calc((100% - 1280px) / 2)); }
+[data-hx~="names"] .hero-counter { display: none; }
+[data-hx~="names"] .hx-ral { bottom: 84px; }
+[data-hx~="names"] .hx-sheets { height: 84px; }
+[data-hx~="names"] .hx-sheets button { width: 50px; height: 58px; }
+[data-hx~="names"] .hx-sheets button:hover { height: 68px; }
+[data-hx~="names"] .hx-sheets button.on { height: 84px; }
+[data-hx~="cats"] .hero-slide-content, [data-hx~="calc"] .hero-slide-content { top: 49%; }
+
+@media (max-width: 1580px) { .hx-calc form { margin: 0 150px 0 max(30px, calc((100% - 1280px) / 2)); } .hx-tape ul { margin: 0 140px 0 max(30px, calc((100% - 1280px) / 2)); } }
+@media (max-width: 1340px) {
+  .hx-tape ul { margin: 0 130px 0 30px; }
+  .hx-tape li { font-size: 14.5px; }
+  [data-hx~="btn"] .hx-sheets button { width: 42px; }
+  .hx-calc form { margin: 0 140px 0 30px; gap: 22px; grid-template-columns: 1fr 1fr auto auto auto; }
+  .hx-calc svg { display: none; }
+}
+@media (max-width: 1100px) {
+  .hx-tape b { font-size: 20px; } .hx-tape li { font-size: 13px; gap: 6px; padding-left: 11px; white-space: normal; line-height: 1.2; } .hx-tape li:last-child { max-width: 190px; }
+  .hx-calc form { grid-template-columns: 1fr 1fr auto; padding: 16px 0; gap: 14px 24px; }
+}
+@media (max-width: 760px) {
+  .hx-btn { gap: 10px; margin-top: 22px; }
+  .hx-btn a { padding: 14px 22px; font-size: 14.5px; }
+  .hx-tape { height: 138px; }
+  .hx-tape ul { grid-template-columns: 124px 1fr; margin: 0 90px 0 20px; align-content: end; align-items: center; gap: 12px 14px; padding-bottom: 14px; }
+  .hx-tape li { gap: 1px 6px; flex-wrap: wrap; padding: 0 0 0 10px; font-size: 13px; line-height: 1.2; white-space: normal; }
+  .hx-tape li::before { height: auto; top: 1px; bottom: 1px; }
+  .hx-tape b { font-size: 18px; }
+  .hx-tape::before { height: 18px; }
+  .hx-cats nav { grid-template-columns: 44% 56%; }
+  .hx-cats a { padding: 12px 14px; border-top: 1px solid rgba(255,255,255,.16); border-right: 0; }
+  .hx-cats a:last-child { border-right: 0; }
+  .hx-cats svg { height: 20px; margin-bottom: 8px; }
+  .hx-cats a:last-child svg { width: 62%; }
+  .hx-cats b { font-size: 14px; } .hx-cats small { display: block; margin: 1px 0 0; font-size: 12.5px; }
+  .hx-ral { left: 25px; right: 104px; }
+  .hx-ral p { font-size: 15px; margin-bottom: 10px; }
+  .hx-sheets { height: 74px; } .hx-sheets button { flex: 1; width: auto; height: 50px; } .hx-sheets button:hover { height: 56px; } .hx-sheets button.on { height: 74px; }
+  [data-hx~="names"] .hx-sheets { height: 58px; } [data-hx~="names"] .hx-sheets button { width: auto; height: 38px; } [data-hx~="names"] .hx-sheets button.on { height: 58px; }
+  .hx-names { left: 25px; right: 25px; gap: 8px; }
+  [data-hx~="names"] .hero-arrow { bottom: 34px; }
+  .hx-names button { padding: 10px 0 14px; font-size: 0; }
+  [data-hx~="names"] .hx-ral { bottom: 30px; }
+  [data-hx~="tape"] .hero-arrow, [data-hx~="cats"] .hero-arrow, [data-hx~="ral"] .hero-arrow, [data-hx~="calc"] .hero-arrow { display: none; }
+  .hx-calc form { margin: 0 25px; grid-template-columns: 1fr 1fr; gap: 12px 18px; padding: 14px 0; }
+  .hx-calc label { font-size: 13.5px; }
+  .hx-calc output { font-size: 28px; min-width: 0; } .hx-calc output small { font-size: 12px; margin-top: 4px; }
+  .hx-two button { flex: 1; padding: 10px 6px; font-size: 13px; }
+  .hx-calc .hero-order-btn { grid-column: 1 / -1; margin: 8px 82px 0 0; padding: 12px; }
+  .hx-line { width: 220px; height: 22px; }
+  .hx-card { width: 206px; padding: 13px 15px; }
+  .hx-draw i { font-size: 12.5px; padding: 5px 8px 6px; }
+  [data-hx~="tape"] .hero-counter, [data-hx~="cats"] .hero-counter, [data-hx~="calc"] .hero-counter, [data-hx~="ral"] .hero-counter { display: none; }
+  [data-hx~="cats"] .hero-slide-content { top: 45%; } [data-hx~="calc"] .hero-slide-content, [data-hx~="ral"] .hero-slide-content { top: 43%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-points button::after { animation: none; }
+  .hero-slide.active .hx-tape { animation: none; clip-path: none; }
+}

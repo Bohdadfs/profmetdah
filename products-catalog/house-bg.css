@@ -1,0 +1,142 @@
+/* =====================================================
+   ФОН КАТАЛОГУ: будинок, на який монтують профілі
+   Вмикається атрибутом data-house на <section class="catalog-section">:
+   maket, kolir, zlit, kreslennia, synka, vechir, shapka.
+   Рухом керує house-bg.js. Картки, фільтри й банер не змінюються.
+===================================================== */
+.catalog-section { position: relative; isolation: isolate; }
+.hs { position: absolute; inset: 0; z-index: -1; pointer-events: none; display: none; --hs-color: #681b27; --hs-wall: #f3eee4; }
+.catalog-section[data-house] > .hs { display: block; }
+.hs-pin { position: sticky; top: 0; height: calc(100vh - var(--hs-bar, 0px)); overflow: hidden; }
+.hs-in { position: absolute; left: 50%; bottom: 0; width: max(100%, 780px); aspect-ratio: 2000 / 939; transform: translateX(-50%); opacity: .5; transition: opacity .6s ease; }
+.hs.open .hs-in { opacity: 1; }
+.hs-b { position: absolute; inset: 0; }
+/* під заголовком каталогу фон чистий, щоб текст добре читався */
+.hs::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(var(--hs-top, #fff) 60%, transparent); }
+.catalog-section[data-house="shapka"] > .hs::before { display: none; }
+.catalog-section[data-house="vechir"] { --hs-top: #1b2028; }
+/* місце під списком, де садибу видно повністю */
+.catalog-section[data-house]:not([data-house="shapka"]) { padding-bottom: max(39.5vw, 320px); }
+
+/* шари: 0 — каркас, 1–3 дах ПК-20, 4–5 стіни ПС-15, 6–7 гараж ПК-45 і ПС-15, 8 — паркан ПС-8, 9 — листи в повітрі */
+.hs-s { position: absolute; isolation: isolate; background-size: 100% 100%; }
+.hs-s::before, .hs-s::after { content: ""; position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; display: none; }
+.hs-0 { left: 0.0%; top: 0.0%; width: 100.0%; height: 100.0%; }
+.hs-1 { left: 0.0%; top: 21.725%; width: 94.6%; height: 75.186%; }
+.hs-2 { left: 0.0%; top: 21.725%; width: 97.0%; height: 75.186%; }
+.hs-3 { left: 0.0%; top: 20.021%; width: 95.7%; height: 79.979%; }
+.hs-4 { left: 0.0%; top: 50.692%; width: 94.5%; height: 49.308%; }
+.hs-5 { left: 0.0%; top: 26.198%; width: 95.6%; height: 73.802%; }
+.hs-6 { left: 8.9%; top: 29.18%; width: 91.1%; height: 67.732%; }
+.hs-7 { left: 8.9%; top: 45.793%; width: 91.1%; height: 54.207%; }
+.hs-8 { left: 6.5%; top: 25.985%; width: 85.2%; height: 74.015%; }
+.hs-9 { left: 0%; top: -11.928%; width: 100%; height: 111.928%; }
+.hs-s[data-k] { opacity: 0; transition: opacity .35s ease, transform .75s cubic-bezier(.2, .85, .25, 1); }
+.hs-1, .hs-2, .hs-3 { transform: translate(2%, -18%); } .hs-6 { transform: translate(-3%, -18%); }
+.hs-4, .hs-5, .hs-7 { transform: translateY(9%); } .hs-8 { transform: translateY(-26%); }
+.hs-s.on { opacity: 1; transform: none; }
+.hs-9 { display: none; }
+
+/* об’ємний вигляд */
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) .hs-0 { background-image: url("catalog-bg/house/s0.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) .hs-1 { background-image: url("catalog-bg/house/s1.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) .hs-2 { background-image: url("catalog-bg/house/s2.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) .hs-3 { background-image: url("catalog-bg/house/s3.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) .hs-4 { background-image: url("catalog-bg/house/s4.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) .hs-5 { background-image: url("catalog-bg/house/s5.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) .hs-6 { background-image: url("catalog-bg/house/s6.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) .hs-7 { background-image: url("catalog-bg/house/s7.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) .hs-8 { background-image: url("catalog-bg/house/s8.webp"); }
+
+/* колір листів: дах і паркан — вибраний RAL, стіни — світлі */
+.catalog-section:is([data-house="kolir"], [data-house="vechir"], [data-house="shapka"], [data-house="zlit"]) .hs-s::before { display: block; background: color-mix(in srgb, var(--hs-color) 88%, #fff); mix-blend-mode: multiply; }
+.catalog-section:is([data-house="kolir"], [data-house="shapka"], [data-house="zlit"]) .hs-b { filter: contrast(1.14) brightness(1.1); }
+.catalog-section[data-house="zlit"] .hs-b { filter: contrast(1.12) brightness(1.02); }
+.catalog-section:is([data-house="kolir"], [data-house="vechir"], [data-house="shapka"]) :is(.hs-4, .hs-5, .hs-7)::before { background: var(--hs-wall); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"])  .hs-0::before { -webkit-mask-image: url("catalog-bg/house/t0.webp"); mask-image: url("catalog-bg/house/t0.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"])  .hs-1::before { -webkit-mask-image: url("catalog-bg/house/t1.webp"); mask-image: url("catalog-bg/house/t1.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"])  .hs-2::before { -webkit-mask-image: url("catalog-bg/house/t2.webp"); mask-image: url("catalog-bg/house/t2.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"])  .hs-3::before { -webkit-mask-image: url("catalog-bg/house/t3.webp"); mask-image: url("catalog-bg/house/t3.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"])  .hs-4::before { -webkit-mask-image: url("catalog-bg/house/t4.webp"); mask-image: url("catalog-bg/house/t4.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"])  .hs-5::before { -webkit-mask-image: url("catalog-bg/house/t5.webp"); mask-image: url("catalog-bg/house/t5.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"])  .hs-6::before { -webkit-mask-image: url("catalog-bg/house/t6.webp"); mask-image: url("catalog-bg/house/t6.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"])  .hs-7::before { -webkit-mask-image: url("catalog-bg/house/t7.webp"); mask-image: url("catalog-bg/house/t7.webp"); }
+:is([data-house="maket"], [data-house="kolir"], [data-house="vechir"], [data-house="shapka"])  .hs-8::before { -webkit-mask-image: url("catalog-bg/house/t8.webp"); mask-image: url("catalog-bg/house/t8.webp"); }
+
+/* Б3 — листи в повітрі */
+.catalog-section[data-house="zlit"] .hs-s { display: none; }
+.catalog-section[data-house="zlit"] .hs-9 { display: block; background-image: url("catalog-bg/house/s9.webp"); }
+.catalog-section[data-house="zlit"] .hs-9::before { -webkit-mask-image: url("catalog-bg/house/r9.webp"); mask-image: url("catalog-bg/house/r9.webp"); }
+.catalog-section[data-house="zlit"] .hs-9::after { display: block; background: var(--hs-wall); mix-blend-mode: multiply; -webkit-mask-image: url("catalog-bg/house/w9.webp"); mask-image: url("catalog-bg/house/w9.webp"); }
+
+/* Б4 креслення і Б5 синька — лише лінії */
+.catalog-section[data-house="kreslennia"] { --hs-paper: #fff; --hs-ink: #a9b1b8; --hs-sheet: #c25a5e; }
+.catalog-section[data-house="synka"] { --hs-top: #174a80; --hs-paper: #174a80; --hs-ink: #7fabd9; --hs-sheet: #e6f1fc; background: #174a80; }
+.catalog-section:is([data-house="kreslennia"], [data-house="synka"]) .hs-s::after { display: block; background: var(--hs-ink); }
+.catalog-section:is([data-house="kreslennia"], [data-house="synka"]) .hs-s[data-k]::before { display: block; background: var(--hs-paper); }
+.catalog-section:is([data-house="kreslennia"], [data-house="synka"]) .hs-s[data-k]::after { background: var(--hs-sheet); }
+.catalog-section:is([data-house="kreslennia"], [data-house="synka"]) .hs-in { opacity: .62; } .catalog-section:is([data-house="kreslennia"], [data-house="synka"]) .hs.open .hs-in { opacity: 1; }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-1::before { -webkit-mask-image: url("catalog-bg/house/m1.webp"); mask-image: url("catalog-bg/house/m1.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-2::before { -webkit-mask-image: url("catalog-bg/house/m2.webp"); mask-image: url("catalog-bg/house/m2.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-3::before { -webkit-mask-image: url("catalog-bg/house/m3.webp"); mask-image: url("catalog-bg/house/m3.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-4::before { -webkit-mask-image: url("catalog-bg/house/m4.webp"); mask-image: url("catalog-bg/house/m4.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-5::before { -webkit-mask-image: url("catalog-bg/house/m5.webp"); mask-image: url("catalog-bg/house/m5.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-6::before { -webkit-mask-image: url("catalog-bg/house/m6.webp"); mask-image: url("catalog-bg/house/m6.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-7::before { -webkit-mask-image: url("catalog-bg/house/m7.webp"); mask-image: url("catalog-bg/house/m7.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-8::before { -webkit-mask-image: url("catalog-bg/house/m8.webp"); mask-image: url("catalog-bg/house/m8.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-0::after { -webkit-mask-image: url("catalog-bg/house/l0.webp"); mask-image: url("catalog-bg/house/l0.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-1::after { -webkit-mask-image: url("catalog-bg/house/l1.webp"); mask-image: url("catalog-bg/house/l1.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-2::after { -webkit-mask-image: url("catalog-bg/house/l2.webp"); mask-image: url("catalog-bg/house/l2.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-3::after { -webkit-mask-image: url("catalog-bg/house/l3.webp"); mask-image: url("catalog-bg/house/l3.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-4::after { -webkit-mask-image: url("catalog-bg/house/l4.webp"); mask-image: url("catalog-bg/house/l4.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-5::after { -webkit-mask-image: url("catalog-bg/house/l5.webp"); mask-image: url("catalog-bg/house/l5.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-6::after { -webkit-mask-image: url("catalog-bg/house/l6.webp"); mask-image: url("catalog-bg/house/l6.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-7::after { -webkit-mask-image: url("catalog-bg/house/l7.webp"); mask-image: url("catalog-bg/house/l7.webp"); }
+:is([data-house="kreslennia"], [data-house="synka"]) .hs-8::after { -webkit-mask-image: url("catalog-bg/house/l8.webp"); mask-image: url("catalog-bg/house/l8.webp"); }
+
+/* Б6 — вечір: коли все змонтовано, у вікнах вмикається світло */
+.catalog-section[data-house="vechir"] { background: linear-gradient(#1b2028, #12151a 60%, #0d0f13); }
+.catalog-section[data-house="vechir"] .hs-b { filter: brightness(.56) saturate(1.25); }
+.catalog-section[data-house="vechir"] .hs-in { opacity: .85; } .catalog-section[data-house="vechir"] .hs.open .hs-in { opacity: 1; }
+.catalog-section[data-house="vechir"] .hs-in::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 38%; background: radial-gradient(50% 60% at 50% 50%, rgba(150, 170, 200, .30), transparent); }
+.hs-w { position: absolute; display: none; opacity: 0; transition: opacity .9s ease .5s; background: linear-gradient(90deg, transparent 47%, #6b6f76 47% 52.5%, transparent 52.5%), linear-gradient(#ffe2a0, #ffbd55); box-shadow: 0 0 5vw 1.2vw rgba(255, 178, 66, .42); }
+.catalog-section[data-house="vechir"] .hs-w { display: block; } .hs-w.on { opacity: 1; }
+
+/* підписи профілів: лише там, де садибу видно повністю */
+.hs-l { position: absolute; display: none; transform: translate(-50%, -100%); padding: 7px 12px; background: #fff; border: 1px solid #17191e; color: #17191e; font: 700 clamp(12px, 1vw, 17px)/1.2 "JetBrains Mono", monospace; white-space: nowrap; opacity: 0; transition: opacity .5s ease .2s; }
+.hs-l span { color: #c83232; }
+.hs-l::after { content: ""; position: absolute; left: 50%; top: 100%; height: var(--len, 3vw); border-left: 2px solid #c83232; }
+.hs-l.up { transform: translate(-50%, 0); } .hs-l.up::after { top: auto; bottom: 100%; }
+.catalog-section:is([data-house="zlit"], [data-house="kreslennia"], [data-house="synka"]) .hs-l { display: block; }
+.hs.open .hs-l { opacity: 1; }
+.hs-l1 { left: 24.5%; top: 13%; --len: 4vw; } .hs-l2 { left: 33%; top: 91.5%; --len: 6.5vw; } .hs-l3 { left: 82%; top: 20%; --len: 5.6vw; } .hs-l4 { left: 54.4%; top: 52%; --len: 6.6vw; }
+.catalog-section[data-house="zlit"] .hs-l1 { left: 14%; top: 10%; --len: 3.2vw; } .catalog-section[data-house="zlit"] .hs-l3 { left: 85%; top: 15.5%; --len: 2.6vw; } .catalog-section[data-house="zlit"] .hs-l4 { left: 54.4%; top: 45.5%; --len: 3.6vw; }
+.catalog-section[data-house="zlit"] { padding-bottom: max(45vw, 384px) !important; }
+
+/* Б7 — невелика садиба між заголовком і лічильниками */
+.catalog-section[data-house="shapka"] .hs-pin { position: static; height: auto; overflow: visible; }
+.catalog-section[data-house="shapka"] .hs-in { left: calc(50% - 252px); top: 207px; bottom: auto; width: 474px; transform: translateY(-100%); opacity: 1; }
+
+/* дрібні написи поверх малюнка лишаються читабельними */
+.catalog-section[data-house]:not([data-house="shapka"]):not([data-house="synka"]):not([data-house="vechir"]) :is(#catalog-results-count, .catalog-sort label) { background: #fff; box-shadow: 0 0 0 6px #fff; }
+.catalog-section[data-house="synka"] :is(#catalog-results-count, .catalog-sort label) { background: #174a80; box-shadow: 0 0 0 6px #174a80; }
+.catalog-section[data-house="vechir"] :is(#catalog-results-count, .catalog-sort label) { background: #1a1f26; box-shadow: 0 0 0 6px #1a1f26; }
+.catalog-section[data-house] #catalog-results-count { width: fit-content; }
+.catalog-section:is([data-house="synka"], [data-house="vechir"]) :is(.catalog-heading h2, #catalog-results-count, .catalog-sort label) { color: #fff; }
+.catalog-section:is([data-house="synka"], [data-house="vechir"]) .catalog-heading p { color: #d5dae0; }
+.catalog-section:is([data-house="synka"], [data-house="vechir"]) .catalog-index { color: #ff8c8f; }
+
+@media (max-width: 1240px) {
+    .catalog-section[data-house="shapka"] .hs-in { left: 350px; width: calc(100% - 750px); min-width: 0; top: 204px; }
+}
+@media (max-width: 1000px) {
+    .catalog-section[data-house="shapka"] { padding-top: 210px; }
+    .catalog-section[data-house="shapka"] .hs-in { left: 50%; top: 196px; width: min(100% - 20px, 400px); transform: translate(-50%, -100%); }
+}
+@media (max-width: 780px) {
+    /* телефон: головний будинок зліва, гараж за краєм */
+    .catalog-section[data-house]:not([data-house="shapka"]) .hs-in { left: -6px; transform: none; }
+    .catalog-section[data-house]:is([data-house="kreslennia"], [data-house="synka"]) { padding-bottom: 366px; }
+    .hs-l3, .hs-l4 { visibility: hidden; } .hs-l { padding: 5px 8px; --len: 24px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-s, .hs-in, .hs-w, .hs-l { transition: none !important; } }

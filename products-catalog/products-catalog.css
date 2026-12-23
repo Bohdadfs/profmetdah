@@ -515,6 +515,11 @@
     transform: scale(1.03);
 }
 
+/* Колір збільшується разом із фото, інакше по краях видно сіру смужку */
+.catalog-product-card:hover .catalog-product-image.metal-color-enabled::after {
+    transform: scale(1.03);
+}
+
 /* 3D-зображення комплектуючих і фасадів — повністю, без обрізання */
 .catalog-product-image.is-render img {
     object-fit: contain;
@@ -772,6 +777,12 @@ body > footer p {
 }
 
 
+/* Кольори металу RAL показуємо всі одразу, без внутрішньої прокрутки */
+#filter-colors:has(input[type="radio"]) {
+    max-height: none;
+    overflow: visible;
+}
+
 /* Зміна кольору профнастилу RAL */
 
 .catalog-product-image.metal-color-enabled {
@@ -782,8 +793,9 @@ body > footer p {
 
 .catalog-product-image.metal-color-enabled img {
     object-fit: contain;
-    filter: grayscale(1);
-    transition: filter 0.35s ease;
+    /* яскравість і контраст задає products-catalog.js під кожен колір RAL */
+    filter: grayscale(1) contrast(var(--metal-contrast, 1)) brightness(var(--metal-light, 1)) drop-shadow(0 5px 7px rgba(27, 29, 31, var(--metal-shadow, 0)));
+    transition: filter 0.35s ease, transform 0.3s ease;
 }
 
 .catalog-product-image.metal-color-enabled::after {
@@ -793,7 +805,7 @@ body > footer p {
     background: var(--metal-color);
     mix-blend-mode: color;
     pointer-events: none;
-    transition: background 0.35s ease;
+    transition: background 0.35s ease, transform 0.3s ease;
 
     /* Маска обмежує тонування формою металу */
     -webkit-mask-image: var(--metal-mask);
@@ -808,14 +820,14 @@ body > footer p {
 
 .catalog-intro {
     background:
-        linear-gradient(rgba(24, 27, 31, 0.65), rgba(24, 27, 31, 0.65)),
-        url("catalog images/catalog-roof-banner.png") center / cover no-repeat;
+        linear-gradient(90deg, rgba(20, 24, 30, 0.70) 0%, rgba(20, 24, 30, 0.62) 45%, rgba(20, 24, 30, 0.30) 100%),
+        url("catalog images/catalog-roof-blue.webp") center 32% / cover no-repeat;
 }
 
 
 /* =====================================
    БАНЕР «КАТАЛОГ ПРОДУКЦІЇ»: текст
-   (фото-банер не змінено)
+   Фото: catalog images/catalog-roof-blue.webp (попереднє — catalog-roof-banner.png)
 ===================================== */
 
 .intro-crumbs {
@@ -865,7 +877,100 @@ body > footer p {
 }
 
 @media (max-width: 700px) {
+    .catalog-intro {
+        background-image:
+            linear-gradient(rgba(20, 24, 30, 0.68), rgba(20, 24, 30, 0.68)),
+            url("catalog images/catalog-roof-blue.webp");
+    }
+
     .catalog-intro p {
         font-size: 15px;
+    }
+}
+
+
+/* =====================================
+   ШИРОКИЙ КАТАЛОГ (комп'ютер)
+   Краї каталогу збігаються з логотипом і меню в шапці.
+   Планшет і телефон — без змін, вище.
+===================================== */
+
+@media (min-width: 1001px) {
+    .catalog-section .container {
+        width: min(1900px, calc(100% - 100px));
+    }
+
+    .catalog-heading h2 {
+        font-size: clamp(38px, 3.4vw, 60px);
+    }
+
+    .catalog-layout {
+        grid-template-columns: 290px minmax(0, 1fr);
+        gap: 34px;
+    }
+
+    .category-button {
+        min-height: 56px;
+        font-size: 16px;
+    }
+
+    /* 3 товари в ряд на ноутбуці, 4 — на великому екрані */
+    .catalog-products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    }
+
+    .catalog-card-head {
+        padding: 12px 18px;
+        font-size: 13px;
+    }
+
+    .catalog-product-image {
+        height: 270px;
+        padding: 14px;
+    }
+
+    .catalog-product-image.metal-color-enabled::after {
+        inset: 14px;
+    }
+
+    .catalog-product-info {
+        gap: 12px;
+        padding: 6px 18px 18px;
+    }
+
+    .catalog-product-info h3 {
+        font-size: 20px;
+    }
+
+    .catalog-specs {
+        font-size: 14px;
+    }
+
+    .catalog-product-price:not(.is-on-request) {
+        font-size: 18px;
+    }
+}
+
+/* Вузький ноутбук: менші поля, щоб помістилось 3 товари */
+@media (min-width: 1001px) and (max-width: 1430px) {
+    .catalog-section .container {
+        width: calc(100% - 60px);
+    }
+
+    .catalog-layout {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .catalog-products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .catalog-product-image {
+        height: 230px;
+    }
+
+    .catalog-product-info h3 {
+        font-size: 18px;
     }
 }

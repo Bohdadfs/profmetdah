@@ -1,0 +1,58 @@
+/* =====================================================
+   ДЕКОР КАТАЛОГУ (Д1–Д8), демо
+   Логіка — у catalog-decor.js
+===================================================== */
+:root { --screw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.500' fill='%2323272c'/%3E%3Ccircle cx='20' cy='20' r='15.500' fill='%23b6bec5'/%3E%3Cpath d='M20 9 29.500 14.500V25.500L20 31 10.500 25.500V14.500Z' fill='%23828b93' stroke='%23596169' stroke-width='1'/%3E%3Cpath d='M20 9 29.500 14.500 20 20 10.500 14.500Z' fill='%23dde2e6'/%3E%3Cpath d='M10.500 14.500 20 20V31L10.500 25.500Z' fill='%23a3acb4'/%3E%3C/svg%3E"); }
+.decor, .decor-screw { display: none; pointer-events: none; }
+
+/* Д1 край банера: фото — верхній лист, під ним червоний */
+.catalog-intro { position: relative; }
+[data-decor~="d1"] .catalog-intro { padding-bottom: 96px; }
+[data-decor~="d1"] .catalog-section { border-top: 0; padding-top: 34px; }
+[data-decor~="d1"] .decor-top { display: block; position: absolute; left: 0; bottom: -1px; width: 100%; height: 50px; }
+.decor-top path:nth-child(1) { fill: #fff; } .decor-top path:nth-child(2) { fill: #c83232; } .decor-top path:nth-child(3) { fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
+
+/* Д2 край підвалу */
+body > footer { position: relative; }
+[data-decor~="d2"] .decor-low { display: block; position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 42px; }
+[data-decor~="d2"] .catalog-section { padding-bottom: 120px; }
+.decor-low path:nth-child(1) { fill: #17191e; } .decor-low path:nth-child(2) { fill: #c83232; }
+
+/* Д3 картка-лист: під мишкою низ картки стає хвилею */
+[data-decor~="d3"] .catalog-product-card { position: relative; }
+[data-decor~="d3"] .catalog-product-card:hover { z-index: 3; background: #fff; }
+[data-decor~="d3"] .decor-edge { display: block; position: absolute; left: -.5px; top: 100%; width: calc(100% + 1px); height: 30px; overflow: visible; opacity: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .3s cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 6px 5px rgba(20, 26, 33, .22)); }
+[data-decor~="d3"] .decor-edge.on { opacity: 1; transform: none; }
+.decor-edge path:nth-child(1) { fill: #c83232; } .decor-edge path:nth-child(2) { fill: #fff; } .decor-edge path:nth-child(3) { fill: none; stroke: #1b1d1f; stroke-width: 1.5; stroke-linejoin: round; }
+
+/* Д4 саморізи на кутах і перетинах ліній */
+[data-decor~="d4"] :is(.catalog-products-grid, .catalog-product-card, .catalog-filters, .catalog-stats, .catalog-categories) { position: relative; }
+[data-decor~="d4"] :is(.catalog-product-card, .catalog-products-grid)::before, [data-decor~="d4"] :is(.catalog-product-card, .catalog-products-grid)::after, [data-decor~="d4"] .decor-screw { content: ""; display: block; position: absolute; z-index: 2; width: 17px; height: 17px; background: var(--screw) center / contain no-repeat; filter: drop-shadow(0 1.500px 1px rgba(20, 26, 33, .4)); pointer-events: none; }
+[data-decor~="d4"] .catalog-product-card::before { left: -9px; top: -9px; } [data-decor~="d4"] .catalog-product-card::after { right: -9px; bottom: -9px; }
+[data-decor~="d4"] .catalog-products-grid::before { right: -8px; top: -9px; } [data-decor~="d4"] .catalog-products-grid::after { left: -9px; bottom: -8px; }
+.catalog-stats > div:last-of-type { border-right: 0; } .catalog-filters > .filter-group:last-of-type { border-bottom: 0; }   /* саморізи стоять у розмітці останніми */
+.decor-screw.lt { left: -9px; top: -9px; } .decor-screw.rt { right: -9px; top: -9px; } .decor-screw.rb { right: -9px; bottom: -9px; } .decor-screw.lb { left: -9px; bottom: -9px; }
+
+/* Д5 профіль у картці */
+[data-decor~="d5"] .decor-line { display: block; margin: 0 0 2px; max-width: 100%; }
+.decor-line path { fill: none; stroke-linejoin: round; stroke-linecap: round; } .decor-line path:nth-child(1) { stroke: #c83232; stroke-width: 2.5; } .decor-line path:nth-child(2) { stroke: #1b1d1f; stroke-width: 3; }
+
+/* Д6 металеві заголовки панелей */
+[data-decor~="d6"] :is(.catalog-panel-title, .filters-heading) { position: relative; padding-inline: 38px; border-bottom-color: #1b1d1f; color: #fff; background: var(--screw) 13px 50% / 15px no-repeat, var(--screw) calc(100% - 13px) 50% / 15px no-repeat, repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px, rgba(0, 0, 0, .07) 3px 4px, transparent 4px 7px), linear-gradient(#4b525a, #2f353b 48%, #23282d 52%, #343a41); text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
+[data-decor~="d6"] .filters-heading button { color: #ff9a9d; }
+[data-decor~="d6"] .catalog-card-head { border-bottom-color: #a3abb3; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .28) 0 1px, transparent 1px 3px, rgba(60, 70, 80, .05) 3px 4px, transparent 4px 7px), linear-gradient(#f1f3f5, #d8dde1 50%, #ccd2d7 52%, #e4e8eb); }
+[data-decor~="d6"] .catalog-card-index { color: #b32626; } [data-decor~="d6"] .catalog-product-article { color: #3a4047; }
+
+/* Д7 хвиля під заголовком */
+[data-decor~="d7"] .decor-title { display: block; width: 330px; max-width: 100%; height: 26px; margin: 4px 0 10px; overflow: visible; }
+.decor-title path { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; } .decor-title path:nth-child(1) { stroke: #1b1d1f; } .decor-title path:nth-child(2) { stroke: #c83232; }
+
+/* Д8 краї екрана */
+@media (min-width: 1300px) { [data-decor~="d8"] .decor-side { display: block; position: absolute; top: 0; width: 34px; height: 100%; } }
+[data-decor~="d1"] .decor-side { top: -12px !important; height: calc(100% + 12px) !important; }
+[data-decor] .catalog-section { overflow-x: clip; }
+.decor-side.left { left: 0; } .decor-side.right { right: 0; transform: scaleX(-1); }
+.decor-side path:nth-child(1) { fill: #1b1d1f; } .decor-side path:nth-child(2) { fill: #c83232; }
+
+@media (max-width: 700px) { [data-decor~="d1"] .catalog-intro { padding-bottom: 78px; } }
+@media (prefers-reduced-motion: reduce) { .decor-edge { transition: none !important; } }

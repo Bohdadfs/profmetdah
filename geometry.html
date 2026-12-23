@@ -1,10 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Документи та сертифікати | ПрофМетДах</title>
+    <title>Документація та креслення | ПрофМетДах</title>
+    <meta name="description" content="Креслення профнастилу і металочерепиці з розмірами: документи ПрофМетДах для завантаження.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="geometry.css">
@@ -12,124 +17,151 @@
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- ШАПКА САЙТУ -->
     <header class="header" id="header">
 
-        <div class="container header-container">
+    <div class="container header-container">
 
-            <!-- LOGO -->
-            <a href="index.html" class="logo">
-                <div class="logo-animation">
+        <!-- LOGO -->
+        <a href="index.html" class="logo">
+            <div class="logo-animation">
 
-                    <img class="logo-base"
-                         src="images/logo-animation/logo-base.png"
-                         alt="ПрофМетДах">
+                <img class="logo-base"
+                     src="images/logo-animation/logo-base.png"
+                     alt="ПрофМетДах">
 
-                    <img class="roof-piece roof-dark"
-                         src="images/logo-animation/roof-dark.png"
-                         alt="">
+                <img class="roof-piece roof-dark"
+                     src="images/logo-animation/roof-dark.png"
+                     alt="">
 
-                    <img class="roof-piece roof-gray"
-                         src="images/logo-animation/roof-gray.png"
-                         alt="">
+                <img class="roof-piece roof-gray"
+                     src="images/logo-animation/roof-gray.png"
+                     alt="">
 
-                    <img class="roof-piece roof-red"
-                         src="images/logo-animation/roof-red.png"
-                         alt="">
+                <img class="roof-piece roof-red"
+                     src="images/logo-animation/roof-red.png"
+                     alt="">
 
-                </div>
-            </a>
+            </div>
+        </a>
 
-            <!-- NAVIGATION -->
-            <nav class="navigation" id="navigation">
+        <!-- NAVIGATION -->
+        <nav class="navigation" id="navigation">
 
-                <a href="index.html#advantages">Переваги</a>
-                <a href="index.html#products">Каталог</a>
-                <a href="index.html#about">Про компанію</a>
-                <a href="index.html#production">Виробництво</a>
-                <a href="index.html#faq">FAQ</a>
-                <a href="index.html#contacts">Контакти</a>
-                <a href="geometry.html">Геометрія продукції</a>
+            <a href="products-catalog/products-catalog.html">Каталог</a>
 
-            </nav>
+            <a href="index.html#advantages">Переваги</a>
 
-            <!-- MOBILE MENU BUTTON -->
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                aria-label="Відкрити меню"
-                aria-expanded="false"
-                type="button">
+            <a href="index.html#about">Про компанію</a>
 
-                <span></span>
-                <span></span>
-                <span></span>
+            <a href="index.html#production">Виробництво</a>
 
-            </button>
+             <a href="index.html#installation">Послуги</a>
 
-        </div>
+            <a href="index.html#faq">FAQ</a>
 
-    </header>
+            <a href="index.html#contacts">Контакти</a>
 
+            <div class="nav-dropdown">
 
-    <!-- MAIN CONTENT -->
-    <main class="geometry-layout">
-
-        <!-- LEFT SIDEBAR -->
-        <aside class="geometry-sidebar">
-
-            <nav class="geometry-sidebar-nav">
-
-                <a href="#">Контактна інформація</a>
-
-                <a href="#" class="active">
-                    Документи та сертифікати
+                <a href="geometry.html" class="nav-dropdown-title">
+                    Документації
                 </a>
 
-                <a href="#">Статті</a>
-
-            </nav>
-
-        </aside>
-
-
-        <!-- RIGHT CONTENT -->
-        <section class="geometry-content">
-
-            <!-- BREADCRUMBS -->
-            <div class="geometry-breadcrumbs">
-
-                <a href="index.html">Головна</a>
-
-                <span>›</span>
-
-                <span>Документи та сертифікати</span>
+                <div class="nav-dropdown-menu">
+                    <a href="about.html">Про компанію</a>
+                </div>
 
             </div>
 
+        </nav>
 
-            <!-- PAGE TITLE -->
-            <h1>Документи та сертифікати ПрофМетДах</h1>
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Відкрити меню"
+            aria-expanded="false"
+            type="button">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
 
 
-            <!-- CATALOG -->
-            <div class="geometry-documents">
+    <main>
 
-                <h3>Геометрія продукції</h3>
-
-                <ul>
-
-                    <li>
-                        <a href="documents/geometry.pdf" target="_blank">
-                            Геометрія продукції
-                        </a>
-                    </li>
-
-                </ul>
-
+        <!-- ВСТУП. Повна сторінка з кресленнями профілів і кольорами RAL — у demo-geometry.html -->
+        <section class="docs-intro">
+            <svg class="docs-intro-line" viewBox="0 0 1900 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+                <path class="sheet" pathLength="1" d="M-40 60L5 22L67 22L112 60L240 60L285 22L347 22L392 60L520 60L565 22L627 22L672 60L800 60L845 22L907 22L952 60L1080 60L1125 22L1187 22L1232 60L1360 60L1405 22L1467 22L1512 60L1640 60L1685 22L1747 22L1792 60L1920 60L1965 22L2027 22L2072 60L2200 60L2245 22L2307 22L2352 60L2480 60"/>
+                <g class="marks"><path d="M907 12V-14M779 12M1187 12V-14M907 -6H1187M901 0l12-12M1181 0l12-12M1080 72V112M1920 72V112M1080 102H1920M1074 108l12-12M1914 108l12-12"/><text x="1047" y="-14">140</text><text x="1500" y="94">420</text></g>
+            </svg>
+            <div class="docs-wide">
+                <nav class="docs-crumbs" aria-label="Ви тут">
+                    <a href="index.html">Головна</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Документації</span>
+                </nav>
+                <h1>Документи та <span>креслення</span></h1>
             </div>
-
         </section>
+
+
+        <div class="docs">
+            <div class="docs-wide docs-layout">
+
+                <!-- ЗМІСТ СТОРІНКИ -->
+                <nav class="docs-nav" aria-label="Розділи сторінки">
+                    <a href="#files" class="active">Файли <b data-count="files"></b></a>
+                </nav>
+
+
+                <div class="docs-content">
+
+                    <!-- 1. ФАЙЛИ. Щоб додати документ, скопіюйте один <li> і поміняйте файл, назву, опис і картинку -->
+                    <section class="docs-section" id="files">
+                        <h2>Файли <b>для завантаження</b></h2>
+
+                        <ul class="files" id="files-list">
+                            <li>
+                                <a class="file-cover" href="documents/geometry.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/documents/geometry-preview.webp" width="420" height="594" loading="lazy" alt=""></a>
+                                <div>
+                                    <h3>Геометрія продукції</h3>
+                                    <p>Креслення профнастилу ПС-7, ПС-12, ПК-20, ПС-20 і металочерепиці на одному аркуші А4.</p>
+                                    <p class="file-info">PDF, 1 сторінка, 317 КБ</p>
+                                    <div class="file-actions">
+                                        <a class="docs-button" href="documents/geometry.pdf" target="_blank" rel="noopener">Відкрити</a>
+                                        <a class="docs-button light" href="documents/geometry.pdf" download="ПрофМетДах - геометрія продукції.pdf">Завантажити</a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+
+                    <!-- 2. КОНТАКТИ (вкладки зліва для них немає) -->
+                    <section class="docs-section" id="contacts">
+                        <h2>Не знайшли <b>потрібного документа?</b></h2>
+                        <p class="docs-lead">Зателефонуйте або напишіть, що саме шукаєте.</p>
+
+                        <dl class="contacts-grid">
+                            <div><dt>Телефон</dt><dd><a href="tel:+380681048767">+38 (068) 104-87-67</a></dd></div>
+                            <div><dt>Пошта</dt><dd><a href="mailto:profmetdah.if@gmail.com">profmetdah.if@gmail.com</a></dd></div>
+                            <div><dt>Адреса</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Івано-Франківськ%2C%20Джохара%20Дудаєва%2010Д" target="_blank" rel="noopener noreferrer">м. Івано-Франківськ, вул. Джохара Дудаєва, 10 Д</a></dd></div>
+                            <div><dt>Графік роботи</dt><dd>Понеділок – п'ятниця<br>08:30 – 17:00</dd></div>
+                        </dl>
+                    </section>
+
+                </div>
+            </div>
+        </div>
 
     </main>
 
@@ -144,6 +176,8 @@
         </div>
     </footer>
 
-<script src="menu.js"></script>
+    <script src="menu.js"></script>
+    <script src="geometry.js"></script>
+    <script src="logo-drawing.js"></script>
 </body>
 </html>

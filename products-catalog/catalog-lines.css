@@ -1,0 +1,167 @@
+/* =====================================================
+   ДЕМО: чим замінити чорні лінії каталогу (Р1–Р12)
+   Вмикається атрибутом на body: data-lines="bez"
+===================================================== */
+
+/* спільне: прибираємо лінії сітки, далі кожен варіант малює своє */
+.catalog-section:where([data-lines]:not([data-lines="tonki"]) *) .catalog-products-grid { border: 0; }
+.catalog-section:where([data-lines]:not([data-lines="tonki"]) *) .catalog-product-card { position: relative; border: 0; }
+body[data-lines] .catalog-empty, body[data-lines] .catalog-loading { border: 0; }
+body[data-lines] .catalog-product-card::before, body[data-lines] .catalog-product-card::after { pointer-events: none; }
+
+/* ---------- Р1 Без ліній: тримає сіра підкладка під фото і відступи ---------- */
+[data-lines="bez"] :is(.catalog-stats, .catalog-categories, .catalog-filters, .catalog-search, .catalog-sort select) { border-color: transparent; }
+[data-lines="bez"] :is(.catalog-stats > div, .catalog-panel-title, .filters-heading, .filter-group, .catalog-card-head, .catalog-specs > div) { border-color: transparent; }
+[data-lines="bez"] .catalog-stats > div { padding: 0 0 0 34px; min-width: 0; }
+[data-lines="bez"] .catalog-stats dd { font-size: 34px; }
+[data-lines="bez"] :is(.catalog-search, .catalog-sort select) { background: #f1f3f5; }
+[data-lines="bez"] .filter-group { padding-block: 10px; }
+[data-lines="bez"] .catalog-products-grid { gap: 46px 30px; }
+[data-lines="bez"] .catalog-product-card, [data-lines="bez"] .catalog-product-card:hover { background: none; }
+[data-lines="bez"] .catalog-card-head { padding: 0 0 10px; }
+[data-lines="bez"] .catalog-product-image { background: #f1f3f5; transition: background .2s ease; }
+[data-lines="bez"] .catalog-product-card:hover .catalog-product-image { background: #e6e9ed; }
+[data-lines="bez"] .catalog-product-info { padding: 16px 0 0; }
+[data-lines="bez"] .catalog-specs > div { padding: 4px 0; }
+
+/* ---------- Р2 Тонкі сірі: та сама сітка, тільки світла ---------- */
+[data-lines="tonki"] :is(.catalog-stats, .catalog-stats > div, .catalog-categories, .catalog-panel-title, .catalog-filters, .filters-heading, .filter-group, .catalog-search, .catalog-sort select, .catalog-products-grid, .catalog-product-card, .catalog-card-head, .catalog-pagination button) { border-color: #dde1e5; }
+[data-lines="tonki"] .catalog-card-head { border-color: transparent; }
+[data-lines="tonki"] .catalog-specs > div { border-bottom: 1px solid #eceef1; }
+[data-lines="tonki"] .catalog-pagination button.active { border-color: #1b1d1f; }
+
+/* ---------- Р3 Картки з тінню ---------- */
+[data-lines="tin"] .catalog-section { background: #e9ecf0; }
+[data-lines="tin"] :is(.catalog-stats, .catalog-categories, .catalog-filters, .catalog-search, .catalog-sort select, .catalog-product-card) { border-color: transparent; background: #fff; box-shadow: 0 1px 2px rgba(20, 28, 40, .1), 0 10px 26px rgba(20, 28, 40, .08); }
+[data-lines="tin"] :is(.catalog-stats > div, .catalog-panel-title, .filters-heading, .filter-group, .catalog-card-head) { border-color: transparent; }
+[data-lines="tin"] .catalog-products-grid { gap: 24px; }
+[data-lines="tin"] .catalog-product-card { transition: transform .25s ease, box-shadow .25s ease; }
+[data-lines="tin"] .catalog-product-card:hover { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(20, 28, 40, .12), 0 22px 44px rgba(20, 28, 40, .16); }
+[data-lines="tin"] .catalog-specs > div { border-bottom: 1px solid #eceef1; }
+[data-lines="tin"] .catalog-pagination button { margin-left: 8px; border-color: transparent; box-shadow: 0 1px 2px rgba(20, 28, 40, .14); }
+
+/* ---------- Р4 М'які: округлі картки, кнопки-таблетки ---------- */
+[data-lines="miaki"] :is(.catalog-stats, .catalog-categories, .catalog-filters, .catalog-product-card) { border-color: transparent; border-radius: 22px; background: #f1f3f6; }
+[data-lines="miaki"] :is(.catalog-stats > div, .catalog-panel-title, .filters-heading, .filter-group, .catalog-card-head) { border-color: transparent; }
+[data-lines="miaki"] .catalog-stats { gap: 10px; background: none; }
+[data-lines="miaki"] .catalog-stats > div { border-radius: 18px; background: #f1f3f6; }
+[data-lines="miaki"] .catalog-panel-title, [data-lines="miaki"] .filters-heading { padding: 18px 20px 12px; }
+[data-lines="miaki"] .category-button { padding-inline: 20px; }
+[data-lines="miaki"] .filter-group { padding: 10px 20px 14px; }
+[data-lines="miaki"] :is(.catalog-search, .catalog-sort select) { border-color: transparent; border-radius: 99px; background: #f1f3f6; padding-inline: 20px; }
+[data-lines="miaki"] .catalog-products-grid { gap: 22px; }
+[data-lines="miaki"] .catalog-product-card { transition: background .2s ease; }
+[data-lines="miaki"] .catalog-product-card:hover { background: #e4e8ed; }
+[data-lines="miaki"] .catalog-card-head { padding: 16px 22px 12px; }
+[data-lines="miaki"] .catalog-product-image { margin: 0 12px; border-radius: 16px; background: #fff; }
+[data-lines="miaki"] .catalog-product-info { padding: 18px 22px 22px; }
+[data-lines="miaki"] .catalog-specs > div { border-bottom-color: transparent; padding: 4px 0; }
+[data-lines="miaki"] .catalog-request { border-radius: 99px; padding-inline: 20px; }
+[data-lines="miaki"] .catalog-pagination { gap: 8px; }
+[data-lines="miaki"] .catalog-pagination button { margin: 0; border-color: transparent; border-radius: 99px; background: #f1f3f6; }
+[data-lines="miaki"] .catalog-pagination :is(button.active, button:hover) { background: #1b1d1f; }
+
+/* ---------- Р5 Фальц: замість ліній сталеві шви ---------- */
+[data-lines="falts"] { --seam: 9px; }
+[data-lines="falts"] .catalog-products-grid { gap: var(--seam); padding: var(--seam) 0 0 var(--seam); overflow: hidden; background: linear-gradient(90deg, #8b959f, #dfe4e8 18%, #fff 38%, #ccd3d9 56%, #aeb7bf 74%, #7d8791) left top / var(--seam) 100% no-repeat, linear-gradient(180deg, #8b959f, #dfe4e8 18%, #fff 38%, #ccd3d9 56%, #aeb7bf 74%, #7d8791) left top / 100% var(--seam) no-repeat; }
+[data-lines="falts"] .catalog-product-card::before { content: ""; position: absolute; z-index: 1; left: 100%; top: calc(var(--seam) * -1); bottom: calc(var(--seam) * -1); width: var(--seam); background: linear-gradient(90deg, #8b959f, #dfe4e8 18%, #fff 38%, #ccd3d9 56%, #aeb7bf 74%, #7d8791); }
+[data-lines="falts"] .catalog-product-card::after { content: ""; position: absolute; z-index: 2; top: 100%; left: calc(var(--seam) * -1); right: calc(var(--seam) * -1); height: var(--seam); background: linear-gradient(180deg, #8b959f, #dfe4e8 18%, #fff 38%, #ccd3d9 56%, #aeb7bf 74%, #7d8791); box-shadow: 0 3px 5px rgba(20, 28, 40, .16); }
+[data-lines="falts"] .catalog-products-grid { padding-right: var(--seam); padding-bottom: calc(var(--seam) + 6px); }
+[data-lines="falts"] :is(.catalog-stats, .catalog-categories, .catalog-filters) { border: 6px solid; border-image: linear-gradient(135deg, #7d8791, #fff 22%, #aeb7bf 45%, #eef1f3 62%, #8b959f 82%, #dfe4e8) 1; }
+[data-lines="falts"] :is(.catalog-search, .catalog-sort select) { border: 3px solid; border-image: linear-gradient(180deg, #8b959f, #eef1f3 45%, #7d8791) 1; }
+[data-lines="falts"] :is(.catalog-stats > div, .catalog-panel-title, .filters-heading, .filter-group, .catalog-card-head) { border-color: #cbd2d8; }
+[data-lines="falts"] .catalog-pagination button { border-color: #9aa4ad; }
+
+/* ---------- Р6 Профнастил: між рядами лінія-профіль, вертикальних немає ---------- */
+[data-lines="profnastyl"] .catalog-products-grid { row-gap: 26px; }
+[data-lines="profnastyl"] .catalog-product-card { padding-bottom: 26px; }
+[data-lines="profnastyl"] .catalog-product-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18' preserveAspectRatio='none'%3E%3Cpath d='M0 11H8L13 3H27L32 11H40' transform='translate(0 4)' stroke='%23c83232' fill='none' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 11H8L13 3H27L32 11H40' stroke='%231b1d1f' fill='none' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left top / calc(100% / 9) 18px repeat-x; }
+[data-lines="profnastyl"] :is(.catalog-stats, .catalog-categories, .catalog-filters) { border-color: transparent; }
+[data-lines="profnastyl"] :is(.catalog-stats > div, .catalog-panel-title, .filters-heading, .filter-group, .catalog-card-head) { border-color: transparent; }
+[data-lines="profnastyl"] :is(.catalog-categories, .catalog-filters) { background: #f3f4f6; }
+[data-lines="profnastyl"] .catalog-filters { padding-bottom: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18' preserveAspectRatio='none'%3E%3Cpath d='M0 11H8L13 3H27L32 11H40' transform='translate(0 4)' stroke='%23c83232' fill='none' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 11H8L13 3H27L32 11H40' stroke='%231b1d1f' fill='none' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / calc(100% / 8) 18px repeat-x, #f3f4f6; }
+[data-lines="profnastyl"] .catalog-filters { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18' preserveAspectRatio='none'%3E%3Cpath d='M0 11H8L13 3H27L32 11H40' transform='translate(0 4)' stroke='%23c83232' fill='none' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 11H8L13 3H27L32 11H40' stroke='%231b1d1f' fill='none' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / calc(100% / 8) 18px repeat-x, linear-gradient(#f3f4f6, #f3f4f6) left top / 100% calc(100% - 9px) no-repeat; }
+[data-lines="profnastyl"] .catalog-stats { padding-bottom: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18' preserveAspectRatio='none'%3E%3Cpath d='M0 11H8L13 3H27L32 11H40' transform='translate(0 4)' stroke='%23c83232' fill='none' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 11H8L13 3H27L32 11H40' stroke='%231b1d1f' fill='none' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / calc(100% / 9) 18px repeat-x; }
+[data-lines="profnastyl"] :is(.catalog-search, .catalog-sort select) { border-color: transparent; background: #f3f4f6; }
+[data-lines="profnastyl"] .catalog-specs > div { border-bottom: 1px solid #e6e8eb; }
+
+/* ---------- Р7 Черепиця: ряди лягають внапуск, як на даху ---------- */
+[data-lines="cherepytsia"] .catalog-products-grid { row-gap: 0; }
+[data-lines="cherepytsia"] .catalog-product-card { padding: 26px 0 12px; }
+[data-lines="cherepytsia"] .catalog-product-card, [data-lines="cherepytsia"] .catalog-product-card:hover { background: linear-gradient(#e3e6ea, #fff 90px); }
+[data-lines="cherepytsia"] .catalog-product-card::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0V6C8 6 10 13 20 13S32 6 40 6V0Z' transform='translate(0 4)' fill='%23c83232'/%3E%3Cpath d='M0 0V6C8 6 10 13 20 13S32 6 40 6V0Z' fill='%23fff'/%3E%3C/svg%3E") left top / calc(100% / 7) 20px repeat-x; filter: drop-shadow(0 5px 5px rgba(20, 28, 40, .28)); }
+[data-lines="cherepytsia"] :is(.catalog-stats, .catalog-categories, .catalog-filters) { border-color: transparent; background: #f1f3f5; }
+[data-lines="cherepytsia"] :is(.catalog-stats > div, .catalog-panel-title, .filters-heading, .filter-group, .catalog-card-head) { border-color: transparent; }
+[data-lines="cherepytsia"] .catalog-filters { position: relative; padding-top: 18px; }
+[data-lines="cherepytsia"] .catalog-filters::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0V6C8 6 10 13 20 13S32 6 40 6V0Z' transform='translate(0 4)' fill='%23c83232'/%3E%3Cpath d='M0 0V6C8 6 10 13 20 13S32 6 40 6V0Z' fill='%23fff'/%3E%3C/svg%3E") left top / calc(100% / 6) 20px repeat-x; filter: drop-shadow(0 4px 4px rgba(20, 28, 40, .22)); }
+[data-lines="cherepytsia"] :is(.catalog-search, .catalog-sort select) { border-color: transparent; background: #f1f3f5; }
+[data-lines="cherepytsia"] .catalog-specs > div { border-bottom: 1px solid #e6e8eb; }
+
+/* ---------- Р8 Кутики: лишаються тільки кути рамок ---------- */
+[data-lines="kutyky"] { --mark: 20px; --mark-color: #1b1d1f; }
+[data-lines="kutyky"] .catalog-products-grid { gap: 26px; }
+[data-lines="kutyky"] :is(.catalog-stats, .catalog-categories, .catalog-filters) { border-color: transparent; }
+[data-lines="kutyky"] :is(.catalog-stats > div, .catalog-panel-title, .filters-heading, .filter-group, .catalog-card-head) { border-color: transparent; }
+[data-lines="kutyky"] :is(.catalog-stats, .catalog-categories, .catalog-filters, .catalog-product-card, .catalog-search) { --m: linear-gradient(var(--mark-color), var(--mark-color)); background: var(--m) 0 0 / var(--mark) 2px, var(--m) 0 0 / 2px var(--mark), var(--m) 100% 0 / var(--mark) 2px, var(--m) 100% 0 / 2px var(--mark), var(--m) 0 100% / var(--mark) 2px, var(--m) 0 100% / 2px var(--mark), var(--m) 100% 100% / var(--mark) 2px, var(--m) 100% 100% / 2px var(--mark), #fff; background-repeat: no-repeat; background-origin: border-box; }
+[data-lines="kutyky"] .catalog-product-card { transition: background-size .3s ease; }
+[data-lines="kutyky"] .catalog-product-card:hover { --mark: 58px; --mark-color: #c83232; }
+[data-lines="kutyky"] .catalog-card-head { padding-top: 16px; }
+[data-lines="kutyky"] .catalog-search { --mark: 10px; border-color: transparent; }
+[data-lines="kutyky"] .catalog-sort select { border-color: transparent; background-color: #f3f4f6; }
+[data-lines="kutyky"] .catalog-specs > div { border-bottom: 1px solid #e6e8eb; }
+
+/* ---------- Р9 Хрестики: мітки тільки там, де лінії перетинались ---------- */
+[data-lines="khrestyky"] .catalog-product-card::before { content: ""; position: absolute; z-index: 1; inset: -10.5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' preserveAspectRatio='none'%3E%3Cpath d='M10.5 1V20M1 10.5H20' stroke='%23c83232' stroke-width='2' fill='none'/%3E%3C/svg%3E") 0 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' preserveAspectRatio='none'%3E%3Cpath d='M10.5 1V20M1 10.5H20' stroke='%23c83232' stroke-width='2' fill='none'/%3E%3C/svg%3E") 100% 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' preserveAspectRatio='none'%3E%3Cpath d='M10.5 1V20M1 10.5H20' stroke='%23c83232' stroke-width='2' fill='none'/%3E%3C/svg%3E") 0 100%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' preserveAspectRatio='none'%3E%3Cpath d='M10.5 1V20M1 10.5H20' stroke='%23c83232' stroke-width='2' fill='none'/%3E%3C/svg%3E") 100% 100%; background-size: 21px 21px; background-repeat: no-repeat; }
+[data-lines="khrestyky"] .catalog-product-info { padding-bottom: 28px; }
+[data-lines="khrestyky"] .catalog-card-head { padding-top: 20px; }
+[data-lines="khrestyky"] :is(.catalog-stats, .catalog-categories, .catalog-filters) { position: relative; border-color: transparent; }
+[data-lines="khrestyky"] :is(.catalog-stats, .catalog-categories, .catalog-filters)::before { content: ""; position: absolute; z-index: 1; inset: -10.5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' preserveAspectRatio='none'%3E%3Cpath d='M10.5 1V20M1 10.5H20' stroke='%23c83232' stroke-width='2' fill='none'/%3E%3C/svg%3E") 0 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' preserveAspectRatio='none'%3E%3Cpath d='M10.5 1V20M1 10.5H20' stroke='%23c83232' stroke-width='2' fill='none'/%3E%3C/svg%3E") 100% 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' preserveAspectRatio='none'%3E%3Cpath d='M10.5 1V20M1 10.5H20' stroke='%23c83232' stroke-width='2' fill='none'/%3E%3C/svg%3E") 0 100%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' preserveAspectRatio='none'%3E%3Cpath d='M10.5 1V20M1 10.5H20' stroke='%23c83232' stroke-width='2' fill='none'/%3E%3C/svg%3E") 100% 100%; background-size: 21px 21px; background-repeat: no-repeat; pointer-events: none; }
+[data-lines="khrestyky"] :is(.catalog-stats > div, .catalog-panel-title, .filters-heading, .filter-group, .catalog-card-head) { border-color: transparent; }
+[data-lines="khrestyky"] :is(.catalog-search, .catalog-sort select) { border-color: transparent; background: #f3f4f6; }
+[data-lines="khrestyky"] .catalog-toolbar { margin-bottom: 20px; }
+[data-lines="khrestyky"] .catalog-sidebar { gap: 38px; }
+[data-lines="khrestyky"] .catalog-results-heading { margin-bottom: 20px; }
+[data-lines="khrestyky"] .catalog-specs > div { border-bottom: 1px solid #e6e8eb; }
+
+/* ---------- Р10 Колір RAL: рамки беруть вибраний колір металу ---------- */
+[data-lines="ral"] { --pick: #681b27; --on-pick: #fff; }
+[data-lines="ral"] .catalog-products-grid { gap: 20px; }
+[data-lines="ral"] .catalog-product-card { border: 2px solid var(--pick); transition: border-color .35s ease; }
+[data-lines="ral"] .catalog-card-head { border: 0; background: var(--pick); transition: background .35s ease; }
+[data-lines="ral"] :is(.catalog-card-index, .catalog-product-article) { color: var(--on-pick); }
+[data-lines="ral"] :is(.catalog-stats, .catalog-categories, .catalog-filters, .catalog-search, .catalog-sort select) { border: 2px solid var(--pick); transition: border-color .35s ease; }
+[data-lines="ral"] .catalog-stats > div { border-right: 2px solid var(--pick); }
+[data-lines="ral"] .catalog-stats > div:last-child { border-right: 0; }
+[data-lines="ral"] :is(.catalog-panel-title, .filters-heading) { border: 0; background: var(--pick); color: var(--on-pick); transition: background .35s ease; }
+[data-lines="ral"] .filters-heading button { color: var(--on-pick); text-decoration: underline; text-underline-offset: 3px; }
+[data-lines="ral"] .catalog-specs > div { border-bottom: 1px solid #e6e8eb; }
+[data-lines="ral"] .catalog-pagination button { border-color: var(--pick); }
+
+/* ---------- Р11 Шахівниця: картки чергуються білими й сірими ---------- */
+[data-lines="shakhy"] .catalog-product-card, [data-lines="shakhy"] .catalog-product-card:hover { background: #fff; }
+[data-lines="shakhy"] .catalog-product-card.alt { background: #eef0f3; }
+[data-lines="shakhy"] .catalog-product-card.alt:hover { background: #e5e8ec; }
+[data-lines="shakhy"] .catalog-product-card:not(.alt):hover { background: #f8f9fa; }
+[data-lines="shakhy"] .catalog-card-head { border-color: transparent; padding-top: 18px; }
+[data-lines="shakhy"] .catalog-product-info { padding-bottom: 24px; }
+[data-lines="shakhy"] :is(.catalog-stats, .catalog-categories, .catalog-filters) { border-color: transparent; }
+[data-lines="shakhy"] .catalog-stats > div { border-color: transparent; }
+[data-lines="shakhy"] .catalog-stats > div:nth-child(odd) { background: #eef0f3; }
+[data-lines="shakhy"] :is(.catalog-panel-title, .filters-heading) { border-color: transparent; background: #eef0f3; }
+[data-lines="shakhy"] .filter-group { border-color: transparent; }
+[data-lines="shakhy"] :is(.catalog-search, .catalog-sort select) { border-color: transparent; background: #eef0f3; }
+[data-lines="shakhy"] .catalog-specs > div { border-bottom: 1px solid rgba(27, 29, 31, .1); }
+
+/* ---------- Р12 Загнутий кут: картка як вирізаний лист металу ---------- */
+[data-lines="zahyn"] { --cut: 30px; }
+[data-lines="zahyn"] .catalog-products-grid { gap: 22px; }
+[data-lines="zahyn"] :is(.catalog-product-card, .catalog-filters, .catalog-stats) { border-color: transparent; background: linear-gradient(45deg, #a3adb7, #e9edf0 55%, #c3cbd2) 100% 0 / var(--cut) var(--cut) no-repeat, #eff1f4; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+[data-lines="zahyn"] .catalog-product-card { transition: none; }
+[data-lines="zahyn"] .catalog-product-card:hover { background: linear-gradient(45deg, #9c2421, #e2504a 55%, #c83232) 100% 0 / var(--cut) var(--cut) no-repeat, #e7eaee; }
+[data-lines="zahyn"] .catalog-card-head { padding-right: calc(var(--cut) + 12px); border-color: transparent; }
+[data-lines="zahyn"] .filters-heading { padding-right: calc(var(--cut) + 10px); border-color: transparent; }
+[data-lines="zahyn"] .catalog-categories { border-color: transparent; background: #eff1f4; }
+[data-lines="zahyn"] :is(.catalog-stats > div, .catalog-panel-title, .filter-group) { border-color: transparent; }
+[data-lines="zahyn"] .catalog-stats { --cut: 22px; padding-right: 16px; }
+[data-lines="zahyn"] :is(.catalog-search, .catalog-sort select) { border-color: transparent; background: #eff1f4; }
+[data-lines="zahyn"] .catalog-specs > div { border-bottom: 1px solid #dcdfe3; }

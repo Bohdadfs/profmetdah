@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ДЕМО: анімації каталогу — ПрофМетДах</title>
+    <meta name="robots" content="noindex">
+
+    <meta name="description" content="Каталог продукції ПрофМетДах: металочерепиця, покрівельний профнастил, фасадні рішення та комплектуючі.">
+
+    <meta name="theme-color" content="#17191e">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Шрифти технічного стилю каталогу -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="products-catalog.css">
+    <link rel="stylesheet" href="../mobile-fixes.css">
+    <link rel="stylesheet" href="product-drawings.css">
+    <link rel="stylesheet" href="catalog-motion.css">
+</head>
+
+<body>
+
+    <!-- ШАПКА САЙТУ -->
+
+   
+<header class="header" id="header">
+
+    <div class="container header-container">
+
+        <!-- LOGO -->
+        <a href="../index.html#home" class="logo">
+            <div class="logo-animation">
+
+                <img class="logo-base"
+                     src="../images/logo-animation/logo-base.png"
+                     alt="ПрофМетДах">
+
+                <img class="roof-piece roof-dark"
+                     src="../images/logo-animation/roof-dark.png"
+                     alt="">
+
+                <img class="roof-piece roof-gray"
+                     src="../images/logo-animation/roof-gray.png"
+                     alt="">
+
+                <img class="roof-piece roof-red"
+                     src="../images/logo-animation/roof-red.png"
+                     alt="">
+
+            </div>
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation" id="navigation">
+
+            <a href="../index.html#products">Каталог</a>
+
+            <a href="../index.html#advantages">Переваги</a>
+
+            <a href="../index.html#about">Про компанію</a>
+
+            <a href="../index.html#production">Виробництво</a>
+
+             <a href="../index.html#installation">Послуги</a>
+
+            <a href="../index.html#faq">FAQ</a>
+
+            <a href="../index.html#contacts">Контакти</a>
+
+            <div class="nav-dropdown">
+
+                <a href="../geometry.html" class="nav-dropdown-title">
+                    Документації
+                </a>
+
+                <div class="nav-dropdown-menu">
+                    <a href="../about.html">Про компанію</a>
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Відкрити меню"
+            aria-expanded="false"
+            type="button">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+    <main class="catalog-page">
+
+        <!-- ВСТУП -->
+
+        <section class="catalog-intro">
+            <div class="container"> 
+
+                <nav class="intro-crumbs" aria-label="Ви тут">
+                    <a href="../index.html">Головна</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Каталог</span>
+                </nav>
+
+                <h1>Каталог <span>продукції</span></h1>
+
+                <div class="intro-line" aria-hidden="true"></div>
+
+                <p>
+                    Покрівельні та фасадні матеріали для надійного
+                    захисту й сучасного вигляду вашої будівлі.
+                </p>
+
+
+            </div>
+        </section>
+
+
+        <!-- КАТАЛОГ (технічний стиль) -->
+
+        <section class="catalog-section">
+            <div class="container">
+
+                <div class="catalog-heading">
+                    <div>
+                        <span class="catalog-index">01 / Каталог</span>
+                        <h2>Наша продукція</h2>
+                        <p>Оберіть категорію та знайдіть потрібний товар.</p>
+                    </div>
+
+                    <dl class="catalog-stats">
+                        <div>
+                            <dt>Категорій</dt>
+                            <dd id="stat-categories">4</dd>
+                        </div>
+                        <div>
+                            <dt>Позицій</dt>
+                            <dd id="stat-products">—</dd>
+                        </div>
+                        <div>
+                            <dt>Кольорів RAL</dt>
+                            <dd id="stat-colors">—</dd>
+                        </div>
+                    </dl>
+                </div>
+
+
+                <div class="catalog-layout">
+
+                    <!-- ЛІВА ПАНЕЛЬ: КАТЕГОРІЇ ТА ФІЛЬТРИ -->
+
+                    <aside class="catalog-sidebar">
+
+                        <nav class="catalog-categories" aria-label="Категорії продукції">
+
+                            <div class="catalog-panel-title">Категорії</div>
+
+                            <button class="category-button active" type="button" data-category="metal-tile">
+                                <span class="category-num">1</span>
+                                <span class="category-name">Металочерепиця</span>
+                                <span class="category-count" data-count-for="metal-tile"></span>
+                            </button>
+
+                            <button class="category-button" type="button" data-category="profnastil">
+                                <span class="category-num">2</span>
+                                <span class="category-name">Покрівельний профнастил</span>
+                                <span class="category-count" data-count-for="profnastil"></span>
+                            </button>
+
+                            <button class="category-button" type="button" data-category="facade">
+                                <span class="category-num">3</span>
+                                <span class="category-name">Фасадні рішення</span>
+                                <span class="category-count" data-count-for="facade"></span>
+                            </button>
+
+                            <button class="category-button" type="button" data-category="accessories">
+                                <span class="category-num">4</span>
+                                <span class="category-name">Комплектуючі</span>
+                                <span class="category-count" data-count-for="accessories"></span>
+                            </button>
+
+                        </nav>
+
+
+                        <div class="catalog-filters">
+
+                            <div class="filters-heading">
+                                <h3>Фільтри</h3>
+
+                                <button type="button" id="reset-filters">
+                                    Очистити
+                                </button>
+                            </div>
+
+
+                            <!-- ТИП ТОВАРУ (показується, коли в категорії є кілька типів) -->
+
+                            <div class="filter-group">
+                                <h4>Тип товару</h4>
+                                <div id="filter-group" class="filter-options">
+                                    <!-- Типи товарів будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+
+                            <!-- КОЛІР RAL -->
+
+                            <div class="filter-group">
+                                <h4>Колір RAL</h4>
+                                <div id="filter-colors" class="filter-options">
+                                    <!-- Варіанти кольорів будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+
+                            <!-- ТОВЩИНА МЕТАЛУ -->
+
+                            <div class="filter-group">
+                                <h4>Товщина металу</h4>
+                                <div id="filter-thickness" class="filter-options">
+                                    <!-- Варіанти товщини будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+
+                            <!-- ТИП ПОКРИТТЯ -->
+
+                            <div class="filter-group">
+                                <h4>Тип покриття</h4>
+                                <div id="filter-coating" class="filter-options">
+                                    <!-- Варіанти покриття будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+
+                            <!-- ВИРОБНИК СТАЛІ -->
+
+                            <div class="filter-group">
+                                <h4>Виробник сталі</h4>
+                                <div id="filter-manufacturer" class="filter-options">
+                                    <!-- Варіанти виробників будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+
+                    <!-- ПРАВА ЧАСТИНА: ПОШУК, СОРТУВАННЯ, ТОВАРИ -->
+
+                    <div class="catalog-results">
+
+                        <div class="catalog-toolbar">
+
+                            <div class="catalog-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input
+                                    type="search"
+                                    id="catalog-search"
+                                    placeholder="Пошук за назвою або артикулом..."
+                                    aria-label="Пошук товарів">
+                            </div>
+
+                            <div class="catalog-sort">
+                                <label for="catalog-sort">Сортування:</label>
+
+                                <select id="catalog-sort">
+                                    <option value="default">За замовчуванням</option>
+                                    <option value="price-asc">Від дешевших</option>
+                                    <option value="price-desc">Від дорожчих</option>
+                                    <option value="name-asc">За назвою</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="catalog-results-heading">
+                            <p id="catalog-results-count">
+                                Завантаження товарів...
+                            </p>
+                        </div>
+
+
+                        <!-- СЮДИ JAVASCRIPT ДОДАВАТИМЕ КАРТКИ ТОВАРІВ -->
+
+                        <div class="catalog-products-grid" id="catalog-products">
+                            <p class="catalog-loading">
+                                Завантаження каталогу...
+                            </p>
+                        </div>
+
+
+                        <!-- ПАГІНАЦІЯ -->
+
+                        <div class="catalog-pagination" id="catalog-pagination">
+                            <!-- Кнопки сторінок будуть додані через JavaScript -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПІДВАЛ -->
+
+    <footer>
+        <div class="container">
+            <p>© ПрофМетДах. Усі права захищені.</p>
+        </div>
+    </footer>
+
+
+    <!-- ФАЙЛИ КАТАЛОГУ -->
+
+    <script src="products-data.js"></script>
+    <script src="products-catalog.js"></script>
+    <script src="product-drawings.js"></script>
+    <script src="catalog-motion.js"></script>
+
+
+<script src="../menu.js"></script>
+
+<!-- лише для демо: панель, яка сама показує анімації -->
+<style>
+    :root { --mo-bar: 128px; } body { padding-bottom: 128px; }
+    .dm { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9300; padding: 12px 18px 14px; background: #17191e; color: #fff; font: 500 15px/1.4 Manrope, sans-serif; box-shadow: 0 -8px 26px rgba(0, 0, 0, .28); }
+    .dm-top { display: flex; align-items: center; gap: 14px; min-height: 46px; margin-bottom: 8px; } .dm p { flex: 1; margin: 0; } .dm b { color: #ff7c80; font-weight: 800; }
+    .dm-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; } @media (max-width: 1500px) { .dm-row { display: flex; overflow-x: auto; scrollbar-width: none; } }
+    .dm button { flex: 0 0 auto; min-height: 46px; padding: 0 15px; border: 1px solid #4a515a; background: #22262c; color: #fff; font: 700 14px Manrope, sans-serif; white-space: nowrap; cursor: pointer; }
+    .dm-row button { flex: 1 0 auto; min-height: 44px; padding: 0 12px; } .dm button:hover { border-color: #fff; } .dm button[aria-pressed="true"] { background: #fff; color: #17191e; border-color: #fff; } .dm button:focus-visible { outline: 3px solid #6aa9ff; outline-offset: 2px; }
+    .dm .again { background: #c83232; border-color: #c83232; }
+    .dm-cur { position: fixed; z-index: 99999; left: 0; top: 0; width: 26px; height: 34px; pointer-events: none; opacity: 0; transition: opacity .25s; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .4)); }
+    dialog .dm-cur { z-index: 9; }
+    @media (max-width: 700px) { :root { --mo-bar: 164px; } body { padding-bottom: 164px; } .dm p { font-size: 13px; } .dm-top { min-height: 74px; } }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const M = window.catalogMotion, wait = ms => new Promise(r => setTimeout(r, ms)), $ = q => document.querySelector(q);
+    const active = () => $(".category-button.active").dataset.category, nav = c => $(`.category-button[data-category="${c}"]`);
+    const cur = document.createElement("div"); cur.className = "dm-cur"; cur.innerHTML = '<svg viewBox="0 0 26 34"><path d="M2 2v26l7-6 4.500 10 4.500-2-4.500-10H23Z" fill="#17191e" stroke="#fff" stroke-width="2"/></svg>'; document.body.append(cur);
+    let at = [innerWidth / 2, innerHeight / 2], run = 0;
+    const glide = async (x, y, ms, ok, tick) => { cur.style.opacity = 1; const [a, b] = at, t0 = performance.now(); await new Promise(done => { const f = t => { let k = Math.min(1, (t - t0) / ms); k = k * k * (3 - 2 * k); at = [a + (x - a) * k, b + (y - b) * k]; cur.style.transform = `translate(${at[0]}px, ${at[1]}px)`; if (tick) tick(...at); k < 1 && ok() ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); }); };
+    const over = (e, ok, ms = 700, fx = .5, fy = .5) => { const r = e.getBoundingClientRect(); return glide(r.left + r.width * fx, r.top + r.height * fy, ms, ok); };
+    const press = async (e, ok, ms) => { await over(e, ok, ms); if (!ok()) return; cur.animate([{ scale: 1 }, { scale: .78 }, { scale: 1 }], 260); await wait(140); if (ok()) e.click(); };
+    const go = (e, off = 90) => window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - off, behavior: "smooth" });
+    const cat = c => { if (active() !== c) nav(c).click(); };
+    const ral = v => $(`#filter-colors input[value="${v}"]`)?.closest("label"), layout = () => go($(".catalog-layout"), 24), phone = () => innerWidth < 760, grid = $("#catalog-products");
+    const sort = v => { const s = $("#catalog-sort"); s.value = v; s.dispatchEvent(new Event("change", { bubbles: true })); };
+    const pickCat = async (ok, c) => { phone() ? (go(grid), await wait(700), ok() && nav(c).click()) : (layout(), await wait(750), ok() && await press(nav(c), ok)); };
+    const pickRal = async (ok, v) => { const l = ral(v); if (!l || !ok()) return; phone() ? l.querySelector("input").click() : await press(l, ok, 600); };
+    const A = [
+        ["a1", "Прокат", "Відкрий іншу категорію: рівний лист проходить під валом і стає профілем, як на твоєму верстаті.", async ok => { await pickCat(ok, active() === "profnastil" ? "facade" : "profnastil"); }],
+        ["a2", "Кран", "Відкрий іншу категорію: кран опускає листи на стропах, кожен на своє місце.", async ok => { await pickCat(ok, active() === "profnastil" ? "facade" : "profnastil"); }],
+        ["a3", "Великий перегляд", "Натисни на фото товару: воно виростає на пів екрана, поруч розміри, креслення й кнопка запиту.", async ok => { cat("profnastil"); go(grid); await wait(900); if (!ok()) return; await press(M.box(M.cards().filter((c, i, l) => c.offsetTop === l[0].offsetTop).pop()), ok); await wait(4200); if (ok()) M.close(); }],
+        ["a4", "Валик", "Вибери колір RAL: валик проїжджає по всіх товарах і фарбує їх за один прохід.", async ok => { cat("profnastil"); phone() ? go(grid) : layout(); await wait(900); await pickRal(ok, "RAL 6005"); await wait(2100); if (ok()) await pickRal(ok, "RAL 7016"); await wait(2100); if (ok()) await pickRal(ok, "RAL 3005"); }],
+        ["a5", "Сонце", "Води мишкою по товарах: світло йде за нею по всіх листах одразу, далі від мишки метал темніший.", async ok => { cat("metal-tile"); go(grid); await wait(900); if (!ok()) return; const r = grid.getBoundingClientRect(), b = Math.min(innerHeight - 150, r.bottom); M.sunny(); for (const [x, y] of [[.12, .3], [.5, .22], [.88, .45], [.5, .75], [.15, .5]]) if (ok()) await glide(r.left + r.width * x, Math.max(0, r.top) + (b - Math.max(0, r.top)) * y, 1100, ok, M.sunAt); if (ok()) M.sunOff(); }],
+        ["a6", "Дощ", "Наведи на металочерепицю: іде дощ, вода стікає по листу. На профнастилі при наведенні лишається креслення.", async ok => { cat("metal-tile"); go(grid); await wait(900); for (const i of [0, 1, 2]) { if (!ok() || !M.cards()[i]) return; await over(M.box(M.cards()[i]), ok, 600, .5, .8); if (ok()) M.rainOn(M.cards()[i]); await wait(3200); } if (ok()) M.rainOff(); }],
+        ["a7", "На свої місця", "Зміни сортування або фільтр: картки переїжджають на нові місця, видно, що куди поділось.", async ok => { cat("profnastil"); layout(); await wait(900); if (!ok()) return; if (!phone()) await over($("#catalog-sort"), ok); if (!ok()) return; sort("price-desc"); await wait(1700); if (!ok()) return; sort("price-asc"); await wait(1700); if (!ok()) return; const s = $("#catalog-search"); s.value = "несучий"; s.dispatchEvent(new Event("input", { bubbles: true })); await wait(1700); s.value = ""; s.dispatchEvent(new Event("input", { bubbles: true })); await wait(1200); if (ok()) sort("default"); }],
+        ["a8", "Саморізи", "Натисни «+ Запит»: картку прикручують чотири саморізи, знизу видно, скільки товарів вибрано. Ще раз, і вони викручуються.", async ok => { cat("profnastil"); go(grid, 60); await wait(900); for (const i of [0, 1]) if (ok()) { await press(M.cards()[i].querySelector(".catalog-request"), ok); await wait(1100); } await wait(700); if (ok()) await press(M.cards()[0].querySelector(".catalog-request"), ok); }],
+        ["a9", "Гільйотина", "Відкрий іншу категорію: ніж відрізає старий лист, і згори подається новий.", async ok => { await pickCat(ok, active() === "profnastil" ? "facade" : "profnastil"); }],
+        ["a10", "Рулон", "Відкрий іншу категорію або сторінку: стара змотується в рулон, під нею вже нова.", async ok => { await pickCat(ok, active() === "profnastil" ? "metal-tile" : "profnastil"); }],
+        ["a11", "Шари листа", "Наведи на лист: він розкладається на шари. Видно, що під фарбою є ґрунт і цинк.", async ok => { cat("profnastil"); go(grid); await wait(900); for (const i of [0, 1]) { if (!ok() || !M.cards()[i]) return; await over(M.box(M.cards()[i]), ok, 600, .5, .85); if (ok()) M.layersOn(M.cards()[i]); await wait(2300); } if (ok()) M.layersOff(); }],
+        ["a12", "Порівняти хвилі", "Наведи на профнастил: його хвиля (червона) лягає поверх усіх інших в одному масштабі. Одразу видно, хто вищий.", async ok => { cat("profnastil"); await wait(60); const all = M.cards(), n = all.filter(c => c.offsetTop === all[0].offsetTop).length; go(all[n]); await wait(1000); for (const i of n > 1 ? [2 * n - 1, n, n + 1] : [n]) { const c = M.cards()[i]; if (!ok() || !c) return; await over(M.box(c), ok, 600, .5, .3); if (ok()) M.cmpOn(c); await wait(2500); } if (ok()) M.cmpOff(); }],
+        ["a13", "Сніг", "Наведи на лист: сніг падає й лягає на нього. Забери мишку, і він з'їжджає, як з даху.", async ok => { cat("metal-tile"); go(grid); await wait(900); for (const i of [0, 1]) { if (!ok() || !M.cards()[i]) return; await over(M.box(M.cards()[i]), ok, 600, .5, .92); if (ok()) M.snowOn(M.cards()[i]); await wait(3700); } if (ok()) M.snowOff(); }],
+        ["a14", "Вантажівка", "Натисни «+ Запит»: лист летить у кузов. Натисни на машину, і вона їде.", async ok => { cat("profnastil"); go(grid, 60); await wait(900); for (const i of phone() ? [0] : [0, 1, 2]) if (ok()) { await press(M.cards()[i].querySelector(".catalog-request"), ok, 500); await wait(950); } await wait(700); if (ok()) await press(M.truck, ok); }],
+        ["a15", "Рулетка", "Гортай каталог: уздовж товарів витягується рулетка й показує, скільки вже переглянуто.", async ok => { cat("profnastil"); layout(); await wait(900); const y0 = scrollY, H = grid.offsetHeight, t0 = performance.now(); while (ok() && performance.now() - t0 < 4600) { const k = (performance.now() - t0) / 4600; scrollTo({ top: y0 + H * .8 * Math.sin(k * Math.PI), behavior: "instant" }); await new Promise(requestAnimationFrame); } }],
+        ["a16", "Профіль у меню", "Натискай категорії: темна плашка переїжджає, а її край стає хвилею черепиці, профнастилу, стінового листа або різьбою самореза.", async ok => { phone() ? go($(".catalog-categories"), 60) : layout(); await wait(900); for (const c of ["profnastil", "facade", "accessories", "metal-tile"]) if (ok()) { await press(nav(c), ok, 380); await wait(1000); } }],
+        ["a1 a3 a4 a7 a8", "Разом", "Прокат, великий перегляд, валик, сортування й саморізи одночасно. Клікай сам, як звичайний клієнт.", async ok => { await pickCat(ok, active() === "profnastil" ? "facade" : "profnastil"); await wait(2300); if (ok()) await pickRal(ok, "RAL 5005"); }]
+    ];
+    const bar = document.createElement("div"); bar.className = "dm";
+    bar.innerHTML = '<div class="dm-top"><p aria-live="polite">Натисни назву, і анімація покажеться сама. Потім спробуй рукою.</p><button class="again" type="button">Ще раз</button></div><div class="dm-row"></div>';
+    document.body.append(bar);
+    const row = bar.querySelector(".dm-row"), btn = []; let now = 0;
+    const play = async i => {
+        now = i; const id = ++run, ok = () => id === run, [keys, name, hint, fn] = A[i];
+        btn.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+        const l = btn[i]; row.scrollLeft = l.offsetLeft - row.clientWidth / 2 + l.offsetWidth / 2;
+        bar.querySelector("p").innerHTML = `<b>${i < 16 ? "А" + (i + 1) : ""} ${name}.</b> ${hint}`;
+        document.documentElement.style.setProperty("--mo-bar", bar.offsetHeight + "px"); document.body.style.paddingBottom = bar.offsetHeight + "px"; const s = $("#catalog-search"); if (s.value) { s.value = ""; s.dispatchEvent(new Event("input", { bubbles: true })); } if ($("#catalog-sort").value !== "default") sort("default");
+        M.set([]); await wait(60); if (!ok()) return; M.set(keys.split(" ")); history.replaceState(null, "", "#a" + (i + 1));
+        await fn(ok); await wait(500); if (ok()) cur.style.opacity = 0;
+    };
+    A.forEach(([, name], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = (i < 16 ? "А" + (i + 1) + " " : "") + name; b.addEventListener("click", () => play(i)); btn[i] = b; });
+    [0, 1, 2, 3, 4, 5, 6, 7, 16, 8, 9, 10, 11, 12, 13, 14, 15].forEach(i => row.append(btn[i]));
+    bar.querySelector(".again").addEventListener("click", () => play(now));
+    // людина взяла мишку — показ зупиняється, анімації лишаються
+    addEventListener("pointerdown", e => { if (e.isTrusted && !e.target.closest(".dm")) { run++; cur.style.opacity = 0; } }, true);
+    addEventListener("load", () => setTimeout(() => play((+(location.hash.match(/a(\d+)/) || [, 9])[1] || 9) - 1), 500));
+    window.demoPlay = play;
+});
+</script>
+</body>
+</html>

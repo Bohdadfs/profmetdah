@@ -1,0 +1,11 @@
+/* =====================================================
+   АНІМАЦІЇ ЛОГОТИПА: КНИЖКА І МОНТАЖ ДАХУ (тільки сторінка каталогу)
+   Логіка й налаштування — у logo-book.js
+===================================================== */
+.header .logo-animation { overflow: visible; }
+.header .logo-animation > img { transition: none; }
+.logo-book { position: absolute; z-index: 3; visibility: hidden; pointer-events: none; }
+/* таке саме світіння, як у картинок логотипа в style.css */
+.header .logo .logo-book { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .35)) drop-shadow(0 0 3px rgba(215, 25, 32, .2)); }
+.logo-animation.book-on .logo-book { visibility: visible; }
+.logo-animation.book-on > img { opacity: 0 !important; }

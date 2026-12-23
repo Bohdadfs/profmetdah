@@ -1,0 +1,147 @@
+/* =====================================================
+   АНІМАЦІЇ КАТАЛОГУ (А1–А16), демо
+   Логіка — у catalog-motion.js
+===================================================== */
+@property --mo-y { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --mo-r { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+.catalog-section[data-motion] .catalog-product-card, .catalog-section[data-motion] .catalog-products-grid { position: relative; }
+.catalog-section[data-motion] .catalog-product-image { position: relative; overflow: hidden; }
+.catalog-section[data-motion] { overflow-x: clip; }
+.mo-hide > img, .mo-hide.metal-color-enabled::after { opacity: 0 !important; }
+
+/* А1 прокат */
+.mo-flat { position: absolute; inset: var(--mo-in); z-index: 3; background: linear-gradient(100deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 45%, rgba(0, 0, 0, .12)), var(--metal-color, #a9b0b7); -webkit-mask: var(--mo-shape) center / contain no-repeat; mask: var(--mo-shape) center / contain no-repeat; }
+.mo-roll { position: absolute; z-index: 4; height: 19px; border-radius: 4px; background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .85) 28%, rgba(255, 255, 255, .15) 52%, rgba(0, 0, 0, .55)), repeating-linear-gradient(90deg, #7b848c 0 9px, #59626a 9px 12px, #929ba3 12px 21px, #59626a 21px 24px); box-shadow: 0 7px 9px rgba(20, 26, 33, .32); transition: opacity .25s; }
+.mo-roll::before, .mo-roll::after { content: ""; position: absolute; top: 5px; width: 9px; height: 9px; background: #c83232; }
+.mo-roll::before { left: -9px; } .mo-roll::after { right: -9px; }
+.mo-roll.off { opacity: 0; }
+
+/* А2 кран */
+.mo-crane > img, .mo-crane.metal-color-enabled::after, .mo-crane > .mo-sling { transform: translateY(var(--mo-y)) rotate(var(--mo-r)) !important; transform-origin: var(--mo-o); transition: none !important; }
+.mo-crane { animation: moCrane 1.45s var(--mo-d) both; }
+@keyframes moCrane { 0% { --mo-y: -330px; --mo-r: 3.5deg; animation-timing-function: cubic-bezier(.3, .1, .35, 1); } 62% { --mo-y: -9px; --mo-r: -1.6deg; animation-timing-function: ease-in-out; } 82% { --mo-y: -5px; --mo-r: .6deg; animation-timing-function: ease-in; } 100% { --mo-y: 0px; --mo-r: 0deg; } }
+.mo-sling { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.mo-sling svg { display: block; overflow: visible; }
+.mo-sling path { fill: none; stroke: #2b3036; stroke-width: 1.8; } .mo-sling .hook { stroke: #c83232; stroke-width: 4; stroke-linecap: round; } .mo-sling circle { fill: #c83232; }
+.mo-sling.off { transform: translateY(-300px); transition: transform .6s cubic-bezier(.5, 0, .8, .4); }
+
+/* А3 великий перегляд */
+[data-motion~="a3"] .catalog-products-grid .catalog-product-image { cursor: zoom-in; }
+.mo-ghost > *, .mo-ghost.metal-color-enabled::after { opacity: 0 !important; }
+.mo-big { position: fixed; inset: 0; margin: auto; width: min(1500px, calc(100vw - 40px)); max-width: none; height: min(820px, calc(100vh - 40px)); max-height: none; padding: 0; border: 0; background: none; overflow: visible; color: #1b1d1f; font-family: 'IBM Plex Sans', Manrope, sans-serif; }
+.mo-big { outline: none; } .mo-big[open] { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); }
+.mo-big::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; border-top: 6px solid #c83232; opacity: 0; transform: scale(.97); transition: opacity .3s, transform .4s cubic-bezier(.2, .8, .2, 1); }
+.mo-big.on::before { opacity: 1; transform: none; }
+.mo-big::backdrop { background: rgba(18, 21, 25, 0); transition: background .35s; } .mo-big.on::backdrop { background: rgba(18, 21, 25, .72); }
+.mo-stage { display: grid; min-width: 0; min-height: 0; padding: 30px; }
+.mo-big .mo-photo { position: relative; z-index: 2; width: 100%; height: 100% !important; padding: 10px; overflow: visible; }
+.mo-big .mo-photo.metal-color-enabled::after { inset: 10px; }
+.mo-big .mo-photo img { width: 100%; height: 100%; object-fit: contain; transform: none !important; }
+.mo-side { display: flex; flex-direction: column; justify-content: center; gap: 18px; min-width: 0; padding: 50px 50px 40px 10px; overflow: auto; }
+.mo-side > * { opacity: 0; transform: translateX(26px); transition: opacity .3s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.mo-big.on .mo-side > * { opacity: 1; transform: none; transition-delay: calc(.2s + var(--n, 0) * .06s); }
+.mo-side > :nth-child(2) { --n: 1; } .mo-side > :nth-child(3) { --n: 2; } .mo-side > :nth-child(4) { --n: 3; } .mo-side > :nth-child(5) { --n: 4; }
+.mo-code { margin: 0; color: #55585d; font: 500 15px 'IBM Plex Mono', monospace; }
+.mo-big h3 { margin: 0; font-size: clamp(28px, 2.6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
+.mo-big .catalog-specs { font-family: 'IBM Plex Mono', monospace; font-size: 16px; } .mo-big .catalog-specs > div { padding: 10px 0; }
+.mo-big .catalog-card-foot { margin: 0; } .mo-big .catalog-product-price { font: 600 22px 'IBM Plex Mono', monospace; color: #c83232; } .mo-big .catalog-product-price.is-on-request { color: #55585d; font-size: 17px; }
+.mo-big .catalog-request { background: #1b1d1f; font-family: 'IBM Plex Mono', monospace; height: 52px; padding: 0 22px; font-size: 14px; }
+.mo-big .mo-draw { position: static; height: auto; opacity: 0; } .mo-big.on .mo-draw { opacity: 1; }
+.mo-big .mo-draw .line { stroke-dashoffset: 1; } .mo-big.on .mo-draw .line { stroke-dashoffset: 0; transition: stroke-dashoffset .9s .45s; } .mo-big.on .mo-draw .dims { opacity: 1; transition: opacity .3s 1s; }
+.mo-x { position: absolute; z-index: 5; top: 20px; right: 16px; width: 48px; height: 48px; border: 1px solid #1b1d1f; background: #fff; font: 400 28px/1 Manrope, sans-serif; cursor: pointer; opacity: 0; transition: opacity .3s .2s; } .mo-big.on .mo-x { opacity: 1; } .mo-x:hover { background: #1b1d1f; color: #fff; }
+
+/* А4 валик */
+.mo-old { position: absolute !important; inset: 0; z-index: 3; height: auto !important; background: #fff !important; }
+.mo-roller { position: absolute; left: 0; z-index: 20; width: 52px; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, .5), rgba(255, 255, 255, .42) 32%, rgba(255, 255, 255, .06) 58%, rgba(0, 0, 0, .55)), repeating-linear-gradient(90deg, rgba(0, 0, 0, .06) 0 3px, transparent 3px 9px) var(--turn, 0) 0, var(--c); box-shadow: 16px 0 26px rgba(16, 20, 26, .3), -4px 0 10px rgba(16, 20, 26, .18); }
+
+/* А5 сонце */
+.mo-sun, .mo-shade { position: absolute; inset: var(--mo-in); z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s; -webkit-mask: var(--mo-shape) center / contain no-repeat; mask: var(--mo-shape) center / contain no-repeat; }
+.mo-sun { background: radial-gradient(circle at var(--sx, -999px) var(--sy, 0), rgba(255, 250, 238, .9) 0, rgba(255, 246, 226, .38) 120px, transparent 330px); mix-blend-mode: soft-light; }
+.mo-shade { background: radial-gradient(circle at var(--sx, -999px) var(--sy, 0), rgba(255, 246, 226, .34) 0, transparent 170px, rgba(10, 14, 20, .10) 340px, rgba(10, 14, 20, .42) 900px); }
+.mo-sunny .mo-sun, .mo-sunny .mo-shade { opacity: 1; }
+.show-drawing > .mo-sun, .show-drawing > .mo-shade { opacity: 0; }
+
+/* А6 дощ */
+.mo-rain { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; transition: opacity .3s; }
+
+/* А7 на свої місця */
+.mo-move { z-index: 5; box-shadow: 0 14px 30px rgba(20, 26, 33, .2), 0 0 0 1px #1b1d1f; }
+.mo-gone { position: absolute !important; z-index: 1; pointer-events: none; }
+
+/* А8 саморізи */
+.mo-screw { position: absolute; z-index: 12; width: 26px; height: 26px; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); animation: moScrew .62s var(--mo-d) cubic-bezier(.25, .7, .3, 1) both; }
+.mo-screw svg { display: block; }
+@keyframes moScrew { 0% { opacity: 0; transform: translateY(-26px) scale(2.5) rotate(-760deg); } 25% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.mo-screw.quick { animation: none; }
+.mo-screw.off { animation: none; opacity: 0; transform: scale(2.2) rotate(-540deg); transition: transform .48s ease-in, opacity .48s ease-in; }
+.catalog-request.mo-added { background: #c83232; border-color: #c83232; }
+.mo-tray { position: fixed; z-index: 8000; right: 24px; bottom: calc(24px + var(--mo-bar, 0px)); padding: 16px 22px; background: #c83232; color: #fff; font: 700 17px Manrope, sans-serif; box-shadow: 0 10px 26px rgba(20, 26, 33, .3); } .mo-tray[hidden] { display: none; }
+
+/* А9 гільйотина */
+.mo-cut { position: absolute !important; inset: 0; z-index: 3; height: auto !important; background: none !important; }
+.mo-cut.up { clip-path: inset(0 0 50% 0); } .mo-cut.down { clip-path: inset(50% 0 0 0); }
+.mo-blade { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 62px; transform: translateY(-70px); background: linear-gradient(#c83232 0 9px, #59626a 9px, #aab3ba 30%, #7b848c 58%, #eef2f5 96%); clip-path: polygon(0 0, 100% 0, 100% 55%, 0 100%); filter: drop-shadow(0 4px 5px rgba(20, 26, 33, .3)); }
+.mo-feed > img, .mo-feed.metal-color-enabled::after { animation: moFeed .6s cubic-bezier(.2, .7, .25, 1) both; transition: none !important; }
+@keyframes moFeed { from { transform: translateY(calc(var(--mo-h) * -1)); } to { transform: none; } }
+
+/* А10 рулон */
+.catalog-section[data-motion] .catalog-results { position: relative; }
+.mo-page { position: absolute !important; z-index: 14; margin: 0; background: #fff; pointer-events: none; }
+.mo-coil { position: absolute; z-index: 15; border-radius: 6px; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .8) 26%, rgba(255, 255, 255, .1) 55%, rgba(0, 0, 0, .5)), repeating-linear-gradient(#8b949c 0 10px, #9ba4ac 10px 12px) 0 var(--slide, 0); box-shadow: 0 16px 22px rgba(20, 26, 33, .32); transition: transform .4s ease-in, opacity .4s ease-in; }
+.mo-coil i { position: absolute; top: 0; bottom: 0; width: 22px; border-radius: 50%; background: repeating-radial-gradient(circle, #59626a 0 2px, #c5ccd2 2px 5px); }
+.mo-coil i:first-child { left: -11px; } .mo-coil i:last-child { right: -11px; }
+.mo-coil.off { transform: translateY(-60px); opacity: 0; }
+
+/* А11 шари листа, А12 порівняння, А13 сніг: замість креслення при наведенні */
+.catalog-section:is([data-motion~="a11"], [data-motion~="a12"], [data-motion~="a13"]) :is(.drawing, .drawing-toggle) { display: none; }
+.catalog-section:is([data-motion~="a11"], [data-motion~="a13"]) .show-drawing > img, .catalog-section:is([data-motion~="a11"], [data-motion~="a13"]) .show-drawing.metal-color-enabled::after { opacity: 1; }
+.mo-lay > img { position: relative; z-index: 4; } .mo-lay.metal-color-enabled::after { z-index: 5; }
+.mo-lay > img, .mo-lay.metal-color-enabled::after, .mo-layer { transition: transform .45s cubic-bezier(.2, .8, .2, 1) !important; transform: none !important; }
+.mo-layer { position: absolute; inset: var(--mo-in); background: var(--mo-shape) center / contain no-repeat; }
+.mo-layer.l0 { z-index: 1; filter: grayscale(1) brightness(1.45) contrast(1.1) drop-shadow(0 5px 6px rgba(20, 26, 33, .25)); } .mo-layer.l1 { z-index: 2; filter: grayscale(1) brightness(2.15) contrast(.9) drop-shadow(0 5px 6px rgba(20, 26, 33, .25)); } .mo-layer.l2 { z-index: 3; filter: grayscale(1) sepia(1) hue-rotate(-8deg) saturate(1.5) brightness(1.5) drop-shadow(0 5px 6px rgba(20, 26, 33, .25)); }
+.mo-lay.open > img, .mo-lay.open.metal-color-enabled::after { transform: translate(-10%, calc(var(--fix) - 1.5 * var(--gap))) scale(var(--size)) !important; }
+.mo-lay.open .l2 { transform: translate(-10%, calc(var(--fix) - .5 * var(--gap))) scale(var(--size)) !important; } .mo-lay.open .l1 { transform: translate(-10%, calc(var(--fix) + .5 * var(--gap))) scale(var(--size)) !important; } .mo-lay.open .l0 { transform: translate(-10%, calc(var(--fix) + 1.5 * var(--gap))) scale(var(--size)) !important; }
+.mo-names { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.mo-names span { position: absolute; transform: translateY(-50%); padding-left: 24px; color: #1b1d1f; font: 600 14px 'IBM Plex Sans', Manrope, sans-serif; white-space: nowrap; opacity: 0; transition: opacity .25s; } .mo-names span::before { content: ""; position: absolute; left: 0; top: 50%; width: 19px; border-top: 2px solid #c83232; }
+.mo-lay.open .mo-names span { opacity: 1; transition-delay: .28s; }
+
+.mo-cmp { position: absolute; inset: 0; z-index: 4; pointer-events: none; animation: moIn .25s both; } @keyframes moIn { from { opacity: 0; } }
+.mo-cmp.off { opacity: 0; transition: opacity .25s; }
+.mo-cmp svg { display: block; overflow: visible; } .mo-cmp path { fill: none; stroke-linejoin: round; }
+.mo-cmp .base { stroke: #c3c8cd; stroke-width: 1; } .mo-cmp .own { stroke: #1b1d1f; stroke-width: 3.5; } .mo-cmp .his { stroke: #c83232; stroke-width: 2.5; }
+.mo-cmp.self .own { opacity: 0; } .mo-cmp.self .his { stroke-width: 5; }
+.mo-cmp p { position: absolute; left: 14px; right: 14px; bottom: 12px; margin: 0; font: 600 15px/1.3 'IBM Plex Sans', Manrope, sans-serif; } .mo-cmp b { color: #c83232; } .mo-cmp span { margin-right: 10px; }
+.mo-cmp-on .has-drawing > img, .mo-cmp-on .has-drawing.metal-color-enabled::after { opacity: .07 !important; }
+
+.mo-snow { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+
+/* А14 вантажівка */
+.mo-truck { position: fixed; z-index: 8000; right: 24px; bottom: calc(14px + var(--mo-bar, 0px)); width: 310px; padding: 0; border: 2px solid #17191e; background: #fff; cursor: pointer; box-shadow: 0 12px 28px rgba(20, 26, 33, .28); } .mo-truck[hidden] { display: none; }
+.mo-road { display: block; overflow: hidden; padding: 6px 12px 0; border-bottom: 5px solid #8b949c; } .mo-truck svg { display: block; width: 100%; overflow: visible; }
+.mo-truck-say { display: block; padding: 10px 14px; background: #17191e; color: #fff; font: 700 15px Manrope, sans-serif; } .mo-truck:focus-visible { outline: 3px solid #2f7de1; outline-offset: 4px; }
+.mo-truck .wh { transform-box: fill-box; transform-origin: center; } .mo-truck .wh circle { fill: #17191e; } .mo-truck .wh path { stroke: #c5ccd2; stroke-width: 4; }
+.mo-truck.go svg { animation: moGo 1.5s cubic-bezier(.6, 0, .9, .5) both; } .mo-truck.go .wh { animation: moWheel .45s linear infinite; } .mo-truck.back svg { animation: moBack .7s cubic-bezier(.2, .7, .3, 1) both; } .mo-truck.back .wh { animation: moWheel .5s linear infinite; }
+@keyframes moGo { 12% { transform: translateX(-8px); } to { transform: translateX(420px); } } @keyframes moBack { from { transform: translateX(-380px); } to { transform: none; } } @keyframes moWheel { to { transform: rotate(360deg); } }
+.mo-fly { position: fixed !important; z-index: 8100; margin: 0; background: none !important; pointer-events: none; }
+
+/* А15 рулетка */
+.catalog-section[data-motion] .catalog-layout { position: relative; }
+.mo-tape { position: absolute; z-index: 6; width: 24px; height: 0; pointer-events: none; display: none; } [data-motion~="a15"] .mo-tape { display: block; }
+.mo-tape-band { position: absolute; left: 1px; top: 0; width: 22px; height: var(--len, 26px); overflow: hidden; background: repeating-linear-gradient(#17191e 0 1.5px, transparent 1.5px 10px) 0 0 / 7px 100% no-repeat, repeating-linear-gradient(#17191e 0 2px, transparent 2px 50px) 0 0 / 12px 100% no-repeat, repeating-linear-gradient(#c83232 0 2px, transparent 2px 100px) 0 0 / 22px 100% no-repeat, #ffd23c; box-shadow: 2px 0 5px rgba(20, 26, 33, .22); }
+.mo-tape-band span { position: absolute; right: 2px; margin-top: 4px; font: 700 10px/1 'IBM Plex Mono', monospace; color: #17191e; }
+.mo-tape-case { position: absolute; left: -7px; top: -34px; width: 38px; height: 38px; border-radius: 11px 11px 5px 5px; background: radial-gradient(circle at 50% 50%, #17191e 0 8px, #ffd23c 8px 10px, #c83232 10px); box-shadow: 0 3px 7px rgba(20, 26, 33, .3); }
+.mo-tape-end { position: absolute; left: -2px; top: var(--len, 26px); width: 28px; height: 7px; margin-top: -3px; background: #7b848c; border-radius: 1px; }
+.mo-tape-end b { position: absolute; right: -4px; top: 12px; padding: 5px 9px; background: #17191e; color: #fff; font: 700 14px 'IBM Plex Mono', monospace; white-space: nowrap; }
+
+/* А16 профіль у меню */
+.mo-plate { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; display: none; } .mo-plate path { fill: #1b1d1f; }
+[data-motion~="a16"] .catalog-categories { position: relative; isolation: isolate; } [data-motion~="a16"] .mo-plate { display: block; z-index: 0; }
+[data-motion~="a16"] .category-button { position: relative; z-index: 1; background: none; } [data-motion~="a16"] .category-button.active { color: #fff; }
+
+@media (max-width: 700px) { [data-motion~="a15"] .mo-tape { display: none; } .mo-truck { width: 160px; right: 8px; } .mo-truck-say { padding: 6px 8px; font-size: 12px; } }
+@media (max-width: 800px) {
+    .mo-big[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 38% minmax(0, 1fr); }
+    .mo-stage { padding: 40px 10px 0; } .mo-side { justify-content: flex-start; gap: 14px; padding: 6px 20px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .mo-crane, .mo-screw, .mo-feed > img, .mo-truck svg { animation: none; } .mo-side > *, .mo-big::before { transition: none; } }

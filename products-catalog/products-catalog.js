@@ -32,6 +32,42 @@ let selectedMetalColor = "#681b27";
     // Категорії, де зображення перефарбовується у вибраний колір RAL
     const ralCategories = ["profnastil", "metal-tile", "facade"];
 
+    // КОЛЬОРИ МЕТАЛУ RAL
+    // hex — відтінок; light і contrast — яскравість фото під цей колір:
+    // без них білий, чорний і сірий вийшли б однаково сірими.
+    // shadow — тінь, щоб білий лист не губився на білому фоні.
+    // only — у яких категоріях показувати (без нього — у всіх).
+    const profnastilOnly = ["profnastil", "facade"];
+
+    const metalColors = {
+        "RAL 3005": { hex: "#681b27" },
+        "RAL 7024": { hex: "#45494c" },
+        "RAL 8017": { hex: "#513326" },
+        "RAL 6005": { hex: "#07543a" },
+        "RAL 5005": { hex: "#07519a" },
+        "RAL 7016": { hex: "#373f43", light: 0.84, only: profnastilOnly },
+        "RAL 8019": { hex: "#3f3a3a", light: 0.80, only: profnastilOnly },
+        "RAL 6020": { hex: "#354733", light: 0.86, only: profnastilOnly },
+        "RAL 9005": { hex: "#0a0a0a", light: 0.40, contrast: 1.12, only: profnastilOnly },
+        "RAL 9003": { hex: "#f4f4f4", light: 2.30, contrast: 0.50, shadow: 0.35, only: profnastilOnly }
+    };
+
+    function getMetalColorNames(category) {
+        return Object.keys(metalColors).filter(name =>
+            !metalColors[name].only || metalColors[name].only.includes(category)
+        );
+    }
+
+    // Фарбуємо фото у вибраний колір: відтінок + яскравість
+    function applyMetalColor(imageWrapper) {
+        const color = Object.values(metalColors).find(item => item.hex === selectedMetalColor) || {};
+
+        imageWrapper.style.setProperty("--metal-color", selectedMetalColor);
+        imageWrapper.style.setProperty("--metal-light", color.light || 1);
+        imageWrapper.style.setProperty("--metal-contrast", color.contrast || 1);
+        imageWrapper.style.setProperty("--metal-shadow", color.shadow || 0);
+    }
+
     // JPG-фото (без прозорого фону) не перефарбовуємо
     function isRecolorable(product) {
         return (
@@ -110,9 +146,9 @@ let selectedMetalColor = "#681b27";
     // Кольори для маленьких зразків у фільтрі (приблизні відтінки)
     const swatchColors = {
         "RAL 1015": "#e6d2b5", "RAL 3005": "#681b27", "RAL 3009": "#6d342d", "RAL 3011": "#781f19",
-        "RAL 5005": "#07519a", "RAL 6005": "#07543a", "RAL 6020": "#2e3a23", "RAL 7004": "#969992",
-        "RAL 7016": "#383e42", "RAL 7024": "#45494c", "RAL 8004": "#8e402a", "RAL 8017": "#513326",
-        "RAL 8019": "#3d3635", "RAL 9003": "#f4f4f4", "RAL 9005": "#0e0e10", "RAL 9006": "#a5a5a5",
+        "RAL 5005": "#07519a", "RAL 6005": "#07543a", "RAL 6020": "#354733", "RAL 7004": "#969992",
+        "RAL 7016": "#373f43", "RAL 7024": "#45494c", "RAL 8004": "#8e402a", "RAL 8017": "#513326",
+        "RAL 8019": "#3f3a3a", "RAL 9003": "#f4f4f4", "RAL 9005": "#0a0a0a", "RAL 9006": "#a5a5a5",
         "RAL 9016": "#f6f6f6", "Алюмоцинк": "#b9bcc0", "Оцинк": "#c4c7cb", "Венге": "#4a3326",
         "Золотий дуб 3D": "#b5813e", "Бежевий": "#d9c7a5", "Білий": "#f4f2ec", "Горіх": "#7a4e2d",
         "Графітовий": "#45494c", "Дерево Вінчестер": "#a0703f", "Золотий дуб": "#b5813e",
@@ -156,8 +192,6 @@ let selectedMetalColor = "#681b27";
 
         return rows.slice(0, 3);
     }
-
-    const pad2 = number => String(number).padStart(2, "0");
 
     // Товари без ціни при сортуванні йдуть у кінець
     function priceForSort(product, direction) {
@@ -268,13 +302,7 @@ let selectedMetalColor = "#681b27";
     filter.key === "color" &&
     ralCategories.includes(currentCategory)
 ) {
-    values.splice(0, values.length,
-        "RAL 3005",
-        "RAL 7024",
-        "RAL 8017",
-        "RAL 6005",
-        "RAL 5005"
-    );
+    values.splice(0, values.length, ...getMetalColorNames(currentCategory));
 }
 
             filter.container.innerHTML = "";
@@ -308,15 +336,7 @@ if (checkbox.type === "radio") {
     }
 
     if (filter.key === "color" && checkbox.checked) {
-        const ralColors = {
-            "RAL 3005": "#681b27",
-            "RAL 7024": "#45494c",
-            "RAL 8017": "#513326",
-            "RAL 6005": "#07543a",
-            "RAL 5005": "#07519a"
-        };
-
-        selectedMetalColor = ralColors[value] || selectedMetalColor;
+        selectedMetalColor = metalColors[value]?.hex || selectedMetalColor;
     }
 
     currentPage = 1;
@@ -477,7 +497,7 @@ if (checkbox.type === "radio") {
 
             const number = document.createElement("span");
             number.className = "catalog-card-index";
-            number.textContent = pad2(startIndex + index + 1);
+            number.textContent = String(startIndex + index + 1);
 
             const article = document.createElement("span");
             article.className = "catalog-product-article";
@@ -491,7 +511,7 @@ if (checkbox.type === "radio") {
 
             if (isRecolorable(product)) {
     imageWrapper.classList.add("metal-color-enabled");
-    imageWrapper.style.setProperty("--metal-color", selectedMetalColor);
+    applyMetalColor(imageWrapper);
 }
             const image = document.createElement("img");
             image.src = product.image;
@@ -596,7 +616,7 @@ if (checkbox.type === "radio") {
             const button = document.createElement("button");
 
             button.type = "button";
-            button.textContent = pad2(page);
+            button.textContent = String(page);
 
             if (page === currentPage) {
                 button.classList.add("active");
@@ -648,6 +668,13 @@ if (checkbox.type === "radio") {
 
             selectedFilters = createEmptyFilters();
 
+            // Якщо вибраного кольору в цій категорії немає — повертаємо перший
+            const available = getMetalColorNames(currentCategory).map(name => metalColors[name].hex);
+
+            if (ralCategories.includes(currentCategory) && !available.includes(selectedMetalColor)) {
+                selectedMetalColor = available[0];
+            }
+
             createFilters();
             renderProducts();
         });
@@ -691,7 +718,7 @@ if (checkbox.type === "radio") {
         const count = products.filter(product =>
             product.category === counter.dataset.countFor
         ).length;
-        counter.textContent = pad2(count);
+        counter.textContent = String(count);
     });
 
     const ralCodes = new Set();

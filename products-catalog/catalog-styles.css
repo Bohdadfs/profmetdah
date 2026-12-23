@@ -1,0 +1,402 @@
+/* =====================================================
+   СТИЛІ КАТАЛОГУ (демо)
+   Вмикаються атрибутом data-style на <section class="catalog-section">:
+   shyrokyi, zrazky, nazva, prais, pokaz, polytsia, panel.
+   Шапка сайту і банер із фото не змінюються.
+===================================================== */
+
+.cs-list { display: none; }
+.cs-type { display: inline; }
+
+.catalog-section[data-style] {
+    --text: 'Manrope', sans-serif;
+    --line: #dcdfe3;
+    --soft: #5a6169;
+    --wide: min(1760px, calc(100% - 80px));
+}
+.catalog-section[data-style] .container { width: var(--wide); }
+
+/* ---------- спільне: шрифт сайту замість моноширинного ---------- */
+.catalog-section[data-style]:not([data-style="shyrokyi"]) { font-family: var(--text); }
+:where(.catalog-section[data-style]:not([data-style="shyrokyi"])) {
+    font-family: var(--text);
+
+    & :is(.catalog-stats, .catalog-panel-title, .category-num, .category-count, .filters-heading h3, .filters-heading button, .filter-group h4, .filter-options label, .catalog-search input, .catalog-sort label, .catalog-sort select, .catalog-results-heading p, .catalog-card-head, .catalog-specs, .catalog-product-price, .catalog-request, .catalog-pagination button, .category-button, .catalog-empty) {
+        font-family: var(--text);
+        letter-spacing: 0;
+        text-transform: none;
+    }
+    & :is(.catalog-index, .category-num, .catalog-panel-title) { display: none; }
+    & .catalog-heading h2 { font-weight: 800; }
+    & .catalog-sort label, & .catalog-results-heading p { font-size: 14px; color: var(--soft); }
+    & .catalog-search input, & .catalog-sort select { font-size: 15px; }
+    & .filter-group h4 { font-size: 14px; color: var(--soft); }
+    & .filter-options label { font-size: 14px; }
+    & .filters-heading h3 { font-size: 16px; font-weight: 800; }
+    & .filters-heading button { font-size: 14px; }
+    & .catalog-stats { border: 0; background: none; gap: 34px; grid-template-columns: repeat(3, auto); }
+    & .catalog-stats > div { min-width: 0; padding: 0; border: 0; display: flex; flex-direction: row-reverse; align-items: baseline; gap: 8px; }
+    & .catalog-stats dt { font-size: 14px; text-transform: lowercase; letter-spacing: 0; }
+    & .catalog-stats > div:last-child dt { text-transform: none; }
+    & .catalog-stats dd { margin: 0; font-size: 24px; font-weight: 800; }
+    & .catalog-products-grid { border: 0; }
+    & .catalog-product-card { border: 0; }
+    & .catalog-specs > div { border-bottom: 0; padding: 3px 0; }
+    & .catalog-specs { font-size: 14px; }
+    & .catalog-product-price { font-size: 18px; font-weight: 800; }
+    & .catalog-product-price.is-on-request { font-size: 14px; font-weight: 600; }
+    & .catalog-request { font-size: 14px; padding: 0 18px; }
+    & :is(button, a, select, input):focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
+}
+
+/* ---------- спільне: керування згори, без бокової панелі ---------- */
+.catalog-section:is([data-style="zrazky"], [data-style="pokaz"], [data-style="polytsia"]) {
+    & .catalog-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    & .catalog-sidebar { gap: 18px; }
+    & .catalog-categories { flex-direction: row; flex-wrap: wrap; border: 0; background: none; gap: 0 34px; border-bottom: 1px solid var(--line); }
+    & .category-button { display: flex; gap: 8px; padding: 0 0 12px; min-height: 44px; border: 0; border-bottom: 4px solid transparent; font-size: 19px; font-weight: 700; color: var(--soft); background: none; margin-bottom: -1px; }
+    & .category-button:hover { color: var(--ink); background: none; }
+    & .category-button.active { color: var(--ink); background: none; border-bottom-color: var(--accent); }
+    & .category-count { font-size: 14px; font-weight: 600; opacity: .75; }
+
+    & .catalog-filters { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 44px; padding-right: 100px; border: 0; background: none; }
+    & .filters-heading { position: absolute; right: 0; top: 0; padding: 0; border: 0; }
+    & .filters-heading h3 { display: none; }
+    & .filter-group { padding: 0; border: 0; }
+    & .filter-options { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; max-height: none !important; overflow: visible; }
+    & .filter-group h4 { margin-bottom: 8px; }
+}
+
+/* =====================================================
+   С1. ШИРШИЙ — теперішній стиль, розтягнутий на екран
+===================================================== */
+.catalog-section[data-style="shyrokyi"] {
+    & .catalog-layout { grid-template-columns: 290px minmax(0, 1fr); gap: 34px; }
+    & .catalog-products-grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+    & .catalog-heading h2 { font-size: clamp(32px, 3.4vw, 60px); }
+    & .catalog-product-image { height: 270px; padding: 14px; }
+    & .catalog-product-image.metal-color-enabled::after { inset: 14px; }
+    & .catalog-product-info { padding: 6px 18px 18px; gap: 12px; }
+    & .catalog-product-info h3 { font-size: 20px; }
+    & .catalog-specs { font-size: 14px; }
+    & .catalog-card-head { padding: 12px 18px; font-size: 13px; }
+    & .catalog-product-price:not(.is-on-request) { font-size: 18px; }
+    & .category-button { font-size: 16px; min-height: 56px; }
+    @media (min-width: 1001px) { & .catalog-sidebar { position: sticky; top: 20px; } }
+}
+
+/* =====================================================
+   С2. ЗРАЗКИ RAL — картка як зразок із віяла кольорів
+===================================================== */
+.catalog-section[data-style="zrazky"] {
+    background: #eff1f3;
+
+    /* смуга кольорів на всю ширину */
+    & .filter-group:has(#filter-colors) { order: -1; flex: 1 0 calc(100% + 100px); margin-right: -100px; }
+    & .filter-group:has(#filter-colors) h4 { display: none; }
+    & .filters-heading { top: auto; bottom: 0; }
+    & #filter-colors { gap: 0; flex-wrap: nowrap; }
+    & #filter-colors:not(:has([type="radio"])) { flex-wrap: wrap; gap: 8px 18px; }
+    & #filter-colors:has([type="radio"]) label { position: relative; flex: 1; height: 96px; min-height: 0; align-items: flex-end; padding: 0 0 10px 14px; color: #fff; font-size: 15px; font-weight: 700; transition: height .25s ease; }
+    & #filter-colors:has([type="radio"]) label.is-light { color: #17191e; }
+    & #filter-colors:has([type="radio"]) .filter-swatch { position: absolute; inset: 0; width: auto; height: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+    & #filter-colors:has([type="radio"]) label > span:last-child { position: relative; font-weight: 700; }
+    & #filter-colors:has([type="radio"]) label:has(input:checked) { flex-grow: 1.9; font-size: 21px; }
+    & #filter-colors:has([type="radio"]) label:has(input:checked)::before { content: ""; position: absolute; z-index: 1; right: 14px; top: 14px; width: 18px; height: 9px; border: solid currentColor; border-width: 0 0 3px 3px; rotate: -45deg; }
+    & #filter-colors:has([type="radio"]) label:hover .filter-swatch { filter: brightness(1.12); }
+    & #filter-colors input:focus-visible + .filter-swatch { outline: 3px solid #2f7de1; outline-offset: -5px; }
+
+    & .catalog-products-grid { grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px; }
+    & .catalog-product-card { position: relative; background: #fff; }
+    & .catalog-product-card:hover { background: #fff; }
+    & .catalog-card-head { position: absolute; z-index: 3; left: 0; right: 0; padding: 14px 18px; border: 0; font-size: 14px; font-weight: 700; pointer-events: none; }
+    & .catalog-card-index { display: none; }
+    & .catalog-product-image { height: 290px; padding: 34px 18px 10px; background: #dfe3e7; }
+    & .catalog-product-image.metal-color-enabled { background: linear-gradient(color-mix(in srgb, var(--ral) 58%, #fff), color-mix(in srgb, var(--ral) 84%, #fff)); transition: background .3s ease; }
+    & .catalog-product-image.metal-color-enabled::after { inset: 34px 18px 10px; }
+    & .catalog-product-image.metal-color-enabled img { filter: grayscale(1) contrast(var(--metal-contrast, 1)) brightness(var(--metal-light, 1)) drop-shadow(0 16px 14px rgba(0, 0, 0, .42)); }
+    &:not(.ral-light) .catalog-product-card:has(.metal-color-enabled) .catalog-product-article { color: #fff; }
+    & .catalog-product-info { padding: 14px 18px 18px; }
+    /* номер кольору, як на зразку */
+    & .catalog-product-card:has(.metal-color-enabled) .catalog-product-info::before { content: var(--ral-name); font-size: 14px; font-weight: 600; color: var(--soft); }
+    & .catalog-product-info h3 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+    & .catalog-product-info h3.is-long { font-size: 17px; line-height: 1.35; letter-spacing: 0; }
+    & .drawing { --draw: #fff; }
+    & .drawing .line { stroke: #fff; } & .drawing .dim { stroke: #fff; } & .drawing .ext { stroke: rgba(255, 255, 255, .5); }
+    & .drawing text { fill: #fff; stroke: color-mix(in srgb, var(--ral) 72%, #fff); }
+    &.ral-light .drawing .line, &.ral-light .drawing .dim { stroke: #17191e; } &.ral-light .drawing text { fill: #17191e; } &.ral-light .drawing .ext { stroke: rgba(0, 0, 0, .3); }
+}
+
+/* =====================================================
+   С3. ВЕЛИКА НАЗВА — марка профілю на всю картку
+===================================================== */
+.catalog-section[data-style="nazva"] {
+    --big: 'Sofia Sans Extra Condensed', 'Arial Narrow', Impact, sans-serif;
+
+    & .catalog-heading { margin-bottom: 26px; }
+    & .catalog-heading h2 { font: 800 clamp(56px, 7vw, 128px)/.86 var(--big); letter-spacing: -.01em; }
+    & .catalog-layout { grid-template-columns: 300px minmax(0, 1fr); gap: 54px; }
+    & .catalog-categories, & .catalog-filters { border: 0; background: none; }
+    & .category-button { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0 10px; min-height: 48px; border-bottom: 0; font: 800 32px/1 var(--big); color: #7b828a; }
+    & .category-button:hover { color: var(--ink); background: none; }
+    & .category-button.active { color: var(--accent); background: none; }
+    & .category-count { font: 700 20px/1 var(--big); }
+    & .filters-heading { padding: 14px 0; border-bottom: 0; border-top: 4px solid var(--ink); }
+    & .filters-heading h3 { font: 800 24px/1 var(--big); }
+    & .filter-group { padding: 0 0 20px; border: 0; }
+    & .catalog-search, & .catalog-sort select { border-width: 0 0 2px; padding-inline: 2px; background: none; }
+
+    & .catalog-products-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 46px 34px; }
+    & .catalog-product-card { position: relative; border-top: 4px solid var(--ink); }
+    & .catalog-product-card:hover { background: none; border-top-color: var(--accent); }
+    & .catalog-card-head { position: absolute; right: 0; top: 12px; padding: 0; border: 0; font-size: 14px; }
+    & .catalog-card-index { display: none; }
+    & .catalog-product-info { display: contents; }
+    & .catalog-product-info h3 { order: -1; padding-top: 12px; font: 800 clamp(84px, 7.4vw, 150px)/.8 var(--big); letter-spacing: -.015em; overflow-wrap: anywhere; }
+    & .cs-type { display: block; margin-bottom: 14px; font: 600 15px/1.2 var(--text); letter-spacing: 0; color: var(--soft); }
+    & .catalog-product-info h3:has(.cs-mark) .cs-mark { display: block; }
+    & .catalog-product-info h3.is-long { min-height: 118px; padding: 34px 0 0; font-size: 38px; line-height: .98; letter-spacing: 0; }
+    & .catalog-product-image { height: 270px; margin-top: -18px; padding: 0; }
+    & .catalog-product-image.metal-color-enabled::after { inset: 0; }
+    & .catalog-product-info h3.is-long ~ * { margin-top: 0; }
+    & .catalog-product-card:has(h3.is-long) .catalog-product-image { margin-top: 6px; }
+    & .catalog-specs { flex-direction: row; gap: 26px; margin: 4px 0 14px; }
+    & .catalog-specs > div { display: block; padding: 0; }
+    & .catalog-specs dt { font-size: 13px; }
+    & .catalog-specs dd { text-align: left; font-size: 16px; font-weight: 700; }
+    & .catalog-card-foot { padding: 0; }
+    & .catalog-product-price { font: 800 34px/1 var(--big); }
+    & .catalog-product-price.is-on-request { font: 700 24px/1 var(--big); }
+}
+
+/* =====================================================
+   С4. ПРАЙС — рядки, розміри один під одним
+===================================================== */
+.catalog-section[data-style="prais"] {
+    & .catalog-layout { grid-template-columns: 270px minmax(0, 1fr); gap: 46px; }
+    & .catalog-categories { border: 0; }
+    & .category-button { grid-template-columns: minmax(0, 1fr) auto; min-height: 50px; padding: 10px 14px; border: 0; font-size: 16px; font-weight: 700; border-radius: 0; }
+    & .category-button:hover { background: #eef0f2; }
+    & .category-button.active { background: var(--accent); }
+    & .catalog-filters { border: 0; border-top: 1px solid var(--line); }
+    & .filters-heading { padding: 16px 14px 4px; border: 0; }
+    & .filter-group { padding: 12px 14px; border: 0; }
+    & .catalog-search, & .catalog-sort select { border-color: #b9bfc6; }
+
+    & .catalog-products-grid { grid-template-columns: minmax(0, 1fr); border-top: 2px solid var(--ink); }
+    & .catalog-product-card { display: grid; grid-template-columns: 230px minmax(200px, 1.25fr) minmax(0, 2.2fr) auto; align-items: center; column-gap: 28px; border-bottom: 1px solid var(--line); }
+    & .catalog-product-card:hover { background: #f4f6f8; }
+    & .catalog-product-info { display: contents; }
+    & .catalog-card-head { grid-area: 1 / 2; align-self: end; padding: 0 0 2px; border: 0; font-size: 14px; }
+    & .catalog-card-index { display: none; }
+    & .catalog-product-image { grid-area: 1 / 1 / 3 / 2; height: 138px; padding: 6px; }
+    & .catalog-product-image.metal-color-enabled::after { inset: 6px; }
+    & .catalog-product-card:not(:has(.drawing)) .catalog-product-image, & .catalog-product-image { grid-row: 1 / 3; }
+    & .catalog-product-info h3 { grid-area: 2 / 2; align-self: start; font-size: 24px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+    & .catalog-product-info h3.is-long { font-size: 17px; line-height: 1.35; letter-spacing: 0; }
+    & .cs-type { display: block; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--soft); }
+    & .catalog-specs { grid-area: 1 / 3 / 3 / 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    & .catalog-specs > div { display: block; padding: 0; }
+    & .catalog-specs dt { font-size: 13px; }
+    & .catalog-specs dd { text-align: left; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    & .catalog-card-foot { grid-area: 1 / 4 / 3 / 5; flex-wrap: nowrap; gap: 24px; margin: 0; padding: 0 6px 0 0; }
+    & .catalog-product-price { width: 150px; text-align: right; font-variant-numeric: tabular-nums; }
+    & .catalog-product-price:not(.is-on-request) { font-size: 20px; }
+    /* у рядку креслення замале, лишаємо фото */
+    & .drawing, & .drawing-toggle { display: none; }
+    & .show-drawing > img, & .show-drawing.metal-color-enabled::after { opacity: 1; }
+    & .has-drawing.catalog-product-image { height: 138px; padding: 6px; }
+}
+
+/* =====================================================
+   С5. ВЕЛИКИЙ ПОКАЗ — список і один товар на весь екран
+===================================================== */
+.catalog-section[data-style="pokaz"] {
+    & .catalog-results { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 0 46px; align-items: start; }
+    & .catalog-toolbar { grid-column: 1 / -1; }
+    & .catalog-results-heading { grid-column: 1 / -1; }
+    & .catalog-search, & .catalog-sort select { border-color: #b9bfc6; }
+    & .cs-list { display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
+    & .cs-list button { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 52px; padding: 8px 12px 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: 700 17px/1.25 var(--text); text-align: left; cursor: pointer; }
+    & .cs-list button span:last-child { flex: 0 0 auto; font-size: 14px; font-weight: 600; color: var(--soft); }
+    & .cs-list button:hover { color: var(--accent); }
+    & .cs-list button[aria-pressed="true"] { padding-left: 14px; background: var(--ink); color: #fff; }
+    & .cs-list button[aria-pressed="true"] span:last-child { color: #fff; }
+
+    & .catalog-products-grid { display: block; position: sticky; top: 20px; }
+    & .catalog-product-card { display: none; }
+    & .catalog-product-card.is-active { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 0 40px; padding: 26px 34px 30px; background: linear-gradient(#f3f5f7, #e6e9ed); }
+    & .catalog-card-head { grid-column: 1 / -1; justify-content: flex-end; padding: 0; border: 0; font-size: 15px; }
+    & .catalog-card-index { display: none; }
+    & .catalog-product-image { grid-area: 3 / 1; height: 270px; padding: 0; }
+    & .catalog-product-image:not(.has-drawing):not(.cs-photo) { display: none; }
+    & .catalog-product-image.cs-photo { grid-area: 2 / 1; height: clamp(300px, 21vw, 500px); padding: 0; }
+    & .cs-photo { overflow: visible; } & .cs-photo.metal-color-enabled::after { inset: 0; }
+    & .cs-photo img { transform: none !important; }
+    & .cs-photo.metal-color-enabled img { filter: grayscale(1) contrast(var(--metal-contrast, 1)) brightness(var(--metal-light, 1)) drop-shadow(0 22px 20px rgba(20, 26, 33, .28)); }
+    /* креслення показане завжди */
+    & .has-drawing > img, & .has-drawing.metal-color-enabled::after, & .drawing-toggle { display: none; }
+    & .has-drawing .drawing { opacity: 1; height: 100%; font-family: var(--text); font-size: 14px; }
+    & .has-drawing .line { stroke-dashoffset: 0; } & .has-drawing .dims { opacity: 1; }
+    & .drawing text { stroke: #e9ecef; }
+    & .catalog-product-info { grid-area: 2 / 2 / 4 / 3; justify-content: center; gap: 22px; padding: 0; }
+    & .catalog-product-info h3 { font-size: clamp(38px, 3vw, 60px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+    & .catalog-product-info h3.is-long { font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+    & .cs-type { display: block; margin-bottom: 6px; font-size: 18px; font-weight: 600; letter-spacing: 0; color: var(--soft); }
+    & .catalog-specs > div { padding: 10px 0; border-bottom: 1px solid #cbd0d6; font-size: 16px; }
+    & .catalog-card-foot { flex-direction: column; align-items: stretch; gap: 16px; margin: 0; }
+    & .catalog-product-price { font-size: 28px; } & .catalog-product-price.is-on-request { font-size: 20px; }
+    & .catalog-request { justify-content: center; height: 54px; background: var(--accent); border-color: var(--accent); font-size: 17px; }
+    & .catalog-request:hover { background: var(--ink); border-color: var(--ink); }
+    & .catalog-pagination { grid-column: 1; justify-content: flex-start; margin-top: 16px; }
+}
+
+/* =====================================================
+   С6. ПОЛИЦЯ — товари стоять на суцільній хвилі профнастилу
+===================================================== */
+.catalog-section[data-style="polytsia"] {
+    background: linear-gradient(#e4e8ec, #f2f4f6 520px);
+    --line: #c3cad1;
+
+    & .catalog-search, & .catalog-sort select { border-color: #aeb6be; }
+    & .catalog-products-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); row-gap: 54px; }
+    & .catalog-product-card, & .catalog-product-card:hover { position: relative; background: none; }
+    & .catalog-card-head { position: absolute; z-index: 2; left: 22px; right: 22px; top: 0; padding: 0; border: 0; font-size: 14px; }
+    & .catalog-card-index { display: none; }
+    & .catalog-product-image { position: relative; height: 246px; padding: 26px 20px 0; overflow: visible; }
+    & .catalog-product-image img { height: calc(100% + 46px); margin-bottom: -46px; object-fit: contain; object-position: 50% 100%; align-self: flex-start; }
+    & .catalog-product-image.metal-color-enabled { overflow: visible; }
+    & .catalog-product-image.metal-color-enabled::after { inset: 26px 20px -46px; -webkit-mask-position: 50% 100%; mask-position: 50% 100%; }
+    & .catalog-product-image:not(.metal-color-enabled) img { height: 100%; margin: 0; padding: 14px 0 18px; }
+    & .catalog-product-card:hover .catalog-product-image img { transform: none; }
+    /* сама полиця: торець листа, тягнеться через увесь ряд */
+    & .catalog-product-image::before { content: ""; position: absolute; left: 0; right: 0; bottom: -21px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 26' preserveAspectRatio='none'%3E%3Cpath d='M0 3H20L30 23H70L80 3H100' fill='none' stroke='%232b3036' stroke-width='4.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / calc(100% / 6) 100% repeat-x; }
+    & .catalog-product-info { padding: 40px 22px 0; gap: 12px; }
+    & .catalog-product-info h3 { font-size: 24px; font-weight: 800; letter-spacing: -.015em; }
+    & .catalog-product-info h3.is-long { font-size: 17px; line-height: 1.35; letter-spacing: 0; min-height: 46px; }
+    & .drawing text { stroke: #e9edf0; }
+    & .drawing { top: -14px; height: 100%; }
+    & .catalog-request { background: none; color: var(--ink); border-width: 2px; }
+    & .catalog-request:hover { background: var(--accent); color: #fff; }
+}
+
+/* =====================================================
+   С7. ТЕМНА ПАНЕЛЬ — графітове меню від краю екрана
+===================================================== */
+.catalog-section[data-style="panel"] {
+    --side: 300px;
+    --edge: calc((100% - min(1760px, 100% - 80px)) / 2 + var(--side));
+    padding: 0;
+    background: linear-gradient(90deg, #1c2025 0 var(--edge), #fff var(--edge));
+
+    & .container { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    & .catalog-heading { grid-area: 1 / 2; margin: 0; padding: 50px 0 26px 54px; }
+    & .catalog-layout { display: contents; }
+    & .catalog-sidebar { grid-area: 1 / 1 / 3 / 2; gap: 26px; padding: 50px 30px 60px 0; color: #e8ebee; position: sticky; top: 0; align-self: start; }
+    & .catalog-results { grid-area: 2 / 2; padding: 0 0 90px 54px; }
+    & .catalog-categories, & .catalog-filters { border: 0; background: none; }
+    & .category-button { grid-template-columns: minmax(0, 1fr) auto; min-height: 54px; padding: 10px 14px 10px 0; border: 0; color: #b9c0c8; font-size: 18px; font-weight: 700; }
+    & .category-button:hover { background: none; color: #fff; }
+    & .category-button.active { background: #c83232; color: #fff; padding-left: 16px; }
+    & .filters-heading { padding: 0 0 6px; border: 0; }
+    & .filters-heading button { color: #ff9195; }
+    & .filter-group { padding: 14px 0; border-bottom: 0; }
+    & .filter-group h4 { color: #aab2bb; }
+    & .filter-options label { color: #e8ebee; }
+    /* кольори сіткою, назва вибраного знизу */
+    & #filter-colors:has([type="radio"]) { display: grid; grid-template-columns: repeat(5, 40px); gap: 12px; }
+    & #filter-colors:has([type="radio"]) label > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & #filter-colors:has([type="radio"]) .filter-swatch { width: 38px; height: 38px; margin: 0; border-color: rgba(255, 255, 255, .28); box-shadow: none; }
+    & #filter-colors:has([type="radio"]) input:checked + .filter-swatch { box-shadow: 0 0 0 3px #1c2025, 0 0 0 6px #fff; }
+    & #filter-colors:has([type="radio"])::after { content: "Вибрано " var(--ral-name); grid-column: 1 / -1; font-size: 15px; font-weight: 700; }
+    & .filter-swatch { border-color: rgba(255, 255, 255, .28); box-shadow: none; }
+
+    & .catalog-search, & .catalog-sort select { border-color: #b9bfc6; }
+    & .catalog-products-grid { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1px; background: var(--line); border: solid var(--line); border-width: 1px 0; overflow: hidden; }
+    & .catalog-product-card { background: #fff; box-shadow: 0 0 0 1px var(--line); }
+    & .catalog-product-card:hover { background: #f6f7f9; }
+    & .catalog-card-head { padding: 16px 20px 0; border: 0; font-size: 14px; }
+    & .catalog-card-index { display: none; }
+    & .catalog-product-image { height: 240px; padding: 10px 16px; }
+    & .catalog-product-image.metal-color-enabled::after { inset: 10px 16px; }
+    & .catalog-product-info { padding: 0 20px 22px; }
+    & .catalog-product-info h3 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+    & .catalog-product-info h3.is-long { font-size: 17px; line-height: 1.35; letter-spacing: 0; }
+}
+
+/* =====================================================
+   ВУЖЧІ ЕКРАНИ
+===================================================== */
+@media (max-width: 1240px) {
+    .catalog-section[data-style] { --wide: calc(100% - 40px); }
+    .catalog-section[data-style="shyrokyi"] .catalog-layout { grid-template-columns: 250px minmax(0, 1fr); gap: 22px; }
+    .catalog-section[data-style="shyrokyi"] .catalog-products-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .catalog-section[data-style="nazva"] .catalog-layout { grid-template-columns: 230px minmax(0, 1fr); gap: 30px; }
+    .catalog-section[data-style="nazva"] .catalog-products-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .catalog-section[data-style="prais"] {
+        & .catalog-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 24px; }
+        & .catalog-product-card { grid-template-columns: 170px minmax(0, 1fr) auto; column-gap: 20px; padding: 14px 0; }
+        & .catalog-product-image, & .has-drawing.catalog-product-image { grid-row: 1 / 4; height: 120px; }
+        & .catalog-specs { grid-area: 3 / 2 / 4 / 4; margin-top: 10px; } & .catalog-specs dd { font-size: 16px; }
+        & .catalog-card-foot { grid-area: 1 / 3 / 3 / 4; }
+        & .catalog-product-price { width: auto; }
+    }
+    .catalog-section[data-style="pokaz"] {
+        & .catalog-results { grid-template-columns: 260px minmax(0, 1fr); gap: 0 26px; }
+        & .catalog-product-card.is-active { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 24px 26px; }
+        & .catalog-product-info { grid-area: auto; }
+        & .catalog-card-foot { flex-direction: row; align-items: center; }
+    }
+    .catalog-section[data-style="panel"] {
+        --side: 250px;
+        --edge: calc(20px + var(--side));
+        & .catalog-heading { padding-left: 30px; } & .catalog-results { padding-left: 30px; } & .catalog-sidebar { padding-right: 20px; }
+        & .catalog-products-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+        & #filter-colors:has([type="radio"]) { grid-template-columns: repeat(5, 38px); gap: 10px; }
+    }
+}
+
+@media (max-width: 760px) {
+    .catalog-section[data-style] {
+        --wide: calc(100% - 28px);
+        & .catalog-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+        & .catalog-products-grid { grid-template-columns: minmax(0, 1fr); }
+        & .catalog-sidebar { position: static; }
+        & .catalog-stats { width: auto; gap: 6px 14px; justify-content: start; } & .catalog-stats dt { white-space: nowrap; }
+    }
+    .catalog-section[data-style="shyrokyi"] .catalog-stats { width: 100%; gap: 0; }
+    .catalog-section:is([data-style="zrazky"], [data-style="pokaz"], [data-style="polytsia"]) {
+        & .catalog-categories { gap: 8px 22px; } & .category-button { font-size: 17px; }
+    }
+    .catalog-section[data-style="zrazky"] {
+        & #filter-colors:has([type="radio"]) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        & #filter-colors:has([type="radio"]) label, & #filter-colors:has([type="radio"]) label:has(input:checked) { height: 64px; padding: 0 0 7px 8px; font-size: 12px; }
+        & #filter-colors:has([type="radio"]) label:has(input:checked)::before { right: 8px; top: 9px; width: 13px; height: 6px; }
+    }
+    .catalog-section[data-style="nazva"] .catalog-product-info h3:not(.is-long) { font-size: 27vw; }
+    .catalog-section:is([data-style="nazva"], [data-style="prais"], [data-style="panel"]) .filter-options { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; max-height: none; }
+    .catalog-section[data-style="prais"] {
+        & .catalog-product-card { grid-template-columns: 118px minmax(0, 1fr); column-gap: 14px; }
+        & .catalog-product-image, & .has-drawing.catalog-product-image { height: 92px; padding: 0; }
+        & .catalog-product-image.metal-color-enabled::after { inset: 0; }
+        & .catalog-product-image, & .has-drawing.catalog-product-image { grid-row: 1 / 3; }
+        & .catalog-specs { grid-area: 3 / 1 / 4 / 3; gap: 10px; }
+        & .catalog-card-foot { grid-area: 4 / 1 / 5 / 3; margin-top: 12px; }
+    }
+    .catalog-section[data-style="pokaz"] {
+        & .catalog-results { display: flex; flex-direction: column; align-items: stretch; }
+        & .catalog-products-grid { position: static; order: 1; margin-bottom: 18px; } & .cs-list { order: 2; } & .catalog-pagination { order: 3; }
+        & .catalog-product-card.is-active { padding: 16px 16px 20px; } & .catalog-product-image.cs-photo { height: 220px; } & .catalog-product-image { height: 230px; }
+        & .has-drawing .drawing { font-size: 12px; }
+    }
+    .catalog-section[data-style="polytsia"] .catalog-product-image { height: 196px; }
+    .catalog-section:not([data-style="shyrokyi"])[data-style] .catalog-stats dt { font-size: 13px; }
+    .catalog-section[data-style="panel"] {
+        background: #fff;
+        & .container { display: block; }
+        & .catalog-sidebar { margin: 0 -14px; padding: 26px 14px; background: #1c2025; }
+        & .catalog-heading { padding: 34px 0 22px; } & .catalog-results { padding: 24px 0 60px; }
+        & #filter-colors:has([type="radio"]) { grid-template-columns: repeat(5, 40px); }
+    }
+}
+@media (prefers-reduced-motion: reduce) { .catalog-section[data-style] * { transition: none !important; } }

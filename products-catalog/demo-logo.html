@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ДЕМО: живий логотип — ПрофМетДах</title>
+    <meta name="robots" content="noindex">
+
+    <meta name="description" content="Каталог продукції ПрофМетДах: металочерепиця, покрівельний профнастил, фасадні рішення та комплектуючі.">
+
+    <meta name="theme-color" content="#17191e">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Шрифти технічного стилю каталогу -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="products-catalog.css">
+    <link rel="stylesheet" href="../mobile-fixes.css">
+    <link rel="stylesheet" href="product-drawings.css">
+    <link rel="stylesheet" href="menu-wave.css">
+    <link rel="stylesheet" href="logo-fx.css">
+</head>
+
+<body>
+
+    <!-- ШАПКА САЙТУ -->
+
+   
+<header class="header" id="header">
+
+    <div class="container header-container">
+
+        <!-- LOGO -->
+        <a href="../index.html#home" class="logo">
+            <div class="logo-animation">
+
+                <img class="logo-base"
+                     src="../images/logo-animation/logo-base.png"
+                     alt="ПрофМетДах">
+
+                <img class="roof-piece roof-dark"
+                     src="../images/logo-animation/roof-dark.png"
+                     alt="">
+
+                <img class="roof-piece roof-gray"
+                     src="../images/logo-animation/roof-gray.png"
+                     alt="">
+
+                <img class="roof-piece roof-red"
+                     src="../images/logo-animation/roof-red.png"
+                     alt="">
+
+            </div>
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation" id="navigation">
+
+            <a href="../index.html#products">Каталог</a>
+
+            <a href="../index.html#advantages">Переваги</a>
+
+            <a href="../index.html#about">Про компанію</a>
+
+            <a href="../index.html#production">Виробництво</a>
+
+             <a href="../index.html#installation">Послуги</a>
+
+            <a href="../index.html#faq">FAQ</a>
+
+            <a href="../index.html#contacts">Контакти</a>
+
+            <div class="nav-dropdown">
+
+                <a href="../geometry.html" class="nav-dropdown-title">
+                    Документації
+                </a>
+
+                <div class="nav-dropdown-menu">
+                    <a href="../about.html">Про компанію</a>
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Відкрити меню"
+            aria-expanded="false"
+            type="button">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+    <main class="catalog-page">
+
+        <!-- ВСТУП -->
+
+        <section class="catalog-intro">
+            <div class="container"> 
+
+                <nav class="intro-crumbs" aria-label="Ви тут">
+                    <a href="../index.html">Головна</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Каталог</span>
+                </nav>
+
+                <h1>Каталог <span>продукції</span></h1>
+
+                <div class="intro-line" aria-hidden="true"></div>
+
+                <p>
+                    Покрівельні та фасадні матеріали для надійного
+                    захисту й сучасного вигляду вашої будівлі.
+                </p>
+
+
+            </div>
+        </section>
+
+
+        <!-- КАТАЛОГ (технічний стиль) -->
+
+        <section class="catalog-section">
+            <div class="container">
+
+                <div class="catalog-heading">
+                    <div>
+                        <span class="catalog-index">01 / Каталог</span>
+                        <h2>Наша продукція</h2>
+                        <p>Оберіть категорію та знайдіть потрібний товар.</p>
+                    </div>
+
+                    <dl class="catalog-stats">
+                        <div>
+                            <dt>Категорій</dt>
+                            <dd id="stat-categories">4</dd>
+                        </div>
+                        <div>
+                            <dt>Позицій</dt>
+                            <dd id="stat-products">—</dd>
+                        </div>
+                        <div>
+                            <dt>Кольорів RAL</dt>
+                            <dd id="stat-colors">—</dd>
+                        </div>
+                    </dl>
+                </div>
+
+
+                <div class="catalog-layout">
+
+                    <!-- ЛІВА ПАНЕЛЬ: КАТЕГОРІЇ ТА ФІЛЬТРИ -->
+
+                    <aside class="catalog-sidebar">
+
+                        <nav class="catalog-categories" aria-label="Категорії продукції">
+
+                            <div class="catalog-panel-title">Категорії</div>
+
+                            <button class="category-button active" type="button" data-category="metal-tile">
+                                <span class="category-num">1</span>
+                                <span class="category-name">Металочерепиця</span>
+                                <span class="category-count" data-count-for="metal-tile"></span>
+                            </button>
+
+                            <button class="category-button" type="button" data-category="profnastil">
+                                <span class="category-num">2</span>
+                                <span class="category-name">Покрівельний профнастил</span>
+                                <span class="category-count" data-count-for="profnastil"></span>
+                            </button>
+
+                            <button class="category-button" type="button" data-category="facade">
+                                <span class="category-num">3</span>
+                                <span class="category-name">Фасадні рішення</span>
+                                <span class="category-count" data-count-for="facade"></span>
+                            </button>
+
+                            <button class="category-button" type="button" data-category="accessories">
+                                <span class="category-num">4</span>
+                                <span class="category-name">Комплектуючі</span>
+                                <span class="category-count" data-count-for="accessories"></span>
+                            </button>
+
+                        </nav>
+
+
+                        <div class="catalog-filters">
+
+                            <div class="filters-heading">
+                                <h3>Фільтри</h3>
+
+                                <button type="button" id="reset-filters">
+                                    Очистити
+                                </button>
+                            </div>
+
+
+                            <!-- ТИП ТОВАРУ (показується, коли в категорії є кілька типів) -->
+
+                            <div class="filter-group">
+                                <h4>Тип товару</h4>
+                                <div id="filter-group" class="filter-options">
+                                    <!-- Типи товарів будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+
+                            <!-- КОЛІР RAL -->
+
+                            <div class="filter-group">
+                                <h4>Колір RAL</h4>
+                                <div id="filter-colors" class="filter-options">
+                                    <!-- Варіанти кольорів будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+
+                            <!-- ТОВЩИНА МЕТАЛУ -->
+
+                            <div class="filter-group">
+                                <h4>Товщина металу</h4>
+                                <div id="filter-thickness" class="filter-options">
+                                    <!-- Варіанти товщини будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+
+                            <!-- ТИП ПОКРИТТЯ -->
+
+                            <div class="filter-group">
+                                <h4>Тип покриття</h4>
+                                <div id="filter-coating" class="filter-options">
+                                    <!-- Варіанти покриття будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+
+                            <!-- ВИРОБНИК СТАЛІ -->
+
+                            <div class="filter-group">
+                                <h4>Виробник сталі</h4>
+                                <div id="filter-manufacturer" class="filter-options">
+                                    <!-- Варіанти виробників будуть додані через JavaScript -->
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+
+                    <!-- ПРАВА ЧАСТИНА: ПОШУК, СОРТУВАННЯ, ТОВАРИ -->
+
+                    <div class="catalog-results">
+
+                        <div class="catalog-toolbar">
+
+                            <div class="catalog-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input
+                                    type="search"
+                                    id="catalog-search"
+                                    placeholder="Пошук за назвою або артикулом..."
+                                    aria-label="Пошук товарів">
+                            </div>
+
+                            <div class="catalog-sort">
+                                <label for="catalog-sort">Сортування:</label>
+
+                                <select id="catalog-sort">
+                                    <option value="default">За замовчуванням</option>
+                                    <option value="price-asc">Від дешевших</option>
+                                    <option value="price-desc">Від дорожчих</option>
+                                    <option value="name-asc">За назвою</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="catalog-results-heading">
+                            <p id="catalog-results-count">
+                                Завантаження товарів...
+                            </p>
+                        </div>
+
+
+                        <!-- СЮДИ JAVASCRIPT ДОДАВАТИМЕ КАРТКИ ТОВАРІВ -->
+
+                        <div class="catalog-products-grid" id="catalog-products">
+                            <p class="catalog-loading">
+                                Завантаження каталогу...
+                            </p>
+                        </div>
+
+
+                        <!-- ПАГІНАЦІЯ -->
+
+                        <div class="catalog-pagination" id="catalog-pagination">
+                            <!-- Кнопки сторінок будуть додані через JavaScript -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПІДВАЛ -->
+
+    <footer>
+        <div class="container">
+            <p>© ПрофМетДах. Усі права захищені.</p>
+        </div>
+    </footer>
+
+
+    <!-- ФАЙЛИ КАТАЛОГУ -->
+
+    <script src="products-data.js"></script>
+    <script src="products-catalog.js"></script>
+    <script src="product-drawings.js"></script>
+    <script src="menu-wave.js"></script>
+    <script src="logo-fx.js"></script>
+
+
+<script src="../menu.js"></script>
+
+<!-- лише для демо -->
+<style>
+    .dm { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9300; padding: 12px 18px 14px; background: #17191e; color: #fff; font: 500 15px/1.4 Manrope, sans-serif; box-shadow: 0 -8px 26px rgba(0, 0, 0, .28); }
+    .dm p { min-height: 22px; margin: 0 0 9px; } .dm b { color: #ff7c80; font-weight: 800; }
+    .dm-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } .dm-row + .dm-row { margin-top: 6px; } .dm-row span { flex: 0 0 auto; min-width: 104px; align-self: center; padding: 0 6px 0 2px; color: #b9c0c8; font-weight: 700; font-size: 14px; } .dm-row button + span { padding-left: 18px; }
+    .dm button { flex: 0 0 auto; min-height: 44px; padding: 0 15px; border: 1px solid #4a515a; background: #22262c; color: #fff; font: 700 14px Manrope, sans-serif; white-space: nowrap; cursor: pointer; }
+    .dm button:hover { border-color: #fff; } .dm button[aria-pressed="true"] { background: #fff; color: #17191e; border-color: #fff; } .dm .again { background: #c83232; border-color: #c83232; } .dm button:focus-visible { outline: 3px solid #6aa9ff; outline-offset: 2px; }
+    @media (max-width: 700px) { .dm p { font-size: 13px; } }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const L = [["hvylia", "Хвиля", "по логотипу пробігає хвиля профнастилу"], ["zbyraietsia", "Дах збирається", "частини даху розходяться й стають на місце"], ["kran", "Кран", "гак забирає червоний дах і ставить назад"], ["vikno", "Світло у вікні", "у вікні вмикається світло, над дахом іде дим"], ["vidblysk", "Відблиск", "по металу пробігає світло"], ["profil", "Лист", "логотип стискається в лист, той гнеться в три профілі й знову стає логотипом"], ["doshch", "Дощ", "краплі падають на дах і стікають"], ["snih", "Сніг", "сніг лягає на дах і букви, потім з'їжджає"], ["kolory", "Кольори", "дах і букви перефарбовуються: зелений, синій, коричневий, графіт, червоний"], ["samoriz", "Саморіз", "саморіз закручується в коник даху"], ["girlanda", "Гірлянда", "на дах і букви чіпляється новорічна гірлянда й блимає"], ["maister", "Майстер", "майстер вилазить на дах, стукає молотком і спускається"], ["vantazhivka", "Вантажівка", "букви заїжджають у будинок, а вантажівка привозить їх назад"], ["rulon", "Рулон", "рулон металу змотує логотип і розкочує його назад"], ["bukvy", "Букви", "букви падають і по одній стають на місце"], ["kreslennia", "Креслення", "логотип стає кресленням з розмірами, потім знову кольоровий"], ["neon", "Неон", "логотип вмикається, як неонова вивіска"], ["den", "День і ніч", "сонце проходить над дахом, настає ніч, у вікні світло"], ["lysty", "Листи", "логотип перегортається в стіну з профнастилу й назад"], ["ptashka", "Пташка", "пташка сідає на дах, оглядається й летить далі"], ["kit", "Кіт", "кіт вилазить на дах, сидить, потім іде по буквах"], ["pryvit", "Привіт", "будинок оживає, дивиться навколо й вітається дахом, як капелюхом"], ["nlo", "Тарілка", "літаюча тарілка краде дах, а потім повертає"], ["raketa", "Ракета", "будинок злітає, як ракета, і сідає назад"], ["miach", "М'яч", "м'яч скаче по даху й по буквах"], ["leleka", "Лелека", "лелека прилітає в гніздо на даху, клекоче й летить далі"], ["montazh", "Монтаж даху", "дах монтується шарами: крокви, плівка, решетування, листи"], ["rozdily", "Розділи", "замість букв по черзі з'являються розділи каталогу, а дах показує матеріал"], ["nakryttia", "Дах від дощу", "іде дощ, і дах виростає над буквами"], ["tovary", "Товари", "букви крутяться, як барабани, з товарами каталогу"], ["lupa", "Лупа", "лупа шукає по логотипу"], ["byrka", "Бирка", "поруч опускається бирка «Каталог», на звороті кількість товарів"], ["knyha", "Книжка", "каталог відкривається, як книжка, і гортається"], ["poshuk", "Пошук", "букви стають рядком пошуку, він знаходить товари"], ["konveier", "Конвеєр", "з будинку, як із заводу, їде конвеєр із товарами"], ["kartky", "Картки", "букви перевертаються на картки з товарами"], ["viialo", "Віяло RAL", "розкривається віяло кольорів, і дах міряє кожен"], ["vizok", "Візок", "товари вилітають із будинку й складаються у візок"], ["shtrykh", "Штрихкод", "сканер зчитує етикетку й показує товар"], ["profili", "Профілі", "справжні профілі з каталогу по черзі, від 7 до 92 мм"], ["navantazhuvach", "Навантажувач", "навантажувач складає пачки листів біля логотипа"], ["sortuvannia", "Сортування", "букви сортуються, як товари: А–Я, потім Я–А"]], bar = document.createElement("div"); let now = 0, gap = 5;
+    bar.className = "dm"; bar.innerHTML = '<p aria-live="polite"></p><div class="dm-row"><span>Каталог</span></div><div class="dm-row"><span>Прикольні</span></div><div class="dm-row"><span>Дах і каталог</span></div><div class="dm-row"><span>Попередні</span></div><div class="dm-row"><button class="again" type="button">Показати зараз</button><span>Повторювати раз на</span></div>'; document.body.append(bar);
+    const [cat, fun, roofRow, old, tune] = bar.querySelectorAll(".dm-row"), OLD = 20, tabs = [];
+    const show = i => { now = i; const [k, name, hint] = L[i]; tabs.forEach((b, j) => b.setAttribute("aria-pressed", j === i)); const l = tabs[i], list = l.parentNode; list.scrollLeft = l.offsetLeft - list.clientWidth / 2 + l.offsetWidth / 2; bar.querySelector("p").innerHTML = `<b>Л${i + 1} ${name}.</b> ${hint[0].toUpperCase() + hint.slice(1)}. Дивись на логотип зверху.`; history.replaceState(null, "", "#l" + (i + 1)); window.scrollTo({ top: 0, behavior: "smooth" }); window.logoFx.start(k, gap); };
+    L.forEach(([, name], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = `Л${i + 1} ${name}`; b.addEventListener("click", () => show(i)); tabs.push(b); (i < OLD ? old : i < OLD + 6 ? fun : i < OLD + 12 ? roofRow : cat).append(b); });
+    [5, 10, 20].forEach(s => { const b = document.createElement("button"); b.type = "button"; b.textContent = s + " с"; b.setAttribute("aria-pressed", s === gap); b.addEventListener("click", () => { gap = s; tune.querySelectorAll(".gap").forEach(x => x.setAttribute("aria-pressed", x === b)); window.logoFx.start(L[now][0], gap); }); b.className = "gap"; tune.append(b); });
+    bar.querySelector(".again").addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.logoFx.start(L[now][0], gap); window.logoFx.play(L[now][0]); });
+    // світлі букви: темне в логотипі робимо світлим, червоне не чіпаємо
+    const word = document.createElement("span"), light = document.createElement("button"); word.textContent = "Логотип"; light.type = "button"; light.textContent = "Світлі букви"; light.setAttribute("aria-pressed", "false"); tune.append(word, light);
+    const imgs = [...document.querySelectorAll(".header .logo-animation img")], dark = imgs.map(i => i.src), tone = ["#e6ebf0", "#b4bec7", "#8d98a2", null]; let pale = null;
+    light.addEventListener("click", async () => {
+        const on = light.getAttribute("aria-pressed") !== "true"; light.setAttribute("aria-pressed", on);
+        if (on && !pale) pale = await Promise.all(imgs.map(async (im, n) => { if (!tone[n]) return im.src; const c = document.createElement("canvas"), g = c.getContext("2d"); c.width = im.naturalWidth; c.height = im.naturalHeight; g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height), q = d.data, [r, a, b] = [1, 3, 5].map(k => parseInt(tone[n].slice(k, k + 2), 16)); for (let j = 0; j < q.length; j += 4) if (q[j + 3] && q[j] < q[j + 1] * 1.6) { q[j] = r; q[j + 1] = a; q[j + 2] = b; } g.putImageData(d, 0, 0); return c.toDataURL(); }));
+        imgs.forEach((im, n) => { im.src = on ? pale[n] : dark[n]; }); await Promise.all(imgs.map(i => i.decode().catch(() => 0))); await window.logoFx.reload(); window.logoFx.start(L[now][0], gap);
+    });
+    addEventListener("load", () => { document.body.style.paddingBottom = bar.offsetHeight + "px"; show((+(location.hash.match(/l(\d+)/) || [, 33])[1] - 1) % L.length); });
+});
+</script>
+</body>
+</html>

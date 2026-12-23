@@ -1,0 +1,46 @@
+/* =====================================================
+   ПРОФІЛЬ У МЕНЮ КАТЕГОРІЙ (М1–М18), демо
+   Малює menu-profile.js, вигляд вмикає data-menu на .catalog-section
+===================================================== */
+.mp, .mp-sheet { position: absolute; left: 0; top: 0; pointer-events: none; display: none; }
+.catalog-section[data-menu] {
+    & .catalog-categories { position: relative; isolation: isolate; }
+    & .mp { display: block; width: 100%; height: 100%; overflow: visible; z-index: 0; }
+    & .category-button { position: relative; z-index: 1; background: none; transition: color .25s, padding .4s cubic-bezier(.2, .8, .2, 1); }
+    & .category-button:hover { background: none; }
+    & .category-button:last-of-type { border-bottom: 0; }
+    & .mp path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    & .mp .plate { fill: #1b1d1f; } & .mp .edge { stroke: #c83232; stroke-width: 4; } & .mp .line { stroke: #c83232; stroke-width: 4; } & .mp .faint { stroke: #c9cdd1; stroke-width: 2; }
+    & .mp .strip { fill: #c83232; } & .mp .tint { fill: #f0f1f3; } & .mp .soft { fill: #f0f1f3; } & .mp .pack { stroke-width: 4; }
+    & .mp .red { fill: #c83232; } & .mp .ink { stroke: #1b1d1f; stroke-width: 4; } & .mp .rim { stroke-width: 4; } & .mp .gap { stroke: #fff; stroke-width: 2.5; } & .mp .fat { stroke-width: 6; }
+    & .mp .steel { fill: url(#mp-steel); stroke: #4d555c; stroke-width: .8; filter: drop-shadow(0 5px 4px rgba(20, 26, 33, .38)); } & .mp .paper { fill: #fff; } & .mp .none { display: none; }
+    & .mp .frame { stroke: #1b1d1f; stroke-width: 1.2; } & .mp .bend { stroke: #c83232; stroke-width: 5; }
+    & .mp .flat { fill: #8b949c; } & .mp .wheel { fill: #c83232; stroke: #17191e; stroke-width: 2; } & .mp .spoke { stroke: #fff; stroke-width: 2; }
+    & .ghost { opacity: .16; } & .ghost .frame { display: none; }
+}
+/* текст вибраної категорії */
+.catalog-section:is([data-menu="kray"], [data-menu^="nyz"], [data-menu="prokat"], [data-menu="lyst"]) .category-button.active { color: #fff; }
+.catalog-section:is([data-menu="liniia"], [data-menu="riadky"], [data-menu="pachka"], [data-menu="ramka"], [data-menu="zliva"], [data-menu="nyz-svitla"]) .category-button.active { color: #1b1d1f; font-weight: 700; & .category-num, & .category-count { color: #c83232; opacity: 1; font-weight: 600; } }
+
+.catalog-section:is([data-menu="kray"], [data-menu="lyst"], [data-menu="prokat"]) .category-button.active { border-bottom-color: transparent; }
+
+/* М2: хвиля заходить на рядок нижче, тож лінія між рядками не потрібна */
+[data-menu^="nyz"]:not([data-menu="nyz-blok"]) .category-button { border-bottom-color: transparent; }
+/* М10–М18 */
+[data-menu^="nyz-"] .category-button.active .category-num { opacity: 1; }
+[data-menu="nyz-ral"] .mp-dark .category-button.active { color: #17191e; }
+[data-menu="nyz-dva"] .category-button { min-height: 68px; padding-block: 12px 20px; }
+[data-menu="nyz-velyka"] .category-button { min-height: 74px; padding-block: 10px 22px; }
+[data-menu="nyz-blok"] { & .catalog-categories { border-bottom-color: transparent; margin-bottom: 14px; } & .mp { z-index: 0; } & .category-button.active { border-bottom-color: transparent; } }
+/* М3, М5: місце під лінію */
+.catalog-section:is([data-menu="liniia"], [data-menu="riadky"]) .category-button { min-height: 66px; padding-bottom: 24px; }
+[data-menu="liniia"] .category-button { border-bottom-color: transparent; }
+/* М4 */
+[data-menu="lyst"] { & .mp-sheet { display: block; z-index: 0; filter: drop-shadow(0 5px 5px rgba(20, 26, 33, .32)); } & .category-button.active { text-shadow: 0 1px 3px rgba(0, 0, 0, .6); & .category-num { opacity: 1; } } & .mp-dark .category-button.active { color: #17191e; text-shadow: 0 1px 2px #fff; } }
+/* М7: вибраний рядок розкривається */
+[data-menu="pachka"] .category-button.active { padding-bottom: 66px; }
+/* М8: права лінія рамки малюється окремо */
+[data-menu="ramka"] .catalog-categories { border-right-color: transparent; }
+/* М9 */
+[data-menu="zliva"] .category-button.active { padding-left: 25px; padding-right: 14px; gap: 8px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .catalog-section[data-menu] .category-button { transition: none; } }
