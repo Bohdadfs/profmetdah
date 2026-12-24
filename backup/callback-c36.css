@@ -1,0 +1,180 @@
+/* CALLBACK BUTTON */
+
+.floating-call {
+    position: fixed;
+    right: 35px;
+    bottom: 35px;
+    z-index: 9998;
+
+    width: 90px;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #d71920;
+    color: white;
+
+    border: 9px solid #f1f1f1;
+    border-radius: 50%;
+
+    font-size: 30px;
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: .3s ease;
+}
+
+.floating-call:hover {
+    transform: scale(1.08);
+    background: #b9151b;
+}
+
+@media (max-width: 600px) {
+    .floating-call {
+        width: 68px;
+        height: 68px;
+        right: 18px;
+        bottom: 20px;
+        font-size: 23px;
+        border-width: 7px;
+    }
+}
+
+/* =========================================
+   ВІКНО «КОЛИ ВАМ ПЕРЕДЗВОНИТИ?» — лист профнастилу
+========================================= */
+
+.cw {
+    --cw-red: #c4141b;
+    --cw-ink: #14161a;
+    --cw-out: cubic-bezier(.16, .84, .24, 1);
+    position: fixed;
+    z-index: 10000;
+    inset: 0 0 var(--dp, 0px) 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+    background: rgba(8, 9, 12, 0);
+    color: #fff;
+    font-family: Manrope, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background .4s ease;
+}
+.cw.on { background: rgba(8, 9, 12, .58); }
+
+.cw *, .cw *::before, .cw *::after { box-sizing: border-box; }
+.cw h2, .cw p { margin: 0; color: inherit; text-transform: none; }
+.cw form { display: contents; }
+.cw button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; cursor: pointer; }
+.cw button:disabled { cursor: default; }
+.cw :is(button, input):focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+.cw-win {
+    position: relative;
+    width: 980px;
+    max-width: 100%;
+    height: 540px;
+    max-height: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    outline: none;
+    background: #2b3138;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .42);
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .3s, transform .4s;
+}
+.cw.on .cw-win { opacity: 1; transform: none; transition: opacity .4s, transform .8s var(--cw-out); }
+.cw-win::after { content: ""; position: absolute; z-index: 9; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .20); pointer-events: none; }
+
+.cw-sheet { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cw h2 { position: absolute; z-index: 2; left: 0; right: 0; top: 27px; padding: 0 60px; text-align: center; font-size: 27px; font-weight: 700; line-height: 1.25; letter-spacing: -.03em; text-shadow: 0 1px 10px rgba(0, 0, 0, .45); pointer-events: none; }
+
+/* хрестик */
+.cw-x { position: absolute; z-index: 8; top: 14px; right: 16px; width: 44px; height: 44px; transition: transform .3s ease; }
+.cw-x:hover { transform: rotate(90deg); }
+.cw-x::before, .cw-x::after { content: ""; position: absolute; left: 11px; top: 21px; width: 22px; height: 2px; background: currentColor; transform: rotate(45deg); }
+.cw-x::after { transform: rotate(-45deg); }
+
+/* ребра: невидимий повзунок і підписи годин */
+.cw-range { position: absolute; z-index: 3; left: calc(var(--o, 30px) + var(--P, 50px) * .5 - 8px); width: calc(var(--P, 50px) * 16 + 16px); top: 70px; height: calc(100% - 186px); margin: 0; opacity: 0; cursor: grab; }
+.cw-range:active { cursor: grabbing; }
+.cw-hours { position: absolute; z-index: 2; left: 0; right: 0; bottom: 98px; height: 30px; pointer-events: none; }
+.cw-hours span { position: absolute; left: calc(var(--o, 30px) + var(--P, 50px) * (var(--k) + .5)); transform: translateX(-50%); font-size: 18px; font-weight: 800; letter-spacing: -.03em; opacity: .86; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+.cw-hours .on { opacity: 1; }
+.cw-hours .off { opacity: .32; }
+.cw-win:has(.cw-range:focus-visible) .cw-hours { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* нижня смуга: день, номер, кнопка */
+.cw-bar { position: absolute; z-index: 5; left: 22px; right: 22px; bottom: 22px; height: 66px; display: grid; grid-template-columns: auto 1fr auto; border-radius: 9px; background: #fff; color: var(--cw-ink); box-shadow: 0 8px 24px rgba(0, 0, 0, .38); }
+.cw-days { display: flex; }
+.cw-days button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; font-size: 15px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s; }
+.cw-days button:first-child { border-radius: 9px 0 0 9px; }
+.cw-days button:hover { background: #eef0f1; }
+.cw-days button.on { background: var(--cw-ink); color: #fff; }
+.cw-days svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.cw-bar label { display: flex; align-items: center; min-width: 0; margin: 0; padding: 0 20px; border-left: 1px solid #e1e4e7; }
+.cw-tel { width: 100%; min-width: 0; padding: 0; border: 0; border-radius: 0; outline: none; background: none; color: inherit; font-family: inherit; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; user-select: text; -webkit-user-select: text; }
+.cw .cw-tel:focus-visible { outline: none; }
+.cw-tel::placeholder { color: currentColor; opacity: .42; }
+.cw .cw-send { padding: 0 28px; border-radius: 0 9px 9px 0; background: var(--cw-red); color: #fff; font-size: 16px; font-weight: 700; white-space: nowrap; transition: background .2s; }
+.cw .cw-send:hover { background: #8f0d13; }
+.cw .cw-send:disabled { background: #6d7681; }
+.cw-err { position: absolute; right: 0; bottom: calc(100% + 9px); max-width: 100%; padding: 8px 14px; border-radius: 7px; background: #fff; color: var(--cw-red); font-size: 14px; font-weight: 600; line-height: 1.35; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+.cw-err:empty { display: none; }
+
+/* календар «Своя дата» */
+.cw-cal { position: absolute; z-index: 7; left: 0; bottom: calc(100% + 10px); width: 324px; max-width: 100%; padding: 14px 16px 16px; border-radius: 11px; background: #fff; color: var(--cw-ink); box-shadow: 0 16px 44px rgba(0, 0, 0, .5); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .18s, transform .18s, visibility 0s .18s; }
+.cw-cal.open { opacity: 1; visibility: visible; transform: none; transition: opacity .22s, transform .35s var(--cw-out), visibility 0s; }
+.cw-cal header { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; margin: 0 0 4px; padding: 0; background: none; position: static; }
+.cw-cal header b { text-align: center; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+.cw-cal header button { position: relative; height: 40px; border-radius: 7px; }
+.cw-cal header button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -3px; border: solid currentColor; border-width: 2.5px 0 0 2.5px; transform: rotate(-45deg); }
+.cw-cal header button:last-child::before { margin-left: -8px; transform: rotate(135deg); }
+.cw-cal header button:hover { background: #eef0f1; }
+.cw-cal header button:disabled { opacity: .22; background: none; }
+.cw-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cw-grid i { height: 26px; font-size: 13px; font-style: normal; font-weight: 600; line-height: 26px; text-align: center; color: #69727c; }
+.cw-grid button { height: 38px; border-radius: 7px; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; transition: background .15s, color .15s; }
+.cw-grid button:hover { background: #eef0f1; }
+.cw-grid button:disabled { background: none; color: #b7bdc3; font-weight: 500; }
+.cw-grid button.on { background: var(--cw-red); color: #fff; }
+
+/* після відправки */
+.cw-done { position: absolute; z-index: 4; left: 0; right: 0; bottom: 26px; text-align: center; font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+.cw.sent .cw-done { opacity: 1; transition: opacity .5s ease .9s; }
+.cw.sent :is(h2, .cw-hours, .cw-bar, .cw-range) { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.cw.sent .cw-bar { visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.cw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 900px) {
+    .cw { padding: 14px 12px; }
+    .cw-win { height: 620px; border-radius: 12px; }
+    .cw h2 { top: 20px; font-size: 19px; padding: 0 46px; }
+    .cw-x { top: 8px; right: 8px; }
+    .cw-range { top: 60px; height: calc(100% - 250px); }
+    .cw-hours { bottom: 176px; }
+    .cw-hours span { font-size: 13.5px; }
+    .cw-bar { left: 10px; right: 10px; bottom: 10px; height: auto; grid-template-columns: 1fr; grid-template-rows: 46px 58px 56px; }
+    .cw-days button { flex: 1 1 auto; gap: 6px; padding: 0 5px; font-size: 13.5px; }
+    .cw-days button:first-child { border-radius: 9px 0 0 0; }
+    .cw-days button:last-child { border-radius: 0 9px 0 0; }
+    .cw-days svg { width: 17px; height: 17px; }
+    .cw-bar label { padding: 0 18px; border-left: 0; border-top: 1px solid #e1e4e7; }
+    .cw .cw-send { border-radius: 0 0 9px 9px; }
+    .cw-err { left: 0; right: 0; font-size: 13px; }
+    .cw-cal { left: 0; right: 0; width: auto; }
+}
+
+@media (max-width: 380px) {
+    .cw-days button { font-size: 12.5px; padding: 0 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cw, .cw *, .cw *::before, .cw *::after { transition: none !important; }
+}

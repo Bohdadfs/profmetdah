@@ -36,20 +36,18 @@ let selectedMetalColor = "#681b27";
     // hex — відтінок; light і contrast — яскравість фото під цей колір:
     // без них білий, чорний і сірий вийшли б однаково сірими.
     // shadow — тінь, щоб білий лист не губився на білому фоні.
-    // only — у яких категоріях показувати (без нього — у всіх).
-    const profnastilOnly = ["profnastil", "facade"];
-
+    // Щоб показати колір лише в деяких категоріях, додайте, наприклад: only: ["profnastil", "facade"]
     const metalColors = {
         "RAL 3005": { hex: "#681b27" },
         "RAL 7024": { hex: "#45494c" },
         "RAL 8017": { hex: "#513326" },
         "RAL 6005": { hex: "#07543a" },
         "RAL 5005": { hex: "#07519a" },
-        "RAL 7016": { hex: "#373f43", light: 0.84, only: profnastilOnly },
-        "RAL 8019": { hex: "#3f3a3a", light: 0.80, only: profnastilOnly },
-        "RAL 6020": { hex: "#354733", light: 0.86, only: profnastilOnly },
-        "RAL 9005": { hex: "#0a0a0a", light: 0.40, contrast: 1.12, only: profnastilOnly },
-        "RAL 9003": { hex: "#f4f4f4", light: 2.30, contrast: 0.50, shadow: 0.35, only: profnastilOnly }
+        "RAL 7016": { hex: "#373f43", light: 0.84 },
+        "RAL 8019": { hex: "#3f3a3a", light: 0.80 },
+        "RAL 6020": { hex: "#354733", light: 0.86 },
+        "RAL 9005": { hex: "#0a0a0a", light: 0.40, contrast: 1.12 },
+        "RAL 9003": { hex: "#f4f4f4", light: 2.30, contrast: 0.50, shadow: 0.35 }
     };
 
     function getMetalColorNames(category) {
